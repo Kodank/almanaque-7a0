@@ -37,3 +37,11 @@ python3 scripts/completar_elencos_do_jogo.py
 ```
 
 Esse passo lê o manifesto público do jogo e os arquivos `/squads/<competicao>/<slug>.json`. Entram nome, posição, camisa e lenda. A força nesses arquivos vem ofuscada e não é importada.
+
+## Notas lidas na tela
+
+```bash
+python3 scripts/coletar_notas_livre.py --validar
+```
+
+O script abre o modo livre num navegador visível e confere Flamengo 2025: Arrascaeta 94 no Brasileirão e 92 na Libertadores. Ele só grava nota que apareceu no card. Se a página pedir verificação, responder 403 ou não carregar os elencos, ele para.
