@@ -420,7 +420,10 @@
         ? "<p class='meta'>Destaque: " + esc(meta.destaque) +
           (typeof meta.mx === "number" ? " · " + meta.mx : "") + "</p>"
         : "") +
-      (!isCopa() && meta ? sourceLink(meta.url, "Ver elenco no 7a0") : "") +
+      (isCopa()
+        ? "<a class='squad-ext' href='https://7a0.com.br/copas/" + season + "/" + String(state.teamBrowse).toLowerCase() +
+          "' target='_blank' rel='noopener noreferrer'>Ver elenco no 7a0</a>"
+        : (meta ? sourceLink(meta.url, "Ver elenco no 7a0") : "")) +
       "</div></div>";
 
     LINES.forEach(function (line) {
