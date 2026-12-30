@@ -743,7 +743,7 @@
     }
     $("main").innerHTML = "<div class='empty'>Carregando competição…</div>";
     var script = document.createElement("script");
-    script.src = "explorer/data/" + id + ".js?v=16";
+    script.src = "explorer/data/" + id + ".js?v=17";
     script.onload = function () {
       if (seq !== loadSeq) return;
       if (!window.S70C || !window.S70C[id]) {

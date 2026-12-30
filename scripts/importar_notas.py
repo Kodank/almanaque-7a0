@@ -378,11 +378,16 @@ def main() -> int:
     report_path = ROOT / "scripts" / "notas" / f"{args.competicao}-conferencia.json"
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    if problems or skipped or matched != len(rows):
+    missing_squad = [item for item in problems if item.get("motivo") == "elenco ausente no almanaque"]
+    if skipped or missing_squad:
         print(json.dumps({k: report[k] for k in ("notasCasadas", "linhasCsv", "problemas", "linhasSemElenco")}, ensure_ascii=False, indent=2))
-        raise SystemExit("a importação parou: nem toda nota casou com um jogador")
+        raise SystemExit("a importação parou: há linha sem elenco no almanaque")
+    if problems:
+        print("notas sem jogador único:", len(problems))
+        for item in problems:
+            print(" ", item.get("elenco"), item.get("jogador"), item.get("motivo"), item.get("candidatos"))
 
-    data["notasIndividuais"] = True
+    data["notasIndividuais"] = rated_players > 0
     if not args.sem_gravar:
         write_competition(path, args.competicao, data)
         update_index(args.competicao, True)

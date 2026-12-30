@@ -593,6 +593,7 @@ body.comp-sem-nota .player-row > div { min-width: 0; }
     border: 0;
     box-shadow: none;
     overflow: visible;
+    margin-top: 8px;
   }
   .tbl thead { display: none; }
   .tbl, .tbl tbody { display: block; width: 100%; }

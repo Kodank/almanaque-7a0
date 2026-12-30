@@ -1,0 +1,981 @@
+{
+  "competicao": "liga-argentina",
+  "linhasCsv": 8660,
+  "elencosCsv": 339,
+  "notasCasadas": 8658,
+  "jogadoresComNota": 8658,
+  "elencosComNota": 339,
+  "linhasSemElenco": 0,
+  "problemas": [
+    {
+      "jogador": "Matías Galarza",
+      "motivo": "mais de um nome parecido",
+      "candidatos": [
+        "Matías Galarza",
+        "Matías Galarza"
+      ],
+      "elenco": "talleres 2024"
+    },
+    {
+      "jogador": "Matías Galarza",
+      "motivo": "mais de um nome parecido",
+      "candidatos": [
+        "Matías Galarza",
+        "Matías Galarza"
+      ],
+      "elenco": "talleres 2024"
+    }
+  ],
+  "elencosComDivergencia": 56,
+  "divergencias": [
+    {
+      "clube": "banfield",
+      "temporada": "2009-torneo-apertura",
+      "jogadores": 23,
+      "mxCsv": 85,
+      "avgCsv": 75.7,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 85,
+          "maiores": [
+            "Walter Erviti"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "ferro-carril-oeste",
+      "temporada": "1983-campeonato-metropolitano",
+      "jogadores": 24,
+      "mxCsv": 83,
+      "avgCsv": 77.7,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 83,
+          "maiores": [
+            "Carlos Alberto Arregui",
+            "Oscar Román Acosta",
+            "Jorge Alberto Brandoni"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "estudiantes",
+      "temporada": "1968-campeonato-metropolitano",
+      "jogadores": 24,
+      "mxCsv": 87,
+      "avgCsv": 78.0,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 86,
+          "csv": 87,
+          "maiores": [
+            "Carlos Pachamé"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "estudiantes",
+      "temporada": "1969-campeonato-metropolitano",
+      "jogadores": 23,
+      "mxCsv": 86,
+      "avgCsv": 77.0,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 86,
+          "maiores": [
+            "Eduardo Flores"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "independiente",
+      "temporada": "1940",
+      "jogadores": 21,
+      "mxCsv": 86,
+      "avgCsv": 77.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 86,
+          "maiores": [
+            "Celestino Martinez",
+            "Antonio Sastre"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "independiente",
+      "temporada": "1935",
+      "jogadores": 26,
+      "mxCsv": 86,
+      "avgCsv": 77.4,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 86,
+          "maiores": [
+            "Antonio Sastre"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "independiente",
+      "temporada": "1934",
+      "jogadores": 25,
+      "mxCsv": 86,
+      "avgCsv": 77.2,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 86,
+          "maiores": [
+            "Antonio Sastre"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "independiente",
+      "temporada": "1953",
+      "jogadores": 26,
+      "mxCsv": 87,
+      "avgCsv": 76.8,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.9,
+          "csv": 76.8,
+          "media": 76.846
+        }
+      ]
+    },
+    {
+      "clube": "independiente",
+      "temporada": "1977-campeonato-metropolitano",
+      "jogadores": 25,
+      "mxCsv": 88,
+      "avgCsv": 77.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 86,
+          "csv": 88,
+          "maiores": [
+            "Bertoni"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "newells-old-boys",
+      "temporada": "1942",
+      "jogadores": 21,
+      "mxCsv": 86,
+      "avgCsv": 77.8,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 86,
+          "maiores": [
+            "René Pontoni"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "lanus",
+      "temporada": "2011-torneo-clausura",
+      "jogadores": 22,
+      "mxCsv": 84,
+      "avgCsv": 76.5,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.6,
+          "csv": 76.5,
+          "media": 76.545
+        }
+      ]
+    },
+    {
+      "clube": "newells-old-boys",
+      "temporada": "1979-campeonato-metropolitano",
+      "jogadores": 25,
+      "mxCsv": 84,
+      "avgCsv": 76.1,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 84,
+          "maiores": [
+            "Gallego",
+            "Roque Alfaro",
+            "Santamaría"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "racing",
+      "temporada": "1956",
+      "jogadores": 21,
+      "mxCsv": 89,
+      "avgCsv": 78.0,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 89,
+          "maiores": [
+            "Oreste Corbatta"
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 78.1,
+          "csv": 78.0,
+          "media": 78.048
+        }
+      ]
+    },
+    {
+      "clube": "racing",
+      "temporada": "1952",
+      "jogadores": 24,
+      "mxCsv": 87,
+      "avgCsv": 77.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 87,
+          "maiores": [
+            "Ernesto Gutierrez"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "racing",
+      "temporada": "1958",
+      "jogadores": 20,
+      "mxCsv": 91,
+      "avgCsv": 77.8,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 87,
+          "csv": 91,
+          "maiores": [
+            "Oreste Corbatta"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "racing",
+      "temporada": "1957",
+      "jogadores": 27,
+      "mxCsv": 85,
+      "avgCsv": 76.6,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 85,
+          "maiores": [
+            "Oreste Corbatta"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "racing",
+      "temporada": "1961",
+      "jogadores": 22,
+      "mxCsv": 88,
+      "avgCsv": 77.7,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 88,
+          "maiores": [
+            "Oreste Corbatta"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "racing",
+      "temporada": "1959",
+      "jogadores": 21,
+      "mxCsv": 91,
+      "avgCsv": 77.9,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 87,
+          "csv": 91,
+          "maiores": [
+            "Oreste Corbatta"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "racing",
+      "temporada": "1960",
+      "jogadores": 24,
+      "mxCsv": 90,
+      "avgCsv": 76.6,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 90,
+          "maiores": [
+            "Oreste Corbatta"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "racing",
+      "temporada": "2015",
+      "jogadores": 62,
+      "mxCsv": 84,
+      "avgCsv": 72.5,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 72.6,
+          "csv": 72.5,
+          "media": 72.548
+        }
+      ]
+    },
+    {
+      "clube": "racing",
+      "temporada": "2011-torneo-apertura",
+      "jogadores": 31,
+      "mxCsv": 86,
+      "avgCsv": 74.8,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 86,
+          "maiores": [
+            "Claudio Yacob"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "argentinos-juniors",
+      "temporada": "1984-campeonato-metropolitano",
+      "jogadores": 18,
+      "mxCsv": 84,
+      "avgCsv": 78.0,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 84,
+          "maiores": [
+            "Sergio Batista"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "boca-juniors",
+      "temporada": "1935",
+      "jogadores": 24,
+      "mxCsv": 86,
+      "avgCsv": 77.8,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 86,
+          "maiores": [
+            "Roberto Eugenio Cherro",
+            "Delfín Benítez Cáceres"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "boca-juniors",
+      "temporada": "1937",
+      "jogadores": 30,
+      "mxCsv": 86,
+      "avgCsv": 76.8,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 86,
+          "maiores": [
+            "Roberto Eugenio Cherro"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "boca-juniors",
+      "temporada": "1934",
+      "jogadores": 26,
+      "mxCsv": 86,
+      "avgCsv": 77.4,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 86,
+          "maiores": [
+            "Roberto Eugenio Cherro",
+            "Delfín Benítez Cáceres"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "boca-juniors",
+      "temporada": "1936-primera-division-copa-de-honor",
+      "jogadores": 26,
+      "mxCsv": 86,
+      "avgCsv": 76.8,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 86,
+          "maiores": [
+            "Delfín Benítez Cáceres"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "river-plate",
+      "temporada": "1942",
+      "jogadores": 18,
+      "mxCsv": 92,
+      "avgCsv": 79.8,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 88,
+          "csv": 92,
+          "maiores": [
+            "Adolfo Pedernera"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "river-plate",
+      "temporada": "1952",
+      "jogadores": 21,
+      "mxCsv": 89,
+      "avgCsv": 78.6,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 85,
+          "csv": 89,
+          "maiores": [
+            "Santiago Vernazza"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "river-plate",
+      "temporada": "1954",
+      "jogadores": 19,
+      "mxCsv": 87,
+      "avgCsv": 78.9,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 85,
+          "csv": 87,
+          "maiores": [
+            "Santiago Vernazza"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "river-plate",
+      "temporada": "1960",
+      "jogadores": 22,
+      "mxCsv": 86,
+      "avgCsv": 77.0,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 86,
+          "maiores": [
+            "Carrizo"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "river-plate",
+      "temporada": "1968-campeonato-nacional",
+      "jogadores": 20,
+      "mxCsv": 86,
+      "avgCsv": 78.1,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 86,
+          "maiores": [
+            "Jorge Recio",
+            "Daniel Onega"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "river-plate",
+      "temporada": "1969-campeonato-metropolitano",
+      "jogadores": 22,
+      "mxCsv": 86,
+      "avgCsv": 77.5,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 86,
+          "maiores": [
+            "Daniel Onega"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "river-plate",
+      "temporada": "2018-19",
+      "jogadores": 38,
+      "mxCsv": 90,
+      "avgCsv": 77.0,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 89,
+          "csv": 90,
+          "maiores": [
+            "Gonzalo Martínez"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "river-plate",
+      "temporada": "2017-18",
+      "jogadores": 35,
+      "mxCsv": 92,
+      "avgCsv": 77.5,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 89,
+          "csv": 92,
+          "maiores": [
+            "Gonzalo Martínez"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "river-plate",
+      "temporada": "2000-torneo-clausura",
+      "jogadores": 31,
+      "mxCsv": 93,
+      "avgCsv": 75.5,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 75.6,
+          "csv": 75.5,
+          "media": 75.548
+        }
+      ]
+    },
+    {
+      "clube": "river-plate",
+      "temporada": "2022",
+      "jogadores": 29,
+      "mxCsv": 91,
+      "avgCsv": 79.9,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 87,
+          "csv": 91,
+          "maiores": [
+            "Julián Álvarez"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "river-plate",
+      "temporada": "2019-20",
+      "jogadores": 27,
+      "mxCsv": 93,
+      "avgCsv": 78.9,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 89,
+          "csv": 93,
+          "maiores": [
+            "Ignacio Fernández"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "san-lorenzo",
+      "temporada": "1941",
+      "jogadores": 20,
+      "mxCsv": 86,
+      "avgCsv": 77.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 86,
+          "maiores": [
+            "Isidro Lángara"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "san-lorenzo",
+      "temporada": "1972-campeonato-metropolitano",
+      "jogadores": 25,
+      "mxCsv": 86,
+      "avgCsv": 77.2,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 86,
+          "maiores": [
+            "Victorio Nicolás Cocco"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "san-lorenzo",
+      "temporada": "1970-campeonato-metropolitano",
+      "jogadores": 22,
+      "mxCsv": 86,
+      "avgCsv": 77.5,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.6,
+          "csv": 77.5,
+          "media": 77.545
+        }
+      ]
+    },
+    {
+      "clube": "boca-juniors",
+      "temporada": "1944",
+      "jogadores": 20,
+      "mxCsv": 86,
+      "avgCsv": 78.4,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 86,
+          "maiores": [
+            "Carlos Adolfo Sosa"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "boca-juniors",
+      "temporada": "1943",
+      "jogadores": 23,
+      "mxCsv": 86,
+      "avgCsv": 77.0,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 86,
+          "maiores": [
+            "Jaime Sarlanga"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "boca-juniors",
+      "temporada": "1955",
+      "jogadores": 20,
+      "mxCsv": 87,
+      "avgCsv": 78.9,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 87,
+          "maiores": [
+            "Ernesto Cucchiaroni"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "talleres",
+      "temporada": "2021",
+      "jogadores": 26,
+      "mxCsv": 85,
+      "avgCsv": 76.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 85,
+          "maiores": [
+            "Carlos Auzqui"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "san-lorenzo",
+      "temporada": "2003-torneo-apertura",
+      "jogadores": 23,
+      "mxCsv": 85,
+      "avgCsv": 76.3,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.4,
+          "csv": 76.3,
+          "media": 76.348
+        }
+      ]
+    },
+    {
+      "clube": "san-lorenzo",
+      "temporada": "1999-torneo-clausura",
+      "jogadores": 24,
+      "mxCsv": 85,
+      "avgCsv": 75.9,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 85,
+          "maiores": [
+            "Cordoba"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "tigre",
+      "temporada": "2007-torneo-apertura",
+      "jogadores": 23,
+      "mxCsv": 85,
+      "avgCsv": 76.3,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.4,
+          "csv": 76.3,
+          "media": 76.348
+        }
+      ]
+    },
+    {
+      "clube": "velez-sarsfield",
+      "temporada": "1979-campeonato-metropolitano",
+      "jogadores": 24,
+      "mxCsv": 88,
+      "avgCsv": 77.0,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 88,
+          "maiores": [
+            "Pedro Larraquy"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "velez-sarsfield",
+      "temporada": "2011-torneo-clausura",
+      "jogadores": 24,
+      "mxCsv": 84,
+      "avgCsv": 76.4,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 84,
+          "maiores": [
+            "Augusto"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "boca-juniors",
+      "temporada": "1990-91",
+      "jogadores": 27,
+      "mxCsv": 90,
+      "avgCsv": 76.2,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 85,
+          "csv": 90,
+          "maiores": [
+            "Batistuta"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "boca-juniors",
+      "temporada": "2002-torneo-apertura",
+      "jogadores": 20,
+      "mxCsv": 88,
+      "avgCsv": 77.4,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 88,
+          "maiores": [
+            "Marcelo Delgado"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "boca-juniors",
+      "temporada": "1988-89",
+      "jogadores": 26,
+      "mxCsv": 84,
+      "avgCsv": 76.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 84,
+          "maiores": [
+            "Claudio Marangoni",
+            "Simón"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "boca-juniors",
+      "temporada": "2012",
+      "jogadores": 31,
+      "mxCsv": 88,
+      "avgCsv": 75.5,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 75.6,
+          "csv": 75.5,
+          "media": 75.548
+        }
+      ]
+    },
+    {
+      "clube": "boca-juniors",
+      "temporada": "2017-18",
+      "jogadores": 34,
+      "mxCsv": 90,
+      "avgCsv": 75.7,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 90,
+          "maiores": [
+            "Darío Benedetto"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "boca-juniors",
+      "temporada": "2021",
+      "jogadores": 44,
+      "mxCsv": 83,
+      "avgCsv": 75.5,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 75.6,
+          "csv": 75.5,
+          "media": 75.545
+        }
+      ]
+    },
+    {
+      "clube": "estudiantes",
+      "temporada": "1982-campeonato-metropolitano",
+      "jogadores": 22,
+      "mxCsv": 84,
+      "avgCsv": 78.1,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 84,
+          "maiores": [
+            "Trobbiani"
+          ]
+        }
+      ]
+    }
+  ]
+}
