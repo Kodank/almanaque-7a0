@@ -262,7 +262,10 @@
       esc(teamName(state.teamBrowse)) + " " + year + "</h2>" +
       "<p class='meta'>" + squad.length + " jogadores" +
       (meta ? (state.hideOvr ? " · " + meta.lg + " lendas" : " · média " + meta.avg.toFixed(1) + " · " + meta.lg + " lendas") : "") +
-      "</p></div></div>";
+      "</p>" +
+      "<a class='squad-ext' href='https://7a0.com.br/copas/" + year + "/" + String(state.teamBrowse).toLowerCase() +
+      "' target='_blank' rel='noopener noreferrer'>Ver elenco no 7a0</a>" +
+      "</div></div>";
 
     LINES.forEach(function (line) {
       var group = squad.filter(function (p) { return line.codes.indexOf(p.p[0]) !== -1; });
