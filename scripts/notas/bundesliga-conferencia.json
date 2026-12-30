@@ -1,0 +1,571 @@
+{
+  "competicao": "bundesliga",
+  "linhasCsv": 6899,
+  "elencosCsv": 264,
+  "notasCasadas": 6899,
+  "jogadoresComNota": 6899,
+  "elencosComNota": 264,
+  "linhasSemElenco": 0,
+  "problemas": [],
+  "elencosComDivergencia": 31,
+  "divergencias": [
+    {
+      "clube": "1860-munich",
+      "temporada": "1965-66",
+      "jogadores": 22,
+      "mxCsv": 84,
+      "avgCsv": 75.5,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 75.6,
+          "csv": 75.5,
+          "media": 75.545
+        }
+      ]
+    },
+    {
+      "clube": "1860-munich",
+      "temporada": "1964-65",
+      "jogadores": 21,
+      "mxCsv": 85,
+      "avgCsv": 75.6,
+      "divergencias": [
+        {
+          "campo": "destaque",
+          "publicado": "Rudolf Brunnenmeier",
+          "csv": null,
+          "motivo": "nome não encontrado no elenco"
+        }
+      ]
+    },
+    {
+      "clube": "bayer-leverkusen",
+      "temporada": "1993-94",
+      "jogadores": 25,
+      "mxCsv": 84,
+      "avgCsv": 75.8,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 84,
+          "maiores": [
+            "Paulo Sérgio"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "borussia-dortmund",
+      "temporada": "2019-20",
+      "jogadores": 29,
+      "mxCsv": 89,
+      "avgCsv": 77.2,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 88,
+          "csv": 89,
+          "maiores": [
+            "Jadon Sancho"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "borussia-dortmund",
+      "temporada": "2018-19",
+      "jogadores": 27,
+      "mxCsv": 88,
+      "avgCsv": 77.1,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.2,
+          "csv": 77.1,
+          "media": 77.148
+        }
+      ]
+    },
+    {
+      "clube": "eintracht-frankfurt",
+      "temporada": "1973-74",
+      "jogadores": 18,
+      "mxCsv": 87,
+      "avgCsv": 78.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 85,
+          "csv": 87,
+          "maiores": [
+            "Charly Körbel"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "eintracht-frankfurt",
+      "temporada": "1989-90",
+      "jogadores": 22,
+      "mxCsv": 87,
+      "avgCsv": 76.6,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 85,
+          "csv": 87,
+          "maiores": [
+            "Manfred Binz"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "hamburger-sv",
+      "temporada": "1988-89",
+      "jogadores": 24,
+      "mxCsv": 83,
+      "avgCsv": 75.5,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 83,
+          "maiores": [
+            "Uwe Bein"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "kaiserslautern",
+      "temporada": "1993-94",
+      "jogadores": 30,
+      "mxCsv": 91,
+      "avgCsv": 75.8,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 88,
+          "csv": 91,
+          "maiores": [
+            "Andreas Brehme"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "rb-leipzig",
+      "temporada": "2018-19",
+      "jogadores": 32,
+      "mxCsv": 88,
+      "avgCsv": 75.2,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 75.3,
+          "csv": 75.2,
+          "media": 75.188
+        }
+      ]
+    },
+    {
+      "clube": "koln",
+      "temporada": "1991-92",
+      "jogadores": 23,
+      "mxCsv": 87,
+      "avgCsv": 76.8,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 87,
+          "maiores": [
+            "Henrik Andersen",
+            "Bodo Illgner"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "bayer-leverkusen",
+      "temporada": "2014-15",
+      "jogadores": 25,
+      "mxCsv": 86,
+      "avgCsv": 76.2,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 86,
+          "maiores": [
+            "Son Heung-min"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "bayer-leverkusen",
+      "temporada": "2015-16",
+      "jogadores": 29,
+      "mxCsv": 87,
+      "avgCsv": 75.3,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 75.5,
+          "csv": 75.3,
+          "media": 75.31
+        }
+      ]
+    },
+    {
+      "clube": "schalke-04",
+      "temporada": "2007-08",
+      "jogadores": 32,
+      "mxCsv": 85,
+      "avgCsv": 75.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 87,
+          "csv": 85,
+          "maiores": [
+            "Mesut Özil"
+          ]
+        },
+        {
+          "campo": "destaque",
+          "publicado": "Manuel Neuer",
+          "notaPublicada": 87,
+          "notaCsv": [
+            84
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "schalke-04",
+      "temporada": "2009-10",
+      "jogadores": 40,
+      "mxCsv": 86,
+      "avgCsv": 74.2,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 88,
+          "csv": 86,
+          "maiores": [
+            "Manuel Neuer"
+          ]
+        },
+        {
+          "campo": "destaque",
+          "publicado": "Manuel Neuer",
+          "notaPublicada": 88,
+          "notaCsv": [
+            86
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "schalke-04",
+      "temporada": "2006-07",
+      "jogadores": 32,
+      "mxCsv": 86,
+      "avgCsv": 75.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 87,
+          "csv": 86,
+          "maiores": [
+            "Manuel Neuer"
+          ]
+        },
+        {
+          "campo": "destaque",
+          "publicado": "Manuel Neuer",
+          "notaPublicada": 87,
+          "notaCsv": [
+            86
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 75.4,
+          "csv": 75.3,
+          "media": 75.344
+        }
+      ]
+    },
+    {
+      "clube": "werder-bremen",
+      "temporada": "2006-07",
+      "jogadores": 33,
+      "mxCsv": 91,
+      "avgCsv": 75.5,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 89,
+          "csv": 91,
+          "maiores": [
+            "Diego"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "werder-bremen",
+      "temporada": "2004-05",
+      "jogadores": 28,
+      "mxCsv": 91,
+      "avgCsv": 76.1,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 94,
+          "csv": 91,
+          "maiores": [
+            "Miroslav Klose"
+          ]
+        },
+        {
+          "campo": "destaque",
+          "publicado": "Miroslav Klose",
+          "notaPublicada": 94,
+          "notaCsv": [
+            91
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 76.2,
+          "csv": 76.1,
+          "media": 76.107
+        }
+      ]
+    },
+    {
+      "clube": "werder-bremen",
+      "temporada": "1994-95",
+      "jogadores": 26,
+      "mxCsv": 86,
+      "avgCsv": 75.8,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 75.9,
+          "csv": 75.8,
+          "media": 75.846
+        }
+      ]
+    },
+    {
+      "clube": "werder-bremen",
+      "temporada": "2005-06",
+      "jogadores": 29,
+      "mxCsv": 92,
+      "avgCsv": 76.2,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 94,
+          "csv": 92,
+          "maiores": [
+            "Miroslav Klose"
+          ]
+        },
+        {
+          "campo": "destaque",
+          "publicado": "Miroslav Klose",
+          "notaPublicada": 94,
+          "notaCsv": [
+            92
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "werder-bremen",
+      "temporada": "2007-08",
+      "jogadores": 34,
+      "mxCsv": 88,
+      "avgCsv": 75.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 85,
+          "csv": 88,
+          "maiores": [
+            "Diego"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "bayer-leverkusen",
+      "temporada": "2024-25",
+      "jogadores": 27,
+      "mxCsv": 89,
+      "avgCsv": 75.5,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 87,
+          "csv": 89,
+          "maiores": [
+            "Florian Wirtz"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "bayern-munich",
+      "temporada": "1988-89",
+      "jogadores": 19,
+      "mxCsv": 87,
+      "avgCsv": 77.9,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 85,
+          "csv": 87,
+          "maiores": [
+            "Augenthaler"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "bayern-munich",
+      "temporada": "1995-96",
+      "jogadores": 22,
+      "mxCsv": 91,
+      "avgCsv": 80.0,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 80.1,
+          "csv": 80.0,
+          "media": 80.045
+        }
+      ]
+    },
+    {
+      "clube": "bayern-munich",
+      "temporada": "2017-18",
+      "jogadores": 32,
+      "mxCsv": 92,
+      "avgCsv": 78.7,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 79.0,
+          "csv": 78.7,
+          "media": 78.656
+        }
+      ]
+    },
+    {
+      "clube": "bayern-munich",
+      "temporada": "2012-13",
+      "jogadores": 28,
+      "mxCsv": 95,
+      "avgCsv": 81.2,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 81.3,
+          "csv": 81.2,
+          "media": 81.214
+        }
+      ]
+    },
+    {
+      "clube": "bayern-munich",
+      "temporada": "2009-10",
+      "jogadores": 29,
+      "mxCsv": 94,
+      "avgCsv": 77.4,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.5,
+          "csv": 77.4,
+          "media": 77.414
+        }
+      ]
+    },
+    {
+      "clube": "bayern-munich",
+      "temporada": "2015-16",
+      "jogadores": 34,
+      "mxCsv": 94,
+      "avgCsv": 79.3,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 79.4,
+          "csv": 79.3,
+          "media": 79.265
+        }
+      ]
+    },
+    {
+      "clube": "borussia-dortmund",
+      "temporada": "1964-65",
+      "jogadores": 22,
+      "mxCsv": 84,
+      "avgCsv": 75.5,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 84,
+          "maiores": [
+            "Timo Konietzka"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "borussia-dortmund",
+      "temporada": "1963-64",
+      "jogadores": 19,
+      "mxCsv": 84,
+      "avgCsv": 76.4,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 84,
+          "maiores": [
+            "Timo Konietzka"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "borussia-dortmund",
+      "temporada": "2001-02",
+      "jogadores": 33,
+      "mxCsv": 87,
+      "avgCsv": 75.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 85,
+          "csv": 87,
+          "maiores": [
+            "Tomáš Rosický"
+          ]
+        }
+      ]
+    }
+  ]
+}

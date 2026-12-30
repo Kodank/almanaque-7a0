@@ -2,9 +2,10 @@
 """Importa notas lidas na tela para uma competição de clubes.
 
 O CSV usa as colunas clube,temporada,jogador,camisa,posicao,nota,id.
-O id segue b_<torneio>_<ano>_<slug>, por exemplo
-b_taca-brasil_1966_fluminense. Em 1967 e 1968 o torneio no id separa
-os dois campeonatos do mesmo ano.
+O id segue <prefixo>_<torneio>_<temporada>_<slug>, por exemplo
+b_taca-brasil_1966_fluminense ou c_european-cup_1985-86_anderlecht.
+O clube casa pelo slug do id, não pelo nome. Quando o mesmo ano tem
+mais de um torneio, o torneio do id escolhe a temporada certa.
 
 A posição em inglês serve só para desempate. Nome e posição do
 almanaque não mudam. Nota que não casar com um jogador fica de fora.
@@ -68,22 +69,72 @@ def load_competition(comp_id: str) -> tuple[Path, dict]:
 
 def season_for(data: dict, torneio: str, ano: str, temporada: str) -> str | None:
     seasons = data["seasons"]
-    if any(season["id"] == temporada for season in seasons):
-        return temporada
-    same_year = [season for season in seasons if str(season["y"]) == str(ano)]
-    if len(same_year) == 1:
-        return same_year[0]["id"]
-    hits = [season["id"] for season in same_year if torneio and torneio in season["id"]]
-    if len(hits) == 1:
-        return hits[0]
-    return None
+    ids = [season["id"] for season in seasons]
+
+    def unique(candidates: list[str]) -> str | None:
+        found = []
+        for item in candidates:
+            if item not in found:
+                found.append(item)
+        if len(found) == 1:
+            return found[0]
+        return None
+
+    for candidate in (temporada, ano):
+        if candidate and candidate in ids:
+            return candidate
+
+    prefixed = []
+    for candidate in (temporada, ano):
+        if not candidate:
+            continue
+        prefixed.extend(
+            season_id
+            for season_id in ids
+            if season_id == candidate or season_id.startswith(candidate + "-")
+        )
+    if torneio:
+        narrowed = [season_id for season_id in prefixed if season_id.endswith("-" + torneio) or season_id == torneio]
+        chosen = unique(narrowed)
+        if chosen:
+            return chosen
+        narrowed = [season_id for season_id in prefixed if torneio in season_id]
+        chosen = unique(narrowed)
+        if chosen:
+            return chosen
+    chosen = unique(prefixed)
+    if chosen:
+        return chosen
+
+    year = ""
+    for candidate in (ano, temporada):
+        if candidate and candidate[:4].isdigit():
+            year = candidate[:4]
+            break
+    same_year = [
+        season["id"]
+        for season in seasons
+        if str(season["y"]) == year or season["id"] == year or season["id"].startswith(year + "-")
+    ]
+    if torneio:
+        exact = [season_id for season_id in same_year if season_id == year + "-" + torneio]
+        chosen = unique(exact)
+        if chosen:
+            return chosen
+        suffix = [season_id for season_id in same_year if season_id.endswith("-" + torneio)]
+        chosen = unique(suffix)
+        if chosen:
+            return chosen
+    return unique(same_year)
 
 
 def parse_row(row: dict, data: dict) -> tuple[str, str] | None:
     ident = (row.get("id") or "").strip()
     parts = ident.split("_")
-    if len(parts) == 4 and parts[0]:
-        _prefix, torneio, ano, slug = parts
+    if len(parts) >= 4 and parts[0] and parts[-1] and parts[-2]:
+        slug = parts[-1]
+        ano = parts[-2]
+        torneio = "-".join(parts[1:-2])
         season = season_for(data, torneio, ano, row.get("temporada") or "")
         if season and slug:
             return slug, season

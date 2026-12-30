@@ -1,0 +1,485 @@
+{
+  "competicao": "premier-league",
+  "linhasCsv": 8455,
+  "elencosCsv": 324,
+  "notasCasadas": 8455,
+  "jogadoresComNota": 8455,
+  "elencosComNota": 324,
+  "linhasSemElenco": 0,
+  "problemas": [],
+  "elencosComDivergencia": 28,
+  "divergencias": [
+    {
+      "clube": "ipswich-town",
+      "temporada": "1972-73",
+      "jogadores": 22,
+      "mxCsv": 82,
+      "avgCsv": 76.0,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.1,
+          "csv": 76.0,
+          "media": 76.045
+        }
+      ]
+    },
+    {
+      "clube": "ipswich-town",
+      "temporada": "1974-75",
+      "jogadores": 22,
+      "mxCsv": 86,
+      "avgCsv": 76.5,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 86,
+          "maiores": [
+            "Kevin Beattie"
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 76.6,
+          "csv": 76.5,
+          "media": 76.545
+        }
+      ]
+    },
+    {
+      "clube": "ipswich-town",
+      "temporada": "1981-82",
+      "jogadores": 20,
+      "mxCsv": 84,
+      "avgCsv": 78.0,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 84,
+          "maiores": [
+            "Terry Butcher",
+            "Frans Thijssen"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "ipswich-town",
+      "temporada": "1979-80",
+      "jogadores": 20,
+      "mxCsv": 84,
+      "avgCsv": 77.2,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 84,
+          "maiores": [
+            "Terry Butcher"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "leicester-city",
+      "temporada": "1962-63",
+      "jogadores": 17,
+      "mxCsv": 95,
+      "avgCsv": 78.6,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 78.7,
+          "csv": 78.6,
+          "media": 78.647
+        }
+      ]
+    },
+    {
+      "clube": "liverpool",
+      "temporada": "1972-73",
+      "jogadores": 17,
+      "mxCsv": 84,
+      "avgCsv": 78.3,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 78.5,
+          "csv": 78.3,
+          "media": 78.294
+        }
+      ]
+    },
+    {
+      "clube": "liverpool",
+      "temporada": "1995-96",
+      "jogadores": 26,
+      "mxCsv": 86,
+      "avgCsv": 76.1,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.3,
+          "csv": 76.1,
+          "media": 76.077
+        }
+      ]
+    },
+    {
+      "clube": "liverpool",
+      "temporada": "2007-08",
+      "jogadores": 35,
+      "mxCsv": 93,
+      "avgCsv": 77.7,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.5,
+          "csv": 77.7,
+          "media": 77.657
+        }
+      ]
+    },
+    {
+      "clube": "liverpool",
+      "temporada": "2023-24",
+      "jogadores": 35,
+      "mxCsv": 92,
+      "avgCsv": 78.4,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 78.5,
+          "csv": 78.4,
+          "media": 78.4
+        }
+      ]
+    },
+    {
+      "clube": "manchester-city",
+      "temporada": "2021-22",
+      "jogadores": 33,
+      "mxCsv": 96,
+      "avgCsv": 79.5,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 79.6,
+          "csv": 79.5,
+          "media": 79.545
+        }
+      ]
+    },
+    {
+      "clube": "manchester-united",
+      "temporada": "1958-59",
+      "jogadores": 22,
+      "mxCsv": 89,
+      "avgCsv": 76.6,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 89,
+          "maiores": [
+            "Harry Gregg"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "manchester-united",
+      "temporada": "1956-57",
+      "jogadores": 24,
+      "mxCsv": 89,
+      "avgCsv": 77.2,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.3,
+          "csv": 77.2,
+          "media": 77.208
+        }
+      ]
+    },
+    {
+      "clube": "manchester-united",
+      "temporada": "1957-58",
+      "jogadores": 31,
+      "mxCsv": 89,
+      "avgCsv": 76.5,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.6,
+          "csv": 76.5,
+          "media": 76.548
+        }
+      ]
+    },
+    {
+      "clube": "manchester-united",
+      "temporada": "2009-10",
+      "jogadores": 40,
+      "mxCsv": 92,
+      "avgCsv": 76.9,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.0,
+          "csv": 76.9,
+          "media": 76.925
+        }
+      ]
+    },
+    {
+      "clube": "manchester-united",
+      "temporada": "2010-11",
+      "jogadores": 37,
+      "mxCsv": 92,
+      "avgCsv": 77.6,
+      "divergencias": [
+        {
+          "campo": "destaque",
+          "publicado": "Nemanja Vidić",
+          "notaPublicada": 92,
+          "notaCsv": [
+            89
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 77.7,
+          "csv": 77.6,
+          "media": 77.568
+        }
+      ]
+    },
+    {
+      "clube": "norwich-city",
+      "temporada": "1988-89",
+      "jogadores": 19,
+      "mxCsv": 83,
+      "avgCsv": 76.9,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.0,
+          "csv": 76.9,
+          "media": 76.947
+        }
+      ]
+    },
+    {
+      "clube": "nottingham-forest",
+      "temporada": "1983-84",
+      "jogadores": 27,
+      "mxCsv": 83,
+      "avgCsv": 76.0,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 83,
+          "maiores": [
+            "Viv Anderson"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "tottenham",
+      "temporada": "1981-82",
+      "jogadores": 26,
+      "mxCsv": 89,
+      "avgCsv": 76.7,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 86,
+          "csv": 89,
+          "maiores": [
+            "Osvaldo Ardiles"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "arsenal",
+      "temporada": "2012-13",
+      "jogadores": 36,
+      "mxCsv": 84,
+      "avgCsv": 76.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 84,
+          "maiores": [
+            "Per Mertesacker"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "arsenal",
+      "temporada": "2013-14",
+      "jogadores": 34,
+      "mxCsv": 89,
+      "avgCsv": 76.9,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 85,
+          "csv": 89,
+          "maiores": [
+            "Mesut Özil"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "wolverhampton-wanderers",
+      "temporada": "1952-53",
+      "jogadores": 23,
+      "mxCsv": 89,
+      "avgCsv": 76.3,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.4,
+          "csv": 76.3,
+          "media": 76.348
+        }
+      ]
+    },
+    {
+      "clube": "aston-villa",
+      "temporada": "1995-96",
+      "jogadores": 29,
+      "mxCsv": 86,
+      "avgCsv": 76.1,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 85,
+          "csv": 86,
+          "maiores": [
+            "Alan Wright",
+            "Ugo Ehiogu"
+          ]
+        },
+        {
+          "campo": "destaque",
+          "publicado": "Dwight Yorke",
+          "notaPublicada": 85,
+          "notaCsv": [
+            80
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 76.2,
+          "csv": 76.1,
+          "media": 76.069
+        }
+      ]
+    },
+    {
+      "clube": "arsenal",
+      "temporada": "2024-25",
+      "jogadores": 31,
+      "mxCsv": 93,
+      "avgCsv": 78.9,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 92,
+          "csv": 93,
+          "maiores": [
+            "Gabriel"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "aston-villa",
+      "temporada": "1989-90",
+      "jogadores": 26,
+      "mxCsv": 88,
+      "avgCsv": 76.3,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.4,
+          "csv": 76.3,
+          "media": 76.346
+        }
+      ]
+    },
+    {
+      "clube": "arsenal",
+      "temporada": "2025-26",
+      "jogadores": 31,
+      "mxCsv": 93,
+      "avgCsv": 79.2,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 92,
+          "csv": 93,
+          "maiores": [
+            "Gabriel"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "chelsea",
+      "temporada": "1964-65",
+      "jogadores": 26,
+      "mxCsv": 82,
+      "avgCsv": 75.8,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 75.9,
+          "csv": 75.8,
+          "media": 75.846
+        }
+      ]
+    },
+    {
+      "clube": "chelsea",
+      "temporada": "1954-55",
+      "jogadores": 20,
+      "mxCsv": 82,
+      "avgCsv": 76.7,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.6,
+          "csv": 76.7,
+          "media": 76.65
+        }
+      ]
+    },
+    {
+      "clube": "derby-county",
+      "temporada": "1975-76",
+      "jogadores": 21,
+      "mxCsv": 89,
+      "avgCsv": 77.0,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.1,
+          "csv": 77.0,
+          "media": 77.048
+        }
+      ]
+    }
+  ]
+}

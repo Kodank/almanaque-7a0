@@ -1,0 +1,1235 @@
+{
+  "competicao": "la-liga",
+  "linhasCsv": 10425,
+  "elencosCsv": 388,
+  "notasCasadas": 10425,
+  "jogadoresComNota": 10425,
+  "elencosComNota": 388,
+  "linhasSemElenco": 0,
+  "problemas": [],
+  "elencosComDivergencia": 64,
+  "divergencias": [
+    {
+      "clube": "barcelona",
+      "temporada": "1954-55",
+      "jogadores": 26,
+      "mxCsv": 80,
+      "avgCsv": 75.5,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 85,
+          "csv": 80,
+          "maiores": [
+            "Antoni Ramallets",
+            "Joaquim Brugué",
+            "Jiří Hanke",
+            "Andreu Bosch",
+            "Joan Segarra",
+            "Villaverde",
+            "Eduardo Manchón"
+          ]
+        },
+        {
+          "campo": "destaque",
+          "publicado": "László Kubala",
+          "notaPublicada": 85,
+          "notaCsv": [
+            77
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 75.9,
+          "csv": 75.5,
+          "media": 75.538
+        }
+      ]
+    },
+    {
+      "clube": "barcelona",
+      "temporada": "1955-56",
+      "jogadores": 24,
+      "mxCsv": 83,
+      "avgCsv": 76.1,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 85,
+          "csv": 83,
+          "maiores": [
+            "Joan Segarra",
+            "Andreu Bosch"
+          ]
+        },
+        {
+          "campo": "destaque",
+          "publicado": "László Kubala",
+          "notaPublicada": 85,
+          "notaCsv": [
+            80
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 76.3,
+          "csv": 76.1,
+          "media": 76.125
+        }
+      ]
+    },
+    {
+      "clube": "barcelona",
+      "temporada": "1961-62",
+      "jogadores": 29,
+      "mxCsv": 85,
+      "avgCsv": 75.8,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.0,
+          "csv": 75.8,
+          "media": 75.828
+        }
+      ]
+    },
+    {
+      "clube": "barcelona",
+      "temporada": "1982-83",
+      "jogadores": 25,
+      "mxCsv": 95,
+      "avgCsv": 76.8,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 88,
+          "csv": 95,
+          "maiores": [
+            "Maradona"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "barcelona",
+      "temporada": "1983-84",
+      "jogadores": 31,
+      "mxCsv": 95,
+      "avgCsv": 75.8,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 88,
+          "csv": 95,
+          "maiores": [
+            "Maradona"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "barcelona",
+      "temporada": "1979-80",
+      "jogadores": 30,
+      "mxCsv": 89,
+      "avgCsv": 76.5,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 88,
+          "csv": 89,
+          "maiores": [
+            "Roberto Dinamite"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "barcelona",
+      "temporada": "1989-90",
+      "jogadores": 28,
+      "mxCsv": 94,
+      "avgCsv": 76.5,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.6,
+          "csv": 76.5,
+          "media": 76.5
+        }
+      ]
+    },
+    {
+      "clube": "barcelona",
+      "temporada": "1994-95",
+      "jogadores": 28,
+      "mxCsv": 95,
+      "avgCsv": 78.1,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 78.3,
+          "csv": 78.1,
+          "media": 78.143
+        }
+      ]
+    },
+    {
+      "clube": "barcelona",
+      "temporada": "2001-02",
+      "jogadores": 32,
+      "mxCsv": 92,
+      "avgCsv": 77.2,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 94,
+          "csv": 92,
+          "maiores": [
+            "Rivaldo"
+          ]
+        },
+        {
+          "campo": "destaque",
+          "publicado": "Rivaldo",
+          "notaPublicada": 94,
+          "notaCsv": [
+            92
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 77.3,
+          "csv": 77.2,
+          "media": 77.219
+        }
+      ]
+    },
+    {
+      "clube": "barcelona",
+      "temporada": "2000-01",
+      "jogadores": 27,
+      "mxCsv": 93,
+      "avgCsv": 78.5,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 96,
+          "csv": 93,
+          "maiores": [
+            "Rivaldo"
+          ]
+        },
+        {
+          "campo": "destaque",
+          "publicado": "Rivaldo",
+          "notaPublicada": 96,
+          "notaCsv": [
+            93
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 78.6,
+          "csv": 78.5,
+          "media": 78.481
+        }
+      ]
+    },
+    {
+      "clube": "barcelona",
+      "temporada": "1999-00",
+      "jogadores": 26,
+      "mxCsv": 94,
+      "avgCsv": 79.1,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 96,
+          "csv": 94,
+          "maiores": [
+            "Rivaldo"
+          ]
+        },
+        {
+          "campo": "destaque",
+          "publicado": "Rivaldo",
+          "notaPublicada": 96,
+          "notaCsv": [
+            94
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 79.2,
+          "csv": 79.1,
+          "media": 79.077
+        }
+      ]
+    },
+    {
+      "clube": "barcelona",
+      "temporada": "2012-13",
+      "jogadores": 28,
+      "mxCsv": 96,
+      "avgCsv": 81.4,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 81.1,
+          "csv": 81.4,
+          "media": 81.429
+        }
+      ]
+    },
+    {
+      "clube": "barcelona",
+      "temporada": "2010-11",
+      "jogadores": 32,
+      "mxCsv": 99,
+      "avgCsv": 79.7,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 79.8,
+          "csv": 79.7,
+          "media": 79.719
+        }
+      ]
+    },
+    {
+      "clube": "barcelona",
+      "temporada": "2021-22",
+      "jogadores": 39,
+      "mxCsv": 88,
+      "avgCsv": 77.8,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.9,
+          "csv": 77.8,
+          "media": 77.846
+        }
+      ]
+    },
+    {
+      "clube": "deportivo",
+      "temporada": "1993-94",
+      "jogadores": 28,
+      "mxCsv": 91,
+      "avgCsv": 75.8,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 75.9,
+          "csv": 75.8,
+          "media": 75.75
+        }
+      ]
+    },
+    {
+      "clube": "deportivo",
+      "temporada": "1999-00",
+      "jogadores": 27,
+      "mxCsv": 87,
+      "avgCsv": 76.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 85,
+          "csv": 87,
+          "maiores": [
+            "Djalminha"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "deportivo",
+      "temporada": "1994-95",
+      "jogadores": 22,
+      "mxCsv": 91,
+      "avgCsv": 78.0,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 78.1,
+          "csv": 78.0,
+          "media": 78.045
+        }
+      ]
+    },
+    {
+      "clube": "espanyol",
+      "temporada": "1972-73",
+      "jogadores": 27,
+      "mxCsv": 84,
+      "avgCsv": 75.6,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 84,
+          "maiores": [
+            "Roberto Martínez"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "mallorca",
+      "temporada": "2000-01",
+      "jogadores": 38,
+      "mxCsv": 87,
+      "avgCsv": 74.6,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 85,
+          "csv": 87,
+          "maiores": [
+            "Finidi George"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "real-madrid",
+      "temporada": "1953-54",
+      "jogadores": 35,
+      "mxCsv": 85,
+      "avgCsv": 74.4,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 93,
+          "csv": 85,
+          "maiores": [
+            "Di Stéfano"
+          ]
+        },
+        {
+          "campo": "destaque",
+          "publicado": "Alfredo Di Stéfano",
+          "notaPublicada": 93,
+          "notaCsv": [
+            85
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 74.6,
+          "csv": 74.4,
+          "media": 74.4
+        }
+      ]
+    },
+    {
+      "clube": "real-madrid",
+      "temporada": "1955-56",
+      "jogadores": 23,
+      "mxCsv": 91,
+      "avgCsv": 76.5,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.7,
+          "csv": 76.5,
+          "media": 76.522
+        }
+      ]
+    },
+    {
+      "clube": "real-madrid",
+      "temporada": "1954-55",
+      "jogadores": 22,
+      "mxCsv": 84,
+      "avgCsv": 76.7,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 85,
+          "csv": 84,
+          "maiores": [
+            "Di Stéfano"
+          ]
+        },
+        {
+          "campo": "destaque",
+          "publicado": "Alfredo Di Stéfano",
+          "notaPublicada": 85,
+          "notaCsv": [
+            84
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "real-madrid",
+      "temporada": "1948-49",
+      "jogadores": 22,
+      "mxCsv": 84,
+      "avgCsv": 76.5,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.6,
+          "csv": 76.5,
+          "media": 76.545
+        }
+      ]
+    },
+    {
+      "clube": "real-madrid",
+      "temporada": "1991-92",
+      "jogadores": 22,
+      "mxCsv": 91,
+      "avgCsv": 78.4,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 92,
+          "csv": 91,
+          "maiores": [
+            "Hugo Sánchez"
+          ]
+        },
+        {
+          "campo": "destaque",
+          "publicado": "Gheorghe Hagi",
+          "notaPublicada": 92,
+          "notaCsv": [
+            89
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 78.6,
+          "csv": 78.4,
+          "media": 78.409
+        }
+      ]
+    },
+    {
+      "clube": "real-madrid",
+      "temporada": "1982-83",
+      "jogadores": 25,
+      "mxCsv": 86,
+      "avgCsv": 76.4,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.5,
+          "csv": 76.4,
+          "media": 76.4
+        }
+      ]
+    },
+    {
+      "clube": "real-madrid",
+      "temporada": "1998-99",
+      "jogadores": 30,
+      "mxCsv": 91,
+      "avgCsv": 78.0,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 93,
+          "csv": 91,
+          "maiores": [
+            "Davor Šuker",
+            "Raúl González"
+          ]
+        },
+        {
+          "campo": "destaque",
+          "publicado": "Davor Šuker",
+          "notaPublicada": 93,
+          "notaCsv": [
+            91
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 78.1,
+          "csv": 78.0,
+          "media": 78.0
+        }
+      ]
+    },
+    {
+      "clube": "real-madrid",
+      "temporada": "1992-93",
+      "jogadores": 27,
+      "mxCsv": 88,
+      "avgCsv": 76.1,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 87,
+          "csv": 88,
+          "maiores": [
+            "Prosinečki"
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 76.2,
+          "csv": 76.1,
+          "media": 76.148
+        }
+      ]
+    },
+    {
+      "clube": "real-madrid",
+      "temporada": "1996-97",
+      "jogadores": 26,
+      "mxCsv": 91,
+      "avgCsv": 78.2,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 94,
+          "csv": 91,
+          "maiores": [
+            "Davor Šuker",
+            "Roberto Carlos"
+          ]
+        },
+        {
+          "campo": "destaque",
+          "publicado": "Davor Šuker",
+          "notaPublicada": 94,
+          "notaCsv": [
+            91
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 78.3,
+          "csv": 78.2,
+          "media": 78.154
+        }
+      ]
+    },
+    {
+      "clube": "real-madrid",
+      "temporada": "1997-98",
+      "jogadores": 28,
+      "mxCsv": 92,
+      "avgCsv": 79.1,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 93,
+          "csv": 92,
+          "maiores": [
+            "Davor Šuker"
+          ]
+        },
+        {
+          "campo": "destaque",
+          "publicado": "Davor Šuker",
+          "notaPublicada": 93,
+          "notaCsv": [
+            92
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 79.2,
+          "csv": 79.1,
+          "media": 79.143
+        }
+      ]
+    },
+    {
+      "clube": "real-madrid",
+      "temporada": "1994-95",
+      "jogadores": 26,
+      "mxCsv": 93,
+      "avgCsv": 76.9,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.0,
+          "csv": 76.9,
+          "media": 76.923
+        }
+      ]
+    },
+    {
+      "clube": "real-madrid",
+      "temporada": "2013-14",
+      "jogadores": 26,
+      "mxCsv": 97,
+      "avgCsv": 83.9,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 84.0,
+          "csv": 83.9,
+          "media": 83.923
+        }
+      ]
+    },
+    {
+      "clube": "real-madrid",
+      "temporada": "2011-12",
+      "jogadores": 31,
+      "mxCsv": 96,
+      "avgCsv": 80.3,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 80.4,
+          "csv": 80.3,
+          "media": 80.29
+        }
+      ]
+    },
+    {
+      "clube": "real-madrid",
+      "temporada": "2017-18",
+      "jogadores": 29,
+      "mxCsv": 96,
+      "avgCsv": 82.2,
+      "divergencias": [
+        {
+          "campo": "destaque",
+          "publicado": "Cristiano Ronaldo",
+          "notaPublicada": 96,
+          "notaCsv": [
+            94
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "real-madrid",
+      "temporada": "2025-26",
+      "jogadores": 36,
+      "mxCsv": 95,
+      "avgCsv": 78.9,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 79.1,
+          "csv": 78.9,
+          "media": 78.944
+        }
+      ]
+    },
+    {
+      "clube": "real-madrid",
+      "temporada": "2016-17",
+      "jogadores": 27,
+      "mxCsv": 97,
+      "avgCsv": 83.1,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 83.2,
+          "csv": 83.1,
+          "media": 83.148
+        }
+      ]
+    },
+    {
+      "clube": "real-sociedad",
+      "temporada": "1979-80",
+      "jogadores": 24,
+      "mxCsv": 88,
+      "avgCsv": 75.9,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.0,
+          "csv": 75.9,
+          "media": 75.917
+        }
+      ]
+    },
+    {
+      "clube": "athletic-bilbao",
+      "temporada": "1955-56",
+      "jogadores": 19,
+      "mxCsv": 83,
+      "avgCsv": 76.9,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.0,
+          "csv": 76.9,
+          "media": 76.947
+        }
+      ]
+    },
+    {
+      "clube": "athletic-bilbao",
+      "temporada": "1983-84",
+      "jogadores": 22,
+      "mxCsv": 88,
+      "avgCsv": 76.5,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.6,
+          "csv": 76.5,
+          "media": 76.545
+        }
+      ]
+    },
+    {
+      "clube": "real-sociedad",
+      "temporada": "1982-83",
+      "jogadores": 23,
+      "mxCsv": 86,
+      "avgCsv": 77.3,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.4,
+          "csv": 77.3,
+          "media": 77.348
+        }
+      ]
+    },
+    {
+      "clube": "real-sociedad",
+      "temporada": "1987-88",
+      "jogadores": 25,
+      "mxCsv": 84,
+      "avgCsv": 76.0,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 84,
+          "maiores": [
+            "José Mari Bakero"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "sevilla",
+      "temporada": "1955-56",
+      "jogadores": 26,
+      "mxCsv": 88,
+      "avgCsv": 76.3,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.4,
+          "csv": 76.3,
+          "media": 76.346
+        }
+      ]
+    },
+    {
+      "clube": "sevilla",
+      "temporada": "1959-60",
+      "jogadores": 26,
+      "mxCsv": 85,
+      "avgCsv": 76.2,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 85,
+          "maiores": [
+            "Agüero"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "sevilla",
+      "temporada": "2009-10",
+      "jogadores": 35,
+      "mxCsv": 86,
+      "avgCsv": 75.0,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 75.2,
+          "csv": 75.0,
+          "media": 75.0
+        }
+      ]
+    },
+    {
+      "clube": "sevilla",
+      "temporada": "2019-20",
+      "jogadores": 29,
+      "mxCsv": 88,
+      "avgCsv": 76.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 88,
+          "maiores": [
+            "Bono"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "valencia",
+      "temporada": "1948-49",
+      "jogadores": 21,
+      "mxCsv": 86,
+      "avgCsv": 77.2,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 86,
+          "maiores": [
+            "Antonio Puchades"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "valencia",
+      "temporada": "1947-48",
+      "jogadores": 24,
+      "mxCsv": 86,
+      "avgCsv": 76.5,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 86,
+          "maiores": [
+            "Antonio Puchades"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "valencia",
+      "temporada": "1999-00",
+      "jogadores": 30,
+      "mxCsv": 88,
+      "avgCsv": 76.2,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.3,
+          "csv": 76.2,
+          "media": 76.2
+        }
+      ]
+    },
+    {
+      "clube": "valencia",
+      "temporada": "2001-02",
+      "jogadores": 29,
+      "mxCsv": 87,
+      "avgCsv": 76.8,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 87,
+          "maiores": [
+            "Roberto Ayala",
+            "Pablo Aimar"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "valencia",
+      "temporada": "2003-04",
+      "jogadores": 32,
+      "mxCsv": 89,
+      "avgCsv": 76.0,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 88,
+          "csv": 89,
+          "maiores": [
+            "Roberto Ayala"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "valencia",
+      "temporada": "2006-07",
+      "jogadores": 40,
+      "mxCsv": 88,
+      "avgCsv": 75.7,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 87,
+          "csv": 88,
+          "maiores": [
+            "Roberto Ayala"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "villarreal",
+      "temporada": "2007-08",
+      "jogadores": 30,
+      "mxCsv": 85,
+      "avgCsv": 75.4,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 75.6,
+          "csv": 75.4,
+          "media": 75.4
+        }
+      ]
+    },
+    {
+      "clube": "villarreal",
+      "temporada": "2010-11",
+      "jogadores": 33,
+      "mxCsv": 84,
+      "avgCsv": 74.7,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 74.9,
+          "csv": 74.7,
+          "media": 74.697
+        }
+      ]
+    },
+    {
+      "clube": "atletico-madrid",
+      "temporada": "1960-61",
+      "jogadores": 31,
+      "mxCsv": 86,
+      "avgCsv": 75.5,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 86,
+          "maiores": [
+            "Vavá"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "atletico-madrid",
+      "temporada": "1978-79",
+      "jogadores": 27,
+      "mxCsv": 83,
+      "avgCsv": 75.1,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 75.2,
+          "csv": 75.1,
+          "media": 75.148
+        }
+      ]
+    },
+    {
+      "clube": "atletico-madrid",
+      "temporada": "1982-83",
+      "jogadores": 26,
+      "mxCsv": 89,
+      "avgCsv": 75.8,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 75.9,
+          "csv": 75.8,
+          "media": 75.846
+        }
+      ]
+    },
+    {
+      "clube": "atletico-madrid",
+      "temporada": "1995-96",
+      "jogadores": 24,
+      "mxCsv": 87,
+      "avgCsv": 76.4,
+      "divergencias": [
+        {
+          "campo": "destaque",
+          "publicado": "José Francisco Molina",
+          "notaPublicada": 87,
+          "notaCsv": [
+            83
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 76.8,
+          "csv": 76.4,
+          "media": 76.375
+        }
+      ]
+    },
+    {
+      "clube": "atletico-madrid",
+      "temporada": "2019-20",
+      "jogadores": 33,
+      "mxCsv": 86,
+      "avgCsv": 77.2,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 85,
+          "csv": 86,
+          "maiores": [
+            "Thomas Partey"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "atletico-madrid",
+      "temporada": "2015-16",
+      "jogadores": 31,
+      "mxCsv": 94,
+      "avgCsv": 77.5,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.6,
+          "csv": 77.5,
+          "media": 77.484
+        }
+      ]
+    },
+    {
+      "clube": "atletico-madrid",
+      "temporada": "2014-15",
+      "jogadores": 31,
+      "mxCsv": 88,
+      "avgCsv": 76.5,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.6,
+          "csv": 76.5,
+          "media": 76.452
+        }
+      ]
+    },
+    {
+      "clube": "atletico-madrid",
+      "temporada": "2020-21",
+      "jogadores": 37,
+      "mxCsv": 88,
+      "avgCsv": 76.6,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 90,
+          "csv": 88,
+          "maiores": [
+            "Jan Oblak"
+          ]
+        },
+        {
+          "campo": "destaque",
+          "publicado": "Luis Suárez",
+          "notaPublicada": 90,
+          "notaCsv": [
+            86
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 76.9,
+          "csv": 76.6,
+          "media": 76.649
+        }
+      ]
+    },
+    {
+      "clube": "atletico-madrid",
+      "temporada": "2025-26",
+      "jogadores": 37,
+      "mxCsv": 91,
+      "avgCsv": 76.8,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 87,
+          "csv": 91,
+          "maiores": [
+            "Julián Alvarez"
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 76.7,
+          "csv": 76.8,
+          "media": 76.838
+        }
+      ]
+    },
+    {
+      "clube": "atletico-madrid",
+      "temporada": "2023-24",
+      "jogadores": 30,
+      "mxCsv": 90,
+      "avgCsv": 77.4,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.1,
+          "csv": 77.4,
+          "media": 77.367
+        }
+      ]
+    },
+    {
+      "clube": "atletico-madrid",
+      "temporada": "2024-25",
+      "jogadores": 27,
+      "mxCsv": 92,
+      "avgCsv": 78.2,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 90,
+          "csv": 92,
+          "maiores": [
+            "Julián Alvarez"
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 77.9,
+          "csv": 78.2,
+          "media": 78.185
+        }
+      ]
+    },
+    {
+      "clube": "atletico-madrid",
+      "temporada": "2022-23",
+      "jogadores": 28,
+      "mxCsv": 90,
+      "avgCsv": 78.5,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 78.6,
+          "csv": 78.5,
+          "media": 78.464
+        }
+      ]
+    }
+  ]
+}

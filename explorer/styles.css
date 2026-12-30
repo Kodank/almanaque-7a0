@@ -653,6 +653,14 @@ body.comp-sem-nota .player-row > div { min-width: 0; }
   .tbl-rank td:nth-child(3) { grid-column: 3; grid-row: 1; }
   .tbl-rank td:nth-child(4) { grid-column: 3; grid-row: 2; }
   .tbl-rank td:nth-child(5) { grid-column: 4; grid-row: 1; }
+  body.comp-clube .tbl-rank tbody tr {
+    grid-template-columns: 22px 40px minmax(0, 1fr) auto;
+    padding: 5px 8px;
+    margin-bottom: 4px;
+  }
+  body.comp-clube .tbl-rank td:nth-child(4) { display: none; }
+  body.comp-clube .tbl-rank .name { font-size: 15px; }
+  body.comp-clube .tbl-rank .ovr { min-width: 36px; }
 
   .tbl-squad-rank tbody tr { grid-template-columns: 28px 52px minmax(0, 1fr); }
   .tbl-squad-rank td:nth-child(1) { grid-column: 1; grid-row: 1 / span 2; }

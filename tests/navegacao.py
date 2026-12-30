@@ -275,15 +275,17 @@ def run_viewport(browser, width, height, label):
         if page.locator("#main .empty, #main tr, #main .player-row").count() == 0:
             fail(f"{label}: busca em {nome} não renderizou")
         page.fill("#q", "")
-        rated = comp_id in ("copa", "brasileirao")
-        exercise_filters(page, copa=(comp_id == "copa"), rated=(comp_id == "brasileirao"))
+        rated = comp_id != "liga-argentina"
+        exercise_filters(page, copa=(comp_id == "copa"), rated=(rated and comp_id != "copa"))
         page.click('.tab[data-view="ranking"]')
         page.wait_for_timeout(80)
         if rated:
             if page.locator("tbody tr").count() == 0:
                 fail(f"{label}: ranking de {nome} vazio")
-            if comp_id == "brasileirao" and "Notas individuais não publicadas" in page.inner_text("#main"):
-                fail(f"{label}: ranking do Brasileirão ainda esconde as notas")
+            if comp_id != "copa" and "Notas individuais não publicadas" in page.inner_text("#main"):
+                fail(f"{label}: ranking de {nome} ainda esconde as notas")
+            if comp_id != "copa" and nome in page.inner_text("#main"):
+                fail(f"{label}: ranking de {nome} repete o nome da competição")
         else:
             text = page.inner_text("#main")
             if "Notas individuais não publicadas" not in text and "não publica as notas individuais" not in text:
@@ -548,15 +550,15 @@ def run_extra(browser):
     page.evaluate("() => navigator.serviceWorker.ready")
     page.wait_for_timeout(400)
     keys = page.evaluate("() => caches.keys()")
-    if "almanaque-7a0-v15" not in keys:
-        fail("Cache: service worker novo não criou v15: " + str(keys))
-    elif any(k != "almanaque-7a0-v15" for k in keys):
+    if "almanaque-7a0-v16" not in keys:
+        fail("Cache: service worker novo não criou v16: " + str(keys))
+    elif any(k != "almanaque-7a0-v16" for k in keys):
         fail("Cache: sobrou cache antigo: " + str(keys))
     else:
-        ok("Cache: só o v15 ficou depois da atualização")
+        ok("Cache: só o v16 ficou depois da atualização")
     html = page.content()
-    if "explorer/data.js?v=15" not in html:
-        fail("Cache: data.js sem ?v=15")
+    if "explorer/data.js?v=16" not in html:
+        fail("Cache: data.js sem ?v=16")
     context.close()
 
     # offline de competição nunca visitada e volta da internet

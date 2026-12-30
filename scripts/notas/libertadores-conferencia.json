@@ -1,0 +1,632 @@
+{
+  "competicao": "libertadores",
+  "linhasCsv": 4778,
+  "elencosCsv": 185,
+  "notasCasadas": 4778,
+  "jogadoresComNota": 4778,
+  "elencosComNota": 185,
+  "linhasSemElenco": 0,
+  "problemas": [],
+  "elencosComDivergencia": 36,
+  "divergencias": [
+    {
+      "clube": "argentinos-juniors",
+      "temporada": "1985",
+      "jogadores": 19,
+      "mxCsv": 89,
+      "avgCsv": 79.1,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 89,
+          "maiores": [
+            "Sergio Batista"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "athletico-paranaense",
+      "temporada": "2022",
+      "jogadores": 23,
+      "mxCsv": 83,
+      "avgCsv": 78.7,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 78.6,
+          "csv": 78.7,
+          "media": 78.696
+        }
+      ]
+    },
+    {
+      "clube": "america-de-cali",
+      "temporada": "1996",
+      "jogadores": 20,
+      "mxCsv": 87,
+      "avgCsv": 77.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 87,
+          "maiores": [
+            "Jorge Bermúdez"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "libertad",
+      "temporada": "1977",
+      "jogadores": 22,
+      "mxCsv": 83,
+      "avgCsv": 77.0,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.1,
+          "csv": 77.0,
+          "media": 77.045
+        }
+      ]
+    },
+    {
+      "clube": "millonarios",
+      "temporada": "1974",
+      "jogadores": 22,
+      "mxCsv": 83,
+      "avgCsv": 77.0,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.1,
+          "csv": 77.0,
+          "media": 77.045
+        }
+      ]
+    },
+    {
+      "clube": "nacional-uru",
+      "temporada": "1971",
+      "jogadores": 17,
+      "mxCsv": 94,
+      "avgCsv": 78.6,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 78.7,
+          "csv": 78.6,
+          "media": 78.647
+        }
+      ]
+    },
+    {
+      "clube": "olimpia",
+      "temporada": "1960",
+      "jogadores": 13,
+      "mxCsv": 83,
+      "avgCsv": 79.8,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 79.9,
+          "csv": 79.8,
+          "media": 79.846
+        }
+      ]
+    },
+    {
+      "clube": "palmeiras",
+      "temporada": "1968",
+      "jogadores": 20,
+      "mxCsv": 92,
+      "avgCsv": 78.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 87,
+          "csv": 92,
+          "maiores": [
+            "Ademir da Guia"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "palmeiras",
+      "temporada": "2022",
+      "jogadores": 32,
+      "mxCsv": 89,
+      "avgCsv": 76.6,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 87,
+          "csv": 89,
+          "maiores": [
+            "Gustavo Scarpa"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "palmeiras",
+      "temporada": "2023",
+      "jogadores": 32,
+      "mxCsv": 87,
+      "avgCsv": 76.5,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 86,
+          "csv": 87,
+          "maiores": [
+            "Joaquín Piquerez"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "palmeiras",
+      "temporada": "2001",
+      "jogadores": 25,
+      "mxCsv": 92,
+      "avgCsv": 77.6,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 92,
+          "maiores": [
+            "Marcão"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "palmeiras",
+      "temporada": "1999",
+      "jogadores": 23,
+      "mxCsv": 94,
+      "avgCsv": 80.6,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 89,
+          "csv": 94,
+          "maiores": [
+            "Marcão"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "penarol",
+      "temporada": "1970",
+      "jogadores": 23,
+      "mxCsv": 95,
+      "avgCsv": 77.4,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 91,
+          "csv": 95,
+          "maiores": [
+            "Elías Figueroa"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "penarol",
+      "temporada": "1966",
+      "jogadores": 18,
+      "mxCsv": 92,
+      "avgCsv": 79.8,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 91,
+          "csv": 92,
+          "maiores": [
+            "Mazurkiewicz"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "penarol",
+      "temporada": "1968",
+      "jogadores": 19,
+      "mxCsv": 92,
+      "avgCsv": 78.7,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 91,
+          "csv": 92,
+          "maiores": [
+            "Mazurkiewicz"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "penarol",
+      "temporada": "1969",
+      "jogadores": 19,
+      "mxCsv": 92,
+      "avgCsv": 79.2,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 91,
+          "csv": 92,
+          "maiores": [
+            "Mazurkiewicz"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "racing",
+      "temporada": "1967",
+      "jogadores": 21,
+      "mxCsv": 91,
+      "avgCsv": 79.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 89,
+          "csv": 91,
+          "maiores": [
+            "Roberto Perfumo"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "river-plate",
+      "temporada": "1986",
+      "jogadores": 27,
+      "mxCsv": 92,
+      "avgCsv": 78.1,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 78.2,
+          "csv": 78.1,
+          "media": 78.148
+        }
+      ]
+    },
+    {
+      "clube": "river-plate",
+      "temporada": "1976",
+      "jogadores": 27,
+      "mxCsv": 95,
+      "avgCsv": 79.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 88,
+          "csv": 95,
+          "maiores": [
+            "Passarella"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "santos",
+      "temporada": "1963",
+      "jogadores": 32,
+      "mxCsv": 99,
+      "avgCsv": 77.3,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.4,
+          "csv": 77.3,
+          "media": 77.344
+        }
+      ]
+    },
+    {
+      "clube": "sao-paulo",
+      "temporada": "2008",
+      "jogadores": 32,
+      "mxCsv": 92,
+      "avgCsv": 77.9,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 91,
+          "csv": 92,
+          "maiores": [
+            "Adriano"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "sao-paulo",
+      "temporada": "1972",
+      "jogadores": 19,
+      "mxCsv": 90,
+      "avgCsv": 78.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 89,
+          "csv": 90,
+          "maiores": [
+            "Toninho"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "boca-juniors",
+      "temporada": "1977",
+      "jogadores": 20,
+      "mxCsv": 87,
+      "avgCsv": 78.7,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 87,
+          "maiores": [
+            "Tarantini",
+            "Vicente Pernía",
+            "Hugo Gatti"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "atletico-nacional",
+      "temporada": "1995",
+      "jogadores": 22,
+      "mxCsv": 89,
+      "avgCsv": 77.5,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 89,
+          "maiores": [
+            "Aristizábal"
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 77.6,
+          "csv": 77.5,
+          "media": 77.545
+        }
+      ]
+    },
+    {
+      "clube": "boca-juniors",
+      "temporada": "2020",
+      "jogadores": 30,
+      "mxCsv": 83,
+      "avgCsv": 77.2,
+      "divergencias": [
+        {
+          "campo": "destaque",
+          "publicado": "Carlos Tevez",
+          "notaPublicada": 83,
+          "notaCsv": [
+            80
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 77.3,
+          "csv": 77.2,
+          "media": 77.233
+        }
+      ]
+    },
+    {
+      "clube": "boca-juniors",
+      "temporada": "2022",
+      "jogadores": 34,
+      "mxCsv": 84,
+      "avgCsv": 77.0,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 86,
+          "csv": 84,
+          "maiores": [
+            "Agustín Rossi"
+          ]
+        },
+        {
+          "campo": "destaque",
+          "publicado": "Agustín Rossi",
+          "notaPublicada": 86,
+          "notaCsv": [
+            84
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 77.1,
+          "csv": 77.0,
+          "media": 77.029
+        }
+      ]
+    },
+    {
+      "clube": "boca-juniors",
+      "temporada": "2012",
+      "jogadores": 23,
+      "mxCsv": 87,
+      "avgCsv": 77.2,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 85,
+          "csv": 87,
+          "maiores": [
+            "Agustín Orión"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "cruzeiro",
+      "temporada": "2014",
+      "jogadores": 31,
+      "mxCsv": 89,
+      "avgCsv": 77.6,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 78.0,
+          "csv": 77.6,
+          "media": 77.613
+        }
+      ]
+    },
+    {
+      "clube": "cruzeiro",
+      "temporada": "1976",
+      "jogadores": 26,
+      "mxCsv": 90,
+      "avgCsv": 79.4,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 89,
+          "csv": 90,
+          "maiores": [
+            "Jairzinho"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "corinthians",
+      "temporada": "2015",
+      "jogadores": 29,
+      "mxCsv": 90,
+      "avgCsv": 78.1,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 90,
+          "maiores": [
+            "Renato Augusto"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "cruzeiro",
+      "temporada": "2009",
+      "jogadores": 37,
+      "mxCsv": 87,
+      "avgCsv": 75.4,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 87,
+          "maiores": [
+            "Ramires"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "estudiantes",
+      "temporada": "1970",
+      "jogadores": 20,
+      "mxCsv": 83,
+      "avgCsv": 79.1,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 78.9,
+          "csv": 79.1,
+          "media": 79.05
+        }
+      ]
+    },
+    {
+      "clube": "fluminense",
+      "temporada": "2012",
+      "jogadores": 26,
+      "mxCsv": 88,
+      "avgCsv": 78.5,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 88,
+          "maiores": [
+            "Deco",
+            "Fred"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "gremio",
+      "temporada": "2018",
+      "jogadores": 39,
+      "mxCsv": 87,
+      "avgCsv": 77.0,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 83,
+          "csv": 87,
+          "maiores": [
+            "Pedro Geromel"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "gremio",
+      "temporada": "2007",
+      "jogadores": 22,
+      "mxCsv": 88,
+      "avgCsv": 77.8,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 78.0,
+          "csv": 77.8,
+          "media": 77.773
+        }
+      ]
+    },
+    {
+      "clube": "lanus",
+      "temporada": "2017",
+      "jogadores": 33,
+      "mxCsv": 88,
+      "avgCsv": 75.5,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 75.6,
+          "csv": 75.5,
+          "media": 75.545
+        }
+      ]
+    }
+  ]
+}
