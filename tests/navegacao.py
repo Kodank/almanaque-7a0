@@ -117,8 +117,17 @@ def select_comp(page, comp_id):
     page.wait_for_timeout(150)
 
 
+def open_filters(page):
+    toggle = page.locator("#f-toggle")
+    if toggle.count() and toggle.is_visible():
+        if page.locator("#filters").evaluate("el => getComputedStyle(el).display") == "none":
+            toggle.click()
+            page.wait_for_timeout(50)
+
+
 def exercise_filters(page, copa: bool):
     page.click('.tab[data-view="buscar"]')
+    open_filters(page)
     team = page.locator("#f-team option").nth(1)
     if team.count():
         page.select_option("#f-team", team.get_attribute("value"))
@@ -126,7 +135,10 @@ def exercise_filters(page, copa: bool):
     if cup.count():
         page.select_option("#f-cup", cup.get_attribute("value"))
     page.select_option("#f-pos", "CA")
-    page.select_option("#f-foot", "destro")
+    if copa:
+        page.select_option("#f-foot", "destro")
+    elif page.locator("#f-foot").is_visible():
+        fail("Filtro Pé apareceu numa competição de clube")
     page.locator("#f-ovr").fill("80")
     page.locator("#f-ovr").dispatch_event("input")
     page.check("#f-legends")
@@ -218,6 +230,11 @@ def run_viewport(browser, width, height, label):
     body = page.inner_text("#main")
     if "Maradona" not in body or "99" not in body:
         fail(f"{label}: busca da Copa não mostrou Maradona 99")
+    page.fill("#q", "Tostão")
+    page.wait_for_timeout(80)
+    if "90" not in page.inner_text("#main"):
+        fail(f"{label}: Tostão 1970 não aparece com nota 90")
+    page.fill("#q", "")
     page.click('.tab[data-view="ranking"]')
     page.wait_for_timeout(80)
     first = page.locator("tbody tr").first.inner_text()
@@ -232,6 +249,13 @@ def run_viewport(browser, width, height, label):
         # o nome no almanaque pode ser Pelé
         if "1970" not in page.inner_text("#main"):
             fail(f"{label}: elenco Brasil 1970 não abriu")
+    link = page.locator("a.src-link")
+    if link.count() == 0:
+        fail(f"{label}: Brasil 1970 sem link do 7a0")
+    else:
+        href = link.first.get_attribute("href") or ""
+        if href != "https://7a0.com.br/copas/1970/bra":
+            fail(f"{label}: link da Copa inesperado: {href}")
     shot(page, f"{label}-copa-brasil-1970")
     page.fill("#q", "")
 
@@ -253,8 +277,10 @@ def run_viewport(browser, width, height, label):
                 fail(f"{label}: ranking da Copa vazio")
         else:
             text = page.inner_text("#main")
-            if "não publica a nota" not in text and page.locator("tbody tr").count() == 0:
-                fail(f"{label}: ranking de {nome} sem mensagem e sem linhas")
+            if "não publica as notas individuais" not in text:
+                fail(f"{label}: ranking de {nome} sem a explicação das notas")
+            if page.locator("tbody tr").count() == 0:
+                fail(f"{label}: ranking de elencos de {nome} vazio")
             page.click('.tab[data-view="buscar"]')
             if page.locator(".ovr-none").count() == 0 and "sem nota" not in page.inner_text("#main"):
                 fail(f"{label}: {nome} não mostrou sem nota")
@@ -378,8 +404,13 @@ def run_offline(browser):
         fail("Offline: a Copa não abriu depois da primeira visita: " + str(exc))
         context.close()
         return
+    if page.input_value("#f-comp") != "brasileirao" or page.inner_text("#stat-squads") != "286":
+        fail("Offline: o Brasileirão já visitado não voltou depois de recarregar")
+    else:
+        ok("Offline: Brasileirão já visitado abriu depois de recarregar")
+    select_comp(page, "copa")
     if page.inner_text("#stat-squads") != "302":
-        fail("Offline: números da Copa não voltaram")
+        fail("Offline: a Copa não abriu sem rede")
     else:
         ok("Offline: Copa abriu depois da primeira visita")
     select_comp(page, "brasileirao")
@@ -391,6 +422,157 @@ def run_offline(browser):
     context.close()
 
 
+def run_extra(browser):
+    # troca rápida com atraso
+    context = browser.new_context(viewport={"width": 1366, "height": 900}, locale="pt-BR")
+    page = context.new_page()
+    bucket = {"console": [], "responses": [], "requests": []}
+    attach_listeners(page, bucket)
+
+    def delay_laliga(route):
+        time.sleep(1.2)
+        route.continue_()
+
+    page.route("**/explorer/data/la-liga.js*", delay_laliga)
+    page.goto(BASE, wait_until="domcontentloaded")
+    wait_ready(page)
+    page.select_option("#f-comp", "la-liga")
+    page.wait_for_timeout(150)
+    page.select_option("#f-comp", "copa")
+    page.wait_for_timeout(1800)
+    if page.input_value("#f-comp") != "copa":
+        fail("Troca rápida: seletor não ficou na Copa")
+    if page.inner_text("#stat-squads") != "302":
+        fail("Troca rápida: a lista não voltou para a Copa, elencos=" + page.inner_text("#stat-squads"))
+    elif "La Liga" in page.inner_text("#eyebrow"):
+        fail("Troca rápida: cabeçalho ficou na La Liga")
+    else:
+        ok("Troca rápida: Copa venceu o carregamento atrasado da La Liga")
+    context.close()
+
+    # altura da área fixa e overall mínimo no celular
+    context = browser.new_context(viewport={"width": 390, "height": 844}, locale="pt-BR")
+    page = context.new_page()
+    page.goto(BASE, wait_until="networkidle")
+    wait_ready(page)
+    page.click('.tab[data-view="buscar"]')
+    pin = page.locator("#chrome-pin").bounding_box()
+    if not pin:
+        fail("Celular: não achei a área fixa")
+    elif pin["height"] > 360:
+        fail(f"Celular: área fixa com {pin['height']:.0f}px, acima de 360")
+    else:
+        ok(f"Celular: área fixa com {pin['height']:.0f}px")
+    open_filters(page)
+    metrics = page.evaluate(
+        """() => {
+          const range = document.querySelector('label.ovr-range');
+          const label = document.getElementById('f-ovr-label');
+          const legends = document.getElementById('f-legends').closest('label');
+          const a = label.getBoundingClientRect();
+          const b = legends.getBoundingClientRect();
+          const overlap = !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+          return {
+            overflow: range.scrollWidth > range.clientWidth + 1,
+            scroll: range.scrollWidth,
+            client: range.clientWidth,
+            overlap,
+            text: label.textContent
+          };
+        }"""
+    )
+    if metrics["overflow"] or metrics["overlap"] or "64+" not in metrics["text"]:
+        fail(f"Celular: overall mínimo cortado ou sobreposto {metrics}")
+    else:
+        ok("Celular: overall mínimo visível, sem sobrepor Só lendas")
+    shot(page, "celular-filtros-abertos")
+
+    # pé escondido nas competições de clube
+    select_comp(page, "brasileirao")
+    open_filters(page)
+    if page.locator("#f-foot").is_visible():
+        fail("Celular: filtro Pé continua visível no Brasileirão")
+    else:
+        ok("Celular: filtro Pé escondido no Brasileirão")
+
+    # botão voltar
+    page.click('.tab[data-view="elencos"]')
+    page.fill("#q", "Flamengo")
+    page.locator("[data-open-team]").first.click()
+    page.locator('[data-open-cup="2025"]').click()
+    page.wait_for_selector(".player-row")
+    page.go_back()
+    page.wait_for_timeout(200)
+    if page.locator("#back-teams").count() == 0 or page.locator('[data-open-cup="2025"]').count() == 0:
+        fail("Voltar: não voltou do elenco para o clube")
+    elif "consultar.html" not in page.url:
+        fail("Voltar: saiu do almanaque")
+    else:
+        ok("Voltar: do elenco voltou para as temporadas do clube")
+    page.reload(wait_until="networkidle")
+    wait_ready(page)
+    if page.input_value("#f-comp") != "brasileirao":
+        fail("Recarregar: não manteve o Brasileirão")
+    else:
+        ok("Recarregar: manteve a competição atual")
+    context.close()
+
+    # versão do cache e limpeza
+    context = browser.new_context(viewport={"width": 390, "height": 844}, locale="pt-BR")
+    page = context.new_page()
+    page.goto(BASE, wait_until="networkidle")
+    wait_ready(page)
+    page.evaluate("() => caches.open('almanaque-7a0-v10')")
+    page.evaluate("() => navigator.serviceWorker.getRegistrations().then(rs => Promise.all(rs.map(r => r.unregister())))")
+    page.reload(wait_until="networkidle")
+    wait_ready(page)
+    page.evaluate("() => navigator.serviceWorker.ready")
+    page.wait_for_timeout(400)
+    keys = page.evaluate("() => caches.keys()")
+    if "almanaque-7a0-v12" not in keys:
+        fail("Cache: service worker novo não criou v12: " + str(keys))
+    elif any(k != "almanaque-7a0-v12" for k in keys):
+        fail("Cache: sobrou cache antigo: " + str(keys))
+    else:
+        ok("Cache: só o v12 ficou depois da atualização")
+    html = page.content()
+    if "explorer/data.js?v=12" not in html:
+        fail("Cache: data.js sem ?v=12")
+    context.close()
+
+    # offline de competição nunca visitada e volta da internet
+    context = browser.new_context(viewport={"width": 390, "height": 844}, locale="pt-BR")
+    page = context.new_page()
+    bucket = {"console": [], "responses": [], "requests": []}
+    attach_listeners(page, bucket)
+    page.goto(BASE, wait_until="networkidle")
+    wait_ready(page)
+    page.evaluate("() => navigator.serviceWorker.ready")
+    page.reload(wait_until="networkidle")
+    wait_ready(page)
+    context.set_offline(True)
+    page.select_option("#f-comp", "la-liga")
+    page.wait_for_timeout(800)
+    text = page.inner_text("#main")
+    if "ainda não foi baixada" not in text:
+        fail("Offline nova: mensagem ausente: " + text[:180])
+    if page.input_value("#f-comp") != "la-liga" or "la liga" not in page.inner_text("#eyebrow").lower():
+        fail("Offline nova: cabeçalho não acompanhou o seletor")
+    if "Unexpected token" in " ".join(bucket["console"]):
+        fail("Offline nova: JS tentou ler HTML como dados")
+    context.set_offline(False)
+    page.wait_for_function(
+        "() => document.getElementById('stat-squads').textContent === '388'",
+        timeout=15000,
+    )
+    if page.inner_text("#stat-squads") != "388":
+        fail("Volta online: La Liga não carregou sozinha")
+    else:
+        ok("Offline nova: mensagem clara e La Liga carregou ao voltar a internet")
+    shot(page, "celular-laliga-depois-offline")
+    context.close()
+
+
 def main() -> int:
     SHOTS.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
@@ -398,6 +580,7 @@ def main() -> int:
         run_viewport(browser, 1366, 900, "computador")
         run_viewport(browser, 390, 844, "celular")
         run_offline(browser)
+        run_extra(browser)
         browser.close()
 
     report = {"falhas": failures, "notas": notes}

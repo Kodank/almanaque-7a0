@@ -30,23 +30,27 @@
     </header>
 
     <div class="chrome">
-      <div class="comp-wrap">
-        <label for="f-comp">Competição</label>
-        <select id="f-comp">
-          <option value="copa">Copa do Mundo</option>
-        </select>
+      <div class="chrome-pin" id="chrome-pin">
+        <div class="comp-wrap">
+          <label for="f-comp">Competição</label>
+          <select id="f-comp">
+            <option value="copa">Copa do Mundo</option>
+          </select>
+        </div>
+
+        <div class="search-wrap">
+          <span class="lens" aria-hidden="true">⌕</span>
+          <input id="q" type="search" enterkeyhint="search" placeholder="Jogador, seleção ou Copa…" />
+        </div>
+
+        <nav class="tabs" role="tablist">
+          <button class="tab active" data-view="buscar">Buscar</button>
+          <button class="tab" data-view="elencos">Elencos</button>
+          <button class="tab" data-view="ranking">Ranking</button>
+        </nav>
       </div>
 
-      <div class="search-wrap">
-        <span class="lens" aria-hidden="true">⌕</span>
-        <input id="q" type="search" enterkeyhint="search" placeholder="Jogador, seleção ou Copa…" />
-      </div>
-
-      <nav class="tabs" role="tablist">
-        <button class="tab active" data-view="buscar">Buscar</button>
-        <button class="tab" data-view="elencos">Elencos</button>
-        <button class="tab" data-view="ranking">Ranking</button>
-      </nav>
+      <button type="button" class="filters-toggle" id="f-toggle" aria-expanded="false" aria-controls="filters">Filtros</button>
 
       <div class="filters" id="filters">
         <select id="f-team"><option value="">Todas as seleções</option></select>
