@@ -11,7 +11,7 @@
   <title>Almanaque 7a0 — consultar overalls</title>
   <link rel="manifest" href="explorer/manifest.webmanifest" />
   <link rel="icon" href="favicon.ico" />
-  <link rel="stylesheet" href="explorer/styles.css?v=12" />
+  <link rel="stylesheet" href="explorer/styles.css?v=14" />
 </head>
 <body>
   <div class="app">
@@ -43,14 +43,15 @@
           <input id="q" type="search" enterkeyhint="search" placeholder="Jogador, seleção ou Copa…" />
         </div>
 
-        <nav class="tabs" role="tablist">
-          <button class="tab active" data-view="buscar">Buscar</button>
-          <button class="tab" data-view="elencos">Elencos</button>
-          <button class="tab" data-view="ranking">Ranking</button>
-        </nav>
+        <div class="tabs-row">
+          <nav class="tabs" role="tablist">
+            <button class="tab active" data-view="buscar">Buscar</button>
+            <button class="tab" data-view="elencos">Elencos</button>
+            <button class="tab" data-view="ranking">Ranking</button>
+          </nav>
+          <button type="button" class="filters-toggle" id="f-toggle" aria-expanded="false" aria-controls="filters">Filtros</button>
+        </div>
       </div>
-
-      <button type="button" class="filters-toggle" id="f-toggle" aria-expanded="false" aria-controls="filters">Filtros</button>
 
       <div class="filters" id="filters">
         <select id="f-team"><option value="">Todas as seleções</option></select>
@@ -89,9 +90,9 @@
   <div class="drawer-bg" id="drawer-bg"></div>
   <aside class="drawer" id="drawer"></aside>
 
-  <script src="explorer/data.js?v=12"></script>
-  <script src="explorer/data/competicoes.js?v=12"></script>
-  <script src="explorer/app.js?v=12"></script>
+  <script src="explorer/data.js?v=14"></script>
+  <script src="explorer/data/competicoes.js?v=14"></script>
+  <script src="explorer/app.js?v=14"></script>
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js");

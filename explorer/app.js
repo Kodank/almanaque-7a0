@@ -73,6 +73,10 @@
 
   function isCopa() { return state.comp === "copa"; }
   function hasNote(p) { return typeof p.o === "number"; }
+  function hasRatings() {
+    return !!(data && data.players && data.players.some(hasNote));
+  }
+  function showsOvr() { return isCopa() || hasRatings(); }
   function seasonKey(p) { return isCopa() ? String(p.y) : String(p.s); }
   function seasonLabel(p) {
     if (isCopa()) return String(p.y);
@@ -136,7 +140,7 @@
   }
   function ovrBadge(n) {
     if (state.hideOvr) return "<span class='ovr ovr-hidden'>??</span>";
-    if (typeof n !== "number") return "<span class='ovr ovr-none'>sem nota</span>";
+    if (typeof n !== "number") return "";
     return "<span class='" + ovrClass(n) + "'>" + n + "</span>";
   }
   function ovrText(n) {
@@ -145,8 +149,12 @@
     return String(n);
   }
   function avgBadge(n) {
-    if (typeof n !== "number") return ovrBadge(null);
+    if (typeof n !== "number") return "<span class='ovr ovr-low'>—</span>";
     return ovrBadge(Math.round(n));
+  }
+  function fmtAvg(n) {
+    if (typeof n !== "number") return "";
+    return n.toFixed(1).replace(".", ",");
   }
   function esc(s) {
     return String(s)
@@ -211,6 +219,12 @@
     teamSel.value = state.team;
     cupSel.value = state.cup;
     $("f-foot").hidden = !isCopa();
+    $("f-ovr").closest("label").hidden = !showsOvr();
+    $("f-hide-ovr").closest("label").hidden = !showsOvr();
+    if (!showsOvr()) {
+      state.minOvr = 64;
+      state.hideOvr = false;
+    }
     if (!isCopa()) {
       state.foot = "";
       $("f-foot").value = "";
@@ -228,6 +242,7 @@
 
   function updateChrome() {
     document.body.classList.toggle("comp-clube", !isCopa());
+    document.body.classList.toggle("comp-sem-nota", !isCopa() && !hasRatings());
     if (isCopa()) {
       $("eyebrow").textContent = "7a0 · 1950–2026";
       $("brand-copy").textContent = "Busque um jogador, abra o elenco de uma seleção ou veja o ranking de overalls. Clique em qualquer nome para ver todas as Copas dele.";
@@ -237,7 +252,9 @@
       var minY = years.length ? Math.min.apply(null, years) : "";
       var maxY = years.length ? Math.max.apply(null, years) : "";
       $("eyebrow").textContent = "7a0 · " + (data.nome || "Competição") + (minY ? " · " + minY + "–" + maxY : "");
-      $("brand-copy").textContent = "Busque um jogador, abra o elenco de um clube ou veja o ranking. As páginas públicas desta competição não trazem a nota de cada jogador.";
+      $("brand-copy").textContent = hasRatings()
+        ? "Busque um jogador, abra o elenco de um clube ou veja o ranking de overalls. Clique em qualquer nome para ver as temporadas dele."
+        : "Busque um jogador, abra o elenco de um clube ou veja o ranking. As páginas públicas desta competição não trazem a nota de cada jogador.";
       $("q").placeholder = "Jogador, clube ou temporada…";
     }
   }
@@ -286,8 +303,38 @@
       "' data-s='" + esc(seasonKey(p)) + "'";
   }
 
+  function shirtLabel(p) {
+    return p.k ? "#" + p.k : "";
+  }
+
+  var POS_ORDER = ["GOL", "LD", "ZAG", "LE", "VOL", "MC", "MD", "ME", "MEI", "PD", "PE", "CA"];
+
+  function sortClubRows(rows) {
+    var avg = {};
+    data.squads.forEach(function (s) { avg[s.t + "|" + s.s] = s.avg || 0; });
+    return rows.slice().sort(function (a, b) {
+      if (b.y !== a.y) return b.y - a.y;
+      var avgDiff = (avg[b.t + "|" + b.s] || 0) - (avg[a.t + "|" + a.s] || 0);
+      if (avgDiff) return avgDiff;
+      if (a.t !== b.t) return teamName(a.t).localeCompare(teamName(b.t), "pt");
+      var posDiff = POS_ORDER.indexOf(a.p[0]) - POS_ORDER.indexOf(b.p[0]);
+      if (posDiff) return posDiff;
+      return a.n.localeCompare(b.n, "pt");
+    });
+  }
+
+  function seasonShort(p) {
+    return isCopa() ? String(p.y) : String(p.s || p.y);
+  }
+
   function renderBuscar() {
     var rows = filtered();
+    if (!isCopa() && !hasRatings()) rows = sortClubRows(rows);
+    else if (!isCopa()) rows = rows.slice().sort(function (a, b) {
+      var ao = hasNote(a) ? a.o : -1;
+      var bo = hasNote(b) ? b.o : -1;
+      return bo - ao || a.n.localeCompare(b.n, "pt");
+    });
     var shown = rows.slice(0, state.limit);
     $("count").textContent = rows.length.toLocaleString("pt-BR") + " resultados";
     if (!shown.length) {
@@ -296,13 +343,21 @@
     }
     var teamHead = isCopa() ? "Seleção" : "Clube";
     var cupHead = isCopa() ? "Copa" : "Temporada";
-    var html = "<div class='table-wrap'><table class='tbl tbl-search'><thead><tr>" +
-      "<th>OVR</th><th>Jogador</th><th>Posição</th><th>" + teamHead + "</th><th class='hide-sm'>" + cupHead + "</th><th></th>" +
+    var html = "";
+    if (!isCopa() && !hasRatings()) {
+      html += "<p class='note-hint'>As notas individuais desta competição não são públicas.</p>";
+    }
+    html += "<div class='table-wrap'><table class='tbl tbl-search" + (showsOvr() ? "" : " tbl-club") + "'><thead><tr>" +
+      (showsOvr() ? "<th>OVR</th>" : "") + "<th>Jogador</th><th>Posição</th><th>" + teamHead + "</th><th class='hide-sm'>" + cupHead + "</th><th></th>" +
       "</tr></thead><tbody>";
     shown.forEach(function (p) {
       html += "<tr" + rowAttrs(p) + ">" +
-        "<td>" + ovrBadge(p.o) + "</td>" +
-        "<td><div class='name'>" + esc(p.n) + "</div><div class='meta'>#" + (p.k || "—") + "</div></td>" +
+        (showsOvr() ? "<td>" + ovrBadge(p.o) + "</td>" : "") +
+        "<td><div class='name'>" + esc(p.n) + "</div>" +
+        (showsOvr()
+          ? (shirtLabel(p) ? "<div class='meta'>" + shirtLabel(p) + "</div>" : "")
+          : "<div class='meta club-line'>" + esc(posName(p.p[0])) + " · " + teamMark(p.t) + esc(teamName(p.t)) + " · " + esc(seasonShort(p)) + "</div>") +
+        "</td>" +
         "<td><span class='pos-pill'>" + esc(posName(p.p[0])) + "</span>" + footPill(p.f) + "</td>" +
         "<td>" + teamMark(p.t) + esc(teamName(p.t)) + "</td>" +
         "<td class='hide-sm num'>" + esc(seasonLabel(p)) + "</td>" +
@@ -318,7 +373,7 @@
   }
 
   function renderRanking() {
-    if (!isCopa()) {
+    if (!isCopa() && !hasRatings()) {
       var squads = data.squads.slice().filter(function (s) {
         if (state.team && s.t !== state.team) return false;
         if (state.cup && s.s !== state.cup) return false;
@@ -328,26 +383,35 @@
           var blob = norm(teamName(s.t) + " " + s.t + " " + ((teamsByCode[s.t] && teamsByCode[s.t].sigla) || "") + " " + s.s + " " + ((season && season.nome) || ""));
           if (blob.indexOf(q) === -1) return false;
         }
-        return typeof s.avg === "number";
-      }).sort(function (a, b) { return b.avg - a.avg || teamName(a.t).localeCompare(teamName(b.t)); });
+        return true;
+      }).sort(function (a, b) {
+        var aa = typeof a.avg === "number" ? a.avg : -1;
+        var bb = typeof b.avg === "number" ? b.avg : -1;
+        return bb - aa || teamName(a.t).localeCompare(teamName(b.t));
+      });
       var shownSquads = squads.slice(0, state.limit);
       $("count").textContent = shownSquads.length + " de " + squads.length.toLocaleString("pt-BR") + " elencos";
-      var clubHtml = "<div class='empty'>O 7a0 não publica as notas individuais dos jogadores de clube. Abaixo, os elencos ordenados pela média do time.</div>";
+      var clubHtml = "<p class='note-hint'>Notas individuais não publicadas. Elencos pela média do time.</p>";
       if (!shownSquads.length) {
         $("main").innerHTML = clubHtml;
         return;
       }
-      clubHtml += "<div class='table-wrap'><table class='tbl tbl-rank'><thead><tr>" +
-        "<th>#</th><th>Média</th><th>Elenco</th><th>Temporada</th><th></th></tr></thead><tbody>";
+      clubHtml += "<div class='table-wrap'><table class='tbl tbl-squad-rank'><thead><tr>" +
+        "<th>#</th><th>Média</th><th>Elenco</th><th>Temporada</th></tr></thead><tbody>";
       shownSquads.forEach(function (s, i) {
         var season = seasonsById[s.s];
         clubHtml += "<tr data-open-team='" + esc(s.t) + "' data-open-cup='" + esc(s.s) + "'>" +
           "<td class='num meta'>" + (i + 1) + "</td>" +
           "<td>" + avgBadge(s.avg) + "</td>" +
           "<td><div class='name'>" + esc(teamName(s.t)) + "</div><div class='meta'>" +
-          (s.col ? esc(s.col) : "") + (s.destaque ? " · " + esc(s.destaque) : "") + "</div></td>" +
-          "<td>" + esc((season && season.nome) || s.s) + "</td>" +
-          "<td></td></tr>";
+          esc(String(s.s).replace(/-/g, " ")) +
+          (s.col ? " · " + esc(s.col) : "") +
+          (s.destaque ? " · " + esc(s.destaque) : "") +
+          (typeof s.mx === "number" ? " · " + s.mx : "") +
+          (typeof s.avg === "number" ? " · média " + fmtAvg(s.avg) : "") +
+          "</div></td>" +
+          "<td class='hide-sm'>" + esc(s.s) + "</td>" +
+          "</tr>";
       });
       clubHtml += "</tbody></table></div>";
       if (squads.length > shownSquads.length) clubHtml += "<button class='more' id='more'>Mostrar mais</button>";
@@ -433,7 +497,7 @@
         html += "<button class='card' data-open-cup='" + esc(key) + "'>" +
           "<div class='cup-row'><h3>" + esc(title) + "</h3>" + avgBadge(s.avg) + "</div>" +
           "<div class='sub'>" + s.n + " jogadores · " + s.lg + " lenda" + (s.lg === 1 ? "" : "s") +
-          (state.hideOvr || typeof s.mx !== "number" ? "" : " · máximo " + s.mx) +
+          (state.hideOvr || typeof s.mx !== "number" ? "" : " · destaque " + s.mx) +
           (s.col ? " · " + s.col : "") + "</div></button>";
       });
       html += "</div>";
@@ -443,14 +507,18 @@
 
     var season = state.cupBrowse;
     var squad = squadPlayers(state.teamBrowse, isCopa() ? Number(season) : season);
-    if (isCopa()) squad = squad.slice().sort(function (a, b) { return b.o - a.o; });
+    if (showsOvr()) squad = squad.slice().sort(function (a, b) {
+      var ao = hasNote(a) ? a.o : -1;
+      var bo = hasNote(b) ? b.o : -1;
+      return bo - ao || a.n.localeCompare(b.n, "pt");
+    });
     var meta = squadMeta(state.teamBrowse, isCopa() ? Number(season) : season);
-    var titleSeason = isCopa() ? season : ((seasonsById[season] && seasonsById[season].nome) || season);
+    var titleSeason = isCopa() ? season : season;
     var html = "<button class='back' id='back-cups'>← " + esc(teamName(state.teamBrowse)) + "</button>" +
       "<div class='squad-head'><div><h2>" + teamMark(state.teamBrowse) +
       esc(teamName(state.teamBrowse)) + " " + esc(String(titleSeason)) + "</h2>" +
       "<p class='meta'>" + squad.length + " jogadores" +
-      (meta ? (state.hideOvr ? " · " + meta.lg + " lendas" : " · média " + Number(meta.avg).toFixed(1) + " · " + meta.lg + " lendas") : "") +
+      (meta ? (state.hideOvr || typeof meta.avg !== "number" ? " · " + meta.lg + " lendas" : " · média " + fmtAvg(meta.avg) + " · " + meta.lg + " lendas") : "") +
       (meta && meta.col ? " · " + esc(meta.col) : "") +
       "</p>" +
       (meta && meta.destaque && !state.hideOvr
@@ -468,9 +536,9 @@
       if (!group.length) return;
       html += "<section class='line'><h3>" + line.title + "</h3>";
       group.forEach(function (p) {
-        html += "<div class='player-row'" + rowAttrs(p) + ">" +
-          ovrBadge(p.o) +
-          "<span class='meta'>#" + (p.k || "—") + "</span>" +
+        html += "<div class='player-row" + (showsOvr() ? "" : " no-ovr") + "'" + rowAttrs(p) + ">" +
+          (showsOvr() ? ovrBadge(p.o) : "") +
+          "<span class='meta'>" + (shirtLabel(p) || "") + "</span>" +
           "<div><div class='name'>" + esc(p.n) + (p.l ? " <span class='star'>★</span>" : "") +
           "</div><div class='meta'>" + p.p.map(posName).join(" · ") + "</div></div>" +
           "<span>" +
@@ -562,6 +630,7 @@
   function showCompetitionShell(id) {
     $("f-comp").value = id;
     document.body.classList.toggle("comp-clube", id !== "copa");
+    document.body.classList.toggle("comp-sem-nota", id !== "copa");
     if (id === "copa") {
       $("eyebrow").textContent = "7a0 · 1950–2026";
       $("q").placeholder = "Jogador, seleção ou Copa…";
@@ -669,7 +738,7 @@
     }
     $("main").innerHTML = "<div class='empty'>Carregando competição…</div>";
     var script = document.createElement("script");
-    script.src = "explorer/data/" + id + ".js?v=12";
+    script.src = "explorer/data/" + id + ".js?v=14";
     script.onload = function () {
       if (seq !== loadSeq) return;
       if (!window.S70C || !window.S70C[id]) {

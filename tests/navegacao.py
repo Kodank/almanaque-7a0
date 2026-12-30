@@ -139,10 +139,14 @@ def exercise_filters(page, copa: bool):
         page.select_option("#f-foot", "destro")
     elif page.locator("#f-foot").is_visible():
         fail("Filtro Pé apareceu numa competição de clube")
-    page.locator("#f-ovr").fill("80")
-    page.locator("#f-ovr").dispatch_event("input")
+    if copa:
+        page.locator("#f-ovr").fill("80")
+        page.locator("#f-ovr").dispatch_event("input")
+    elif page.locator("#f-ovr").is_visible() or page.locator("#f-hide-ovr").is_visible():
+        fail("Filtro de overall apareceu numa competição de clube")
     page.check("#f-legends")
-    page.check("#f-hide-ovr")
+    if copa:
+        page.check("#f-hide-ovr")
     page.wait_for_timeout(80)
     if copa:
         hidden = page.locator(".ovr-hidden")
@@ -152,7 +156,7 @@ def exercise_filters(page, copa: bool):
     page.wait_for_timeout(80)
     if page.input_value("#f-team") or page.input_value("#f-cup") or page.input_value("#f-pos"):
         fail("Limpar filtros não zerou os selects")
-    if page.is_checked("#f-hide-ovr"):
+    if copa and page.is_checked("#f-hide-ovr"):
         # limpar filtros no app atual não desmarca Ocultar overall; o comportamento antigo também não
         page.uncheck("#f-hide-ovr")
 
@@ -277,13 +281,15 @@ def run_viewport(browser, width, height, label):
                 fail(f"{label}: ranking da Copa vazio")
         else:
             text = page.inner_text("#main")
-            if "não publica as notas individuais" not in text:
+            if "Notas individuais não publicadas" not in text and "não publica as notas individuais" not in text:
                 fail(f"{label}: ranking de {nome} sem a explicação das notas")
             if page.locator("tbody tr").count() == 0:
                 fail(f"{label}: ranking de elencos de {nome} vazio")
             page.click('.tab[data-view="buscar"]')
-            if page.locator(".ovr-none").count() == 0 and "sem nota" not in page.inner_text("#main"):
-                fail(f"{label}: {nome} não mostrou sem nota")
+            if "não são públicas" not in page.inner_text("#main"):
+                fail(f"{label}: {nome} não mostrou o aviso de notas")
+            if page.locator(".ovr-none").count() != 0:
+                fail(f"{label}: {nome} ainda repete o selo sem nota")
         shot(page, f"{label}-{comp_id}-busca")
 
         # elencos antigos e recentes
@@ -404,7 +410,7 @@ def run_offline(browser):
         fail("Offline: a Copa não abriu depois da primeira visita: " + str(exc))
         context.close()
         return
-    if page.input_value("#f-comp") != "brasileirao" or page.inner_text("#stat-squads") != "286":
+    if page.input_value("#f-comp") != "brasileirao" or page.inner_text("#stat-squads") != "287":
         fail("Offline: o Brasileirão já visitado não voltou depois de recarregar")
     else:
         ok("Offline: Brasileirão já visitado abriu depois de recarregar")
@@ -529,15 +535,15 @@ def run_extra(browser):
     page.evaluate("() => navigator.serviceWorker.ready")
     page.wait_for_timeout(400)
     keys = page.evaluate("() => caches.keys()")
-    if "almanaque-7a0-v12" not in keys:
-        fail("Cache: service worker novo não criou v12: " + str(keys))
-    elif any(k != "almanaque-7a0-v12" for k in keys):
+    if "almanaque-7a0-v14" not in keys:
+        fail("Cache: service worker novo não criou v14: " + str(keys))
+    elif any(k != "almanaque-7a0-v14" for k in keys):
         fail("Cache: sobrou cache antigo: " + str(keys))
     else:
-        ok("Cache: só o v12 ficou depois da atualização")
+        ok("Cache: só o v14 ficou depois da atualização")
     html = page.content()
-    if "explorer/data.js?v=12" not in html:
-        fail("Cache: data.js sem ?v=12")
+    if "explorer/data.js?v=14" not in html:
+        fail("Cache: data.js sem ?v=14")
     context.close()
 
     # offline de competição nunca visitada e volta da internet
@@ -570,6 +576,62 @@ def run_extra(browser):
     else:
         ok("Offline nova: mensagem clara e La Liga carregou ao voltar a internet")
     shot(page, "celular-laliga-depois-offline")
+    context.close()
+
+    # celular curto, como no aparelho do dono
+    context = browser.new_context(viewport={"width": 360, "height": 600}, locale="pt-BR", is_mobile=True, has_touch=True)
+    page = context.new_page()
+    page.goto(BASE, wait_until="networkidle")
+    wait_ready(page)
+    select_comp(page, "liga-argentina")
+    page.wait_for_timeout(200)
+    card = page.locator("tbody tr").first.inner_text()
+    if "#—" in card or "#-" in card:
+        fail("360x600: card ainda mostra camisa vazia")
+    if "2026" not in card and "Campeonato" not in card:
+        fail("360x600: card sem temporada: " + card.replace("\n", " | "))
+    gap = page.evaluate(
+        """() => {
+          const btn = document.getElementById('f-toggle').getBoundingClientRect();
+          const card = document.querySelector('tbody tr').getBoundingClientRect();
+          return card.top - btn.bottom;
+        }"""
+    )
+    if gap < 8:
+        fail(f"360x600: Filtros colado no primeiro card ({gap:.0f}px)")
+    visible = page.evaluate(
+        """() => {
+          const vh = window.innerHeight;
+          return [...document.querySelectorAll('tbody tr')].filter(tr => {
+            const r = tr.getBoundingClientRect();
+            return r.height > 0 && r.top >= 0 && r.bottom <= vh;
+          }).length;
+        }"""
+    )
+    if visible < 5:
+        fail(f"360x600: só {visible} jogadores inteiros na primeira tela")
+    else:
+        ok(f"360x600: {visible} jogadores inteiros, temporada visível, folga de {gap:.0f}px")
+    shot(page, "celular-360-busca")
+    page.click('.tab[data-view="ranking"]')
+    page.wait_for_timeout(120)
+    rank = page.inner_text("#main")
+    if "Campeonato Argentino" in rank:
+        fail("360x600: ranking repete o nome da competição")
+    if "null" in rank or "NaN" in rank:
+        fail("360x600: ranking mostrou null ou NaN")
+    shot(page, "celular-360-ranking")
+    page.click('.tab[data-view="elencos"]')
+    page.locator('[data-open-team="racing"]').click()
+    page.locator('[data-open-cup="1967-campeonato-metropolitano"]').click()
+    page.wait_for_selector(".player-row")
+    squad = page.inner_text("#main")
+    if "null" in squad or "NaN" in squad:
+        fail("360x600: elenco sem média mostrou null ou NaN")
+    href = page.locator("a.src-link").first.get_attribute("href") or ""
+    if "7a0.com.br" not in href:
+        fail("360x600: elenco novo sem link do 7a0")
+    shot(page, "celular-360-elenco")
     context.close()
 
 

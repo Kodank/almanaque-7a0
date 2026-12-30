@@ -29,3 +29,19 @@ Cada competição vira `window.S70C["id"]` com clubes, temporadas, elencos e jog
 - As páginas públicas de clube não trazem a nota de cada jogador. Nesse caso o jogador fica sem o campo `o`.
 
 No fim, o script grava `explorer/data/competicoes.js` e `scripts/ultima-coleta.json` com as contagens.
+
+O jogo anônimo lista mais elencos do que as páginas de temporada. Depois da coleta:
+
+```bash
+python3 scripts/completar_elencos_do_jogo.py
+```
+
+Esse passo lê o manifesto público do jogo e os arquivos `/squads/<competicao>/<slug>.json`. Entram nome, posição, camisa e lenda. A força nesses arquivos vem ofuscada e não é importada.
+
+## Notas lidas na tela
+
+```bash
+python3 scripts/coletar_notas_livre.py --validar
+```
+
+O script abre o modo livre num navegador visível e confere Flamengo 2025: Arrascaeta 94 no Brasileirão e 92 na Libertadores. Ele só grava nota que apareceu no card. Se a página pedir verificação, responder 403 ou não carregar os elencos, ele para.
