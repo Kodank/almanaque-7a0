@@ -404,7 +404,7 @@ def run_offline(browser):
         fail("Offline: a Copa não abriu depois da primeira visita: " + str(exc))
         context.close()
         return
-    if page.input_value("#f-comp") != "brasileirao" or page.inner_text("#stat-squads") != "286":
+    if page.input_value("#f-comp") != "brasileirao" or page.inner_text("#stat-squads") != "287":
         fail("Offline: o Brasileirão já visitado não voltou depois de recarregar")
     else:
         ok("Offline: Brasileirão já visitado abriu depois de recarregar")
@@ -529,15 +529,15 @@ def run_extra(browser):
     page.evaluate("() => navigator.serviceWorker.ready")
     page.wait_for_timeout(400)
     keys = page.evaluate("() => caches.keys()")
-    if "almanaque-7a0-v12" not in keys:
-        fail("Cache: service worker novo não criou v12: " + str(keys))
-    elif any(k != "almanaque-7a0-v12" for k in keys):
+    if "almanaque-7a0-v13" not in keys:
+        fail("Cache: service worker novo não criou v13: " + str(keys))
+    elif any(k != "almanaque-7a0-v13" for k in keys):
         fail("Cache: sobrou cache antigo: " + str(keys))
     else:
-        ok("Cache: só o v12 ficou depois da atualização")
+        ok("Cache: só o v13 ficou depois da atualização")
     html = page.content()
-    if "explorer/data.js?v=12" not in html:
-        fail("Cache: data.js sem ?v=12")
+    if "explorer/data.js?v=13" not in html:
+        fail("Cache: data.js sem ?v=13")
     context.close()
 
     # offline de competição nunca visitada e volta da internet
@@ -570,6 +570,32 @@ def run_extra(browser):
     else:
         ok("Offline nova: mensagem clara e La Liga carregou ao voltar a internet")
     shot(page, "celular-laliga-depois-offline")
+    context.close()
+
+    # celular curto, como no aparelho do dono
+    context = browser.new_context(viewport={"width": 360, "height": 600}, locale="pt-BR", is_mobile=True, has_touch=True)
+    page = context.new_page()
+    page.goto(BASE, wait_until="networkidle")
+    wait_ready(page)
+    select_comp(page, "liga-argentina")
+    page.wait_for_timeout(200)
+    card = page.locator("tbody tr").first.inner_text()
+    if "#—" in card or "#-" in card:
+        fail("360x600: card ainda mostra camisa vazia")
+    if "2026" not in card and "Campeonato" not in card:
+        fail("360x600: card sem temporada: " + card.replace("\n", " | "))
+    gap = page.evaluate(
+        """() => {
+          const btn = document.getElementById('f-toggle').getBoundingClientRect();
+          const card = document.querySelector('tbody tr').getBoundingClientRect();
+          return card.top - btn.bottom;
+        }"""
+    )
+    if gap < 8:
+        fail(f"360x600: Filtros colado no primeiro card ({gap:.0f}px)")
+    else:
+        ok(f"360x600: temporada visível, sem camisa vazia, folga de {gap:.0f}px")
+    shot(page, "celular-360-argentina-busca")
     context.close()
 
 

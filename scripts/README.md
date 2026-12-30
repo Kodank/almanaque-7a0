@@ -29,3 +29,11 @@ Cada competição vira `window.S70C["id"]` com clubes, temporadas, elencos e jog
 - As páginas públicas de clube não trazem a nota de cada jogador. Nesse caso o jogador fica sem o campo `o`.
 
 No fim, o script grava `explorer/data/competicoes.js` e `scripts/ultima-coleta.json` com as contagens.
+
+O jogo anônimo lista mais elencos do que as páginas de temporada. Depois da coleta:
+
+```bash
+python3 scripts/completar_elencos_do_jogo.py
+```
+
+Esse passo lê o manifesto público do jogo e os arquivos `/squads/<competicao>/<slug>.json`. Entram nome, posição, camisa e lenda. A força nesses arquivos vem ofuscada e não é importada.
