@@ -1,0 +1,72 @@
+[
+  {
+    "id": "champions-league",
+    "elencos": 275,
+    "elencosSite": 275,
+    "temporadas": 71,
+    "jogadores": 7368,
+    "arquivo": "explorer/data/champions-league.js",
+    "bytes": 886038,
+    "notasIndividuais": false
+  },
+  {
+    "id": "brasileirao",
+    "elencos": 286,
+    "elencosSite": 287,
+    "temporadas": 68,
+    "jogadores": 8377,
+    "arquivo": "explorer/data/brasileirao.js",
+    "bytes": 925989,
+    "notasIndividuais": false
+  },
+  {
+    "id": "liga-argentina",
+    "elencos": 309,
+    "elencosSite": 339,
+    "temporadas": 108,
+    "jogadores": 7965,
+    "arquivo": "explorer/data/liga-argentina.js",
+    "bytes": 1099938,
+    "notasIndividuais": false
+  },
+  {
+    "id": "bundesliga",
+    "elencos": 264,
+    "elencosSite": 264,
+    "temporadas": 63,
+    "jogadores": 6899,
+    "arquivo": "explorer/data/bundesliga.js",
+    "bytes": 858566,
+    "notasIndividuais": false
+  },
+  {
+    "id": "premier-league",
+    "elencos": 323,
+    "elencosSite": 324,
+    "temporadas": 79,
+    "jogadores": 8430,
+    "arquivo": "explorer/data/premier-league.js",
+    "bytes": 1022297,
+    "notasIndividuais": false
+  },
+  {
+    "id": "libertadores",
+    "elencos": 185,
+    "elencosSite": 185,
+    "temporadas": 66,
+    "jogadores": 4778,
+    "arquivo": "explorer/data/libertadores.js",
+    "bytes": 561130,
+    "notasIndividuais": false
+  },
+  {
+    "id": "la-liga",
+    "elencos": 388,
+    "elencosSite": 388,
+    "temporadas": 95,
+    "jogadores": 10425,
+    "arquivo": "explorer/data/la-liga.js",
+    "bytes": 1219876,
+    "notasIndividuais": false
+  }
+]

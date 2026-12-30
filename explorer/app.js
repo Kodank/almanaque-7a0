@@ -31,22 +31,30 @@
     TCH: "🇨🇿", TUR: "🇹🇷", UKR: "🇺🇦", URS: "🇷🇺", URU: "🇺🇾", USA: "🇺🇸",
     WAL: "🏴󠁧󠁢󠁷󠁬󠁳󠁿", YUG: "🇷🇸"
   };
+  var COMP_FALLBACK = [
+    { id: "champions-league", nome: "Champions League" },
+    { id: "brasileirao", nome: "Brasileirão" },
+    { id: "liga-argentina", nome: "Campeonato Argentino" },
+    { id: "bundesliga", nome: "Bundesliga" },
+    { id: "premier-league", nome: "Premier League" },
+    { id: "libertadores", nome: "Libertadores" },
+    { id: "la-liga", nome: "La Liga" }
+  ];
 
-  var data = window.S70;
-  if (!data) {
+  var copa = window.S70;
+  if (!copa) {
     document.body.innerHTML = "<p style='padding:40px'>Não achei explorer/data.js. Rode <code>python scripts/export_explorer.py</code>.</p>";
     return;
   }
 
+  var data = copa;
   var teamsByCode = {};
-  data.teams.forEach(function (t) { teamsByCode[t.c] = t; });
+  var seasonsById = {};
   var byPlayer = {};
-  data.players.forEach(function (p) {
-    if (!byPlayer[p.i]) byPlayer[p.i] = [];
-    byPlayer[p.i].push(p);
-  });
+  var loaded = { copa: copa };
 
   var state = {
+    comp: "copa",
     view: "buscar",
     q: "",
     team: "",
@@ -63,6 +71,32 @@
 
   var $ = function (id) { return document.getElementById(id); };
 
+  function isCopa() { return state.comp === "copa"; }
+  function hasNote(p) { return typeof p.o === "number"; }
+  function seasonKey(p) { return isCopa() ? String(p.y) : String(p.s); }
+  function seasonLabel(p) {
+    if (isCopa()) return String(p.y);
+    var season = seasonsById[p.s];
+    return (season && (season.nome || season.id)) || p.s || String(p.y);
+  }
+  function competitions() {
+    var list = window.S70_COMPS && window.S70_COMPS.length ? window.S70_COMPS : COMP_FALLBACK;
+    return list;
+  }
+
+  function indexData(src) {
+    data = src;
+    teamsByCode = {};
+    seasonsById = {};
+    byPlayer = {};
+    data.teams.forEach(function (t) { teamsByCode[t.c] = t; });
+    (data.seasons || []).forEach(function (s) { seasonsById[s.id] = s; });
+    data.players.forEach(function (p) {
+      if (!byPlayer[p.i]) byPlayer[p.i] = [];
+      byPlayer[p.i].push(p);
+    });
+  }
+
   function norm(s) {
     return String(s || "")
       .normalize("NFD")
@@ -72,7 +106,15 @@
   function teamName(code) {
     return (teamsByCode[code] && teamsByCode[code].pt) || code;
   }
-  function flag(code) { return FLAGS[code] || "🏳️"; }
+  function flag(code) {
+    if (!isCopa()) return "";
+    return FLAGS[code] || "🏳️";
+  }
+  function teamMark(code) {
+    if (isCopa()) return flag(code) + " ";
+    var sigla = teamsByCode[code] && teamsByCode[code].sigla;
+    return sigla ? sigla + " " : "";
+  }
   function posName(code) { return POS[code] || code || "—"; }
   function footLabel(f) {
     if (f === "destro") return "Destro";
@@ -94,10 +136,17 @@
   }
   function ovrBadge(n) {
     if (state.hideOvr) return "<span class='ovr ovr-hidden'>??</span>";
+    if (typeof n !== "number") return "<span class='ovr ovr-none'>sem nota</span>";
     return "<span class='" + ovrClass(n) + "'>" + n + "</span>";
   }
   function ovrText(n) {
-    return state.hideOvr ? "??" : String(n);
+    if (state.hideOvr) return "??";
+    if (typeof n !== "number") return "sem nota";
+    return String(n);
+  }
+  function avgBadge(n) {
+    if (typeof n !== "number") return ovrBadge(null);
+    return ovrBadge(Math.round(n));
   }
   function esc(s) {
     return String(s)
@@ -106,41 +155,117 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
   }
+  function sourceLink(url, label) {
+    if (!url) return "";
+    return "<a class='src-link' href='" + esc(url) + "' target='_blank' rel='noopener noreferrer'>" +
+      esc(label || "Ver no 7a0") + "</a>";
+  }
+
+  function fillCompetitionSelect() {
+    var sel = $("f-comp");
+    var current = sel.value || "copa";
+    sel.innerHTML = "";
+    sel.appendChild(new Option("Copa do Mundo", "copa"));
+    competitions().forEach(function (c) {
+      sel.appendChild(new Option(c.nome, c.id));
+    });
+    sel.value = current;
+  }
 
   function fillFilters() {
-    var cups = [];
-    data.players.forEach(function (p) {
-      if (cups.indexOf(p.y) === -1) cups.push(p.y);
-    });
-    cups.sort(function (a, b) { return a - b; });
-
     var teamSel = $("f-team");
     var cupSel = $("f-cup");
     var posSel = $("f-pos");
+    teamSel.innerHTML = "";
+    cupSel.innerHTML = "";
+    teamSel.appendChild(new Option(isCopa() ? "Todas as seleções" : "Clubes", ""));
+    cupSel.appendChild(new Option(isCopa() ? "Todas as Copas" : "Temporadas", ""));
+
     data.teams.forEach(function (t) {
-      teamSel.appendChild(new Option(t.pt, t.c));
-    });
-    cups.forEach(function (y) { cupSel.appendChild(new Option(String(y), String(y))); });
-    Object.keys(POS).forEach(function (code) {
-      posSel.appendChild(new Option(POS[code], code));
+      var label = t.sigla && !isCopa() ? t.sigla + " · " + t.pt : t.pt;
+      teamSel.appendChild(new Option(label, t.c));
     });
 
+    if (isCopa()) {
+      var cups = [];
+      data.players.forEach(function (p) {
+        if (cups.indexOf(p.y) === -1) cups.push(p.y);
+      });
+      cups.sort(function (a, b) { return a - b; });
+      cups.forEach(function (y) { cupSel.appendChild(new Option(String(y), String(y))); });
+    } else {
+      var seasons = (data.seasons || []).slice().sort(function (a, b) {
+        return b.y - a.y || String(b.id).localeCompare(String(a.id));
+      });
+      seasons.forEach(function (s) {
+        cupSel.appendChild(new Option(s.nome || s.id, s.id));
+      });
+    }
+
+    if (!posSel.options.length || posSel.options.length === 1) {
+      Object.keys(POS).forEach(function (code) {
+        posSel.appendChild(new Option(POS[code], code));
+      });
+    }
+
+    teamSel.value = state.team;
+    cupSel.value = state.cup;
+    $("f-foot").hidden = !isCopa();
+    if (!isCopa()) {
+      state.foot = "";
+      $("f-foot").value = "";
+    }
+    updateStats();
+    updateChrome();
+  }
+
+  function updateStats() {
     $("stat-players").textContent = data.players.length.toLocaleString("pt-BR");
     $("stat-unique").textContent = Object.keys(byPlayer).length.toLocaleString("pt-BR");
     $("stat-squads").textContent = data.squads.length.toLocaleString("pt-BR");
     $("stat-legends").textContent = data.players.filter(function (p) { return p.l; }).length.toLocaleString("pt-BR");
   }
 
+  function updateChrome() {
+    document.body.classList.toggle("comp-clube", !isCopa());
+    if (isCopa()) {
+      $("eyebrow").textContent = "7a0 · 1950–2026";
+      $("brand-copy").textContent = "Busque um jogador, abra o elenco de uma seleção ou veja o ranking de overalls. Clique em qualquer nome para ver todas as Copas dele.";
+      $("q").placeholder = "Jogador, seleção ou Copa…";
+    } else {
+      var years = (data.seasons || []).map(function (s) { return s.y; });
+      var minY = years.length ? Math.min.apply(null, years) : "";
+      var maxY = years.length ? Math.max.apply(null, years) : "";
+      $("eyebrow").textContent = "7a0 · " + (data.nome || "Competição") + (minY ? " · " + minY + "–" + maxY : "");
+      $("brand-copy").textContent = "Busque um jogador, abra o elenco de um clube ou veja o ranking. As páginas públicas desta competição não trazem a nota de cada jogador.";
+      $("q").placeholder = "Jogador, clube ou temporada…";
+    }
+  }
+
   function matches(p) {
     if (state.team && p.t !== state.team) return false;
-    if (state.cup && p.y !== Number(state.cup)) return false;
+    if (state.cup) {
+      if (isCopa()) {
+        if (p.y !== Number(state.cup)) return false;
+      } else if (p.s !== state.cup) {
+        return false;
+      }
+    }
     if (state.pos && p.p.indexOf(state.pos) === -1) return false;
-    if (p.o < state.minOvr) return false;
+    if (state.minOvr > 64) {
+      if (!hasNote(p) || p.o < state.minOvr) return false;
+    } else if (hasNote(p) && p.o < state.minOvr) {
+      return false;
+    }
     if (state.legends && !p.l) return false;
     if (state.foot && p.f !== state.foot) return false;
     if (state.q) {
       var q = norm(state.q);
-      var blob = norm(p.n + " " + p.i + " " + teamName(p.t) + " " + p.t + " " + p.y + " " + footLabel(p.f));
+      var blob = norm(
+        p.n + " " + p.i + " " + teamName(p.t) + " " + p.t + " " +
+        (teamsByCode[p.t] && teamsByCode[p.t].sigla ? teamsByCode[p.t].sigla + " " : "") +
+        seasonLabel(p) + " " + seasonKey(p) + " " + p.y + " " + footLabel(p.f)
+      );
       if (blob.indexOf(q) === -1) return false;
     }
     return true;
@@ -156,6 +281,11 @@
     });
   }
 
+  function rowAttrs(p) {
+    return " data-id='" + esc(p.i) + "' data-y='" + p.y + "' data-t='" + esc(p.t) +
+      "' data-s='" + esc(seasonKey(p)) + "'";
+  }
+
   function renderBuscar() {
     var rows = filtered();
     var shown = rows.slice(0, state.limit);
@@ -164,16 +294,18 @@
       $("main").innerHTML = "<div class='empty'>Nenhum jogador com esses filtros.</div>";
       return;
     }
+    var teamHead = isCopa() ? "Seleção" : "Clube";
+    var cupHead = isCopa() ? "Copa" : "Temporada";
     var html = "<div class='table-wrap'><table class='tbl tbl-search'><thead><tr>" +
-      "<th>OVR</th><th>Jogador</th><th>Posição</th><th>Seleção</th><th class='hide-sm'>Copa</th><th></th>" +
+      "<th>OVR</th><th>Jogador</th><th>Posição</th><th>" + teamHead + "</th><th class='hide-sm'>" + cupHead + "</th><th></th>" +
       "</tr></thead><tbody>";
     shown.forEach(function (p) {
-      html += "<tr data-id='" + esc(p.i) + "' data-y='" + p.y + "' data-t='" + esc(p.t) + "'>" +
+      html += "<tr" + rowAttrs(p) + ">" +
         "<td>" + ovrBadge(p.o) + "</td>" +
         "<td><div class='name'>" + esc(p.n) + "</div><div class='meta'>#" + (p.k || "—") + "</div></td>" +
         "<td><span class='pos-pill'>" + esc(posName(p.p[0])) + "</span>" + footPill(p.f) + "</td>" +
-        "<td>" + flag(p.t) + " " + esc(teamName(p.t)) + "</td>" +
-        "<td class='hide-sm num'>" + p.y + "</td>" +
+        "<td>" + teamMark(p.t) + esc(teamName(p.t)) + "</td>" +
+        "<td class='hide-sm num'>" + esc(seasonLabel(p)) + "</td>" +
         "<td>" + (p.l ? "<span class='star' title='Lenda'>★</span>" : "") + "</td>" +
         "</tr>";
     });
@@ -186,20 +318,56 @@
   }
 
   function renderRanking() {
-    var rows = filtered().slice();
+    if (!isCopa()) {
+      var squads = data.squads.slice().filter(function (s) {
+        if (state.team && s.t !== state.team) return false;
+        if (state.cup && s.s !== state.cup) return false;
+        if (state.q) {
+          var q = norm(state.q);
+          var season = seasonsById[s.s];
+          var blob = norm(teamName(s.t) + " " + s.t + " " + ((teamsByCode[s.t] && teamsByCode[s.t].sigla) || "") + " " + s.s + " " + ((season && season.nome) || ""));
+          if (blob.indexOf(q) === -1) return false;
+        }
+        return typeof s.avg === "number";
+      }).sort(function (a, b) { return b.avg - a.avg || teamName(a.t).localeCompare(teamName(b.t)); });
+      var shownSquads = squads.slice(0, state.limit);
+      $("count").textContent = shownSquads.length + " de " + squads.length.toLocaleString("pt-BR") + " elencos";
+      var clubHtml = "<div class='empty'>O 7a0 não publica as notas individuais dos jogadores de clube. Abaixo, os elencos ordenados pela média do time.</div>";
+      if (!shownSquads.length) {
+        $("main").innerHTML = clubHtml;
+        return;
+      }
+      clubHtml += "<div class='table-wrap'><table class='tbl tbl-rank'><thead><tr>" +
+        "<th>#</th><th>Média</th><th>Elenco</th><th>Temporada</th><th></th></tr></thead><tbody>";
+      shownSquads.forEach(function (s, i) {
+        var season = seasonsById[s.s];
+        clubHtml += "<tr data-open-team='" + esc(s.t) + "' data-open-cup='" + esc(s.s) + "'>" +
+          "<td class='num meta'>" + (i + 1) + "</td>" +
+          "<td>" + avgBadge(s.avg) + "</td>" +
+          "<td><div class='name'>" + esc(teamName(s.t)) + "</div><div class='meta'>" +
+          (s.col ? esc(s.col) : "") + (s.destaque ? " · " + esc(s.destaque) : "") + "</div></td>" +
+          "<td>" + esc((season && season.nome) || s.s) + "</td>" +
+          "<td></td></tr>";
+      });
+      clubHtml += "</tbody></table></div>";
+      if (squads.length > shownSquads.length) clubHtml += "<button class='more' id='more'>Mostrar mais</button>";
+      $("main").innerHTML = clubHtml;
+      return;
+    }
+    var rows = filtered().filter(hasNote).slice();
     rows.sort(function (a, b) { return b.o - a.o || a.n.localeCompare(b.n); });
     state.view = "ranking";
     var shown = rows.slice(0, state.limit);
     $("count").textContent = "Top " + shown.length + " de " + rows.length.toLocaleString("pt-BR");
     var html = "<div class='table-wrap'><table class='tbl tbl-rank'><thead><tr>" +
-      "<th>#</th><th>OVR</th><th>Jogador</th><th>Seleção / Copa</th><th></th></tr></thead><tbody>";
+      "<th>#</th><th>OVR</th><th>Jogador</th><th>" + (isCopa() ? "Seleção / Copa" : "Clube / temporada") + "</th><th></th></tr></thead><tbody>";
     shown.forEach(function (p, i) {
-      html += "<tr data-id='" + esc(p.i) + "' data-y='" + p.y + "' data-t='" + esc(p.t) + "'>" +
+      html += "<tr" + rowAttrs(p) + ">" +
         "<td class='num meta'>" + (i + 1) + "</td>" +
         "<td>" + ovrBadge(p.o) + "</td>" +
         "<td><div class='name'>" + esc(p.n) + "</div><div class='meta'>" + esc(posName(p.p[0])) +
         (p.f ? " · " + footLabel(p.f) : "") + "</div></td>" +
-        "<td>" + flag(p.t) + " " + esc(teamName(p.t)) + " · " + p.y + "</td>" +
+        "<td>" + teamMark(p.t) + esc(teamName(p.t)) + " · " + esc(seasonLabel(p)) + "</td>" +
         "<td>" + (p.l ? "<span class='star'>★</span>" : "") + "</td></tr>";
     });
     html += "</tbody></table></div>";
@@ -209,11 +377,20 @@
     $("main").innerHTML = html;
   }
 
-  function squadMeta(code, year) {
+  function squadMeta(code, season) {
     for (var i = 0; i < data.squads.length; i++) {
-      if (data.squads[i].t === code && data.squads[i].y === year) return data.squads[i];
+      var s = data.squads[i];
+      if (s.t !== code) continue;
+      if (isCopa() ? s.y === season : s.s === season) return s;
     }
     return null;
+  }
+
+  function squadPlayers(code, season) {
+    return data.players.filter(function (p) {
+      if (p.t !== code) return false;
+      return isCopa() ? p.y === season : p.s === season;
+    });
   }
 
   function renderElencos() {
@@ -223,11 +400,15 @@
       var html = "<div class='grid'>";
       data.teams.forEach(function (t) {
         var cups = data.squads.filter(function (s) { return s.t === t.c; });
-        if (q && norm(t.pt + " " + t.c).indexOf(q) === -1) return;
+        var blob = t.pt + " " + t.c + " " + (t.sigla || "");
+        if (q && norm(blob).indexOf(q) === -1) return;
+        var unit = isCopa()
+          ? cups.length + " Copa" + (cups.length === 1 ? "" : "s")
+          : cups.length + " temporada" + (cups.length === 1 ? "" : "s");
         html += "<button class='card' data-open-team='" + esc(t.c) + "'>" +
-          "<div class='flag'>" + flag(t.c) + "</div>" +
+          "<div class='flag'>" + (isCopa() ? flag(t.c) : "<span class='sigla'>" + esc(t.sigla || t.c) + "</span>") + "</div>" +
           "<h3>" + esc(t.pt) + "</h3>" +
-          "<div class='sub'>" + cups.length + " Copa" + (cups.length === 1 ? "" : "s") + "</div></button>";
+          "<div class='sub'>" + unit + "</div></button>";
       });
       html += "</div>";
       $("main").innerHTML = html;
@@ -236,40 +417,58 @@
 
     if (!state.cupBrowse) {
       var cups = data.squads.filter(function (s) { return s.t === state.teamBrowse; })
-        .sort(function (a, b) { return b.y - a.y; });
-      var html = "<button class='back' id='back-teams'>← Todas as seleções</button>" +
-        "<div class='squad-head'><div><h2>" + flag(state.teamBrowse) + " " +
-        esc(teamName(state.teamBrowse)) + "</h2><p class='meta'>Escolha a Copa para ver o elenco</p></div></div>" +
+        .sort(function (a, b) {
+          if (b.y !== a.y) return b.y - a.y;
+          return String(b.s || b.y).localeCompare(String(a.s || a.y));
+        });
+      var backLabel = isCopa() ? "← Todas as seleções" : "← Todos os clubes";
+      var pickLabel = isCopa() ? "Escolha a Copa para ver o elenco" : "Escolha a temporada para ver o elenco";
+      var html = "<button class='back' id='back-teams'>" + backLabel + "</button>" +
+        "<div class='squad-head'><div><h2>" + teamMark(state.teamBrowse) +
+        esc(teamName(state.teamBrowse)) + "</h2><p class='meta'>" + pickLabel + "</p></div></div>" +
         "<div class='grid'>";
       cups.forEach(function (s) {
-        html += "<button class='card' data-open-cup='" + s.y + "'>" +
-          "<div class='cup-row'><h3>" + s.y + "</h3>" + ovrBadge(Math.round(s.avg)) + "</div>" +
+        var key = isCopa() ? String(s.y) : s.s;
+        var title = isCopa() ? String(s.y) : ((seasonsById[s.s] && seasonsById[s.s].nome) || s.s);
+        html += "<button class='card' data-open-cup='" + esc(key) + "'>" +
+          "<div class='cup-row'><h3>" + esc(title) + "</h3>" + avgBadge(s.avg) + "</div>" +
           "<div class='sub'>" + s.n + " jogadores · " + s.lg + " lenda" + (s.lg === 1 ? "" : "s") +
-          (state.hideOvr ? "" : " · máximo " + s.mx) + "</div></button>";
+          (state.hideOvr || typeof s.mx !== "number" ? "" : " · máximo " + s.mx) +
+          (s.col ? " · " + s.col : "") + "</div></button>";
       });
       html += "</div>";
       $("main").innerHTML = html;
       return;
     }
 
-    var year = state.cupBrowse;
-    var squad = data.players.filter(function (p) {
-      return p.t === state.teamBrowse && p.y === year;
-    }).sort(function (a, b) { return b.o - a.o; });
-    var meta = squadMeta(state.teamBrowse, year);
+    var season = state.cupBrowse;
+    var squad = squadPlayers(state.teamBrowse, isCopa() ? Number(season) : season);
+    if (isCopa()) squad = squad.slice().sort(function (a, b) { return b.o - a.o; });
+    var meta = squadMeta(state.teamBrowse, isCopa() ? Number(season) : season);
+    var titleSeason = isCopa() ? season : ((seasonsById[season] && seasonsById[season].nome) || season);
     var html = "<button class='back' id='back-cups'>← " + esc(teamName(state.teamBrowse)) + "</button>" +
-      "<div class='squad-head'><div><h2>" + flag(state.teamBrowse) + " " +
-      esc(teamName(state.teamBrowse)) + " " + year + "</h2>" +
+      "<div class='squad-head'><div><h2>" + teamMark(state.teamBrowse) +
+      esc(teamName(state.teamBrowse)) + " " + esc(String(titleSeason)) + "</h2>" +
       "<p class='meta'>" + squad.length + " jogadores" +
-      (meta ? (state.hideOvr ? " · " + meta.lg + " lendas" : " · média " + meta.avg.toFixed(1) + " · " + meta.lg + " lendas") : "") +
-      "</p></div></div>";
+      (meta ? (state.hideOvr ? " · " + meta.lg + " lendas" : " · média " + Number(meta.avg).toFixed(1) + " · " + meta.lg + " lendas") : "") +
+      (meta && meta.col ? " · " + esc(meta.col) : "") +
+      "</p>" +
+      (meta && meta.destaque && !state.hideOvr
+        ? "<p class='meta'>Destaque: " + esc(meta.destaque) +
+          (typeof meta.mx === "number" ? " · " + meta.mx : "") + "</p>"
+        : "") +
+      (isCopa()
+        ? "<a class='squad-ext src-link' href='https://7a0.com.br/copas/" + season + "/" + String(state.teamBrowse).toLowerCase() +
+          "' target='_blank' rel='noopener noreferrer'>Ver elenco no 7a0</a>"
+        : (meta ? sourceLink(meta.url, "Ver elenco no 7a0") : "")) +
+      "</div></div>";
 
     LINES.forEach(function (line) {
       var group = squad.filter(function (p) { return line.codes.indexOf(p.p[0]) !== -1; });
       if (!group.length) return;
       html += "<section class='line'><h3>" + line.title + "</h3>";
       group.forEach(function (p) {
-        html += "<div class='player-row' data-id='" + esc(p.i) + "' data-y='" + p.y + "' data-t='" + esc(p.t) + "'>" +
+        html += "<div class='player-row'" + rowAttrs(p) + ">" +
           ovrBadge(p.o) +
           "<span class='meta'>#" + (p.k || "—") + "</span>" +
           "<div><div class='name'>" + esc(p.n) + (p.l ? " <span class='star'>★</span>" : "") +
@@ -285,24 +484,36 @@
   }
 
   function openPlayer(id) {
-    var career = (byPlayer[id] || []).slice().sort(function (a, b) { return a.y - b.y; });
+    var career = (byPlayer[id] || []).slice().sort(function (a, b) {
+      if (a.y !== b.y) return a.y - b.y;
+      return String(seasonKey(a)).localeCompare(String(seasonKey(b)));
+    });
     if (!career.length) return;
-    var best = career.reduce(function (a, b) { return a.o >= b.o ? a : b; });
+    var rated = career.filter(hasNote);
+    var best = rated.length
+      ? rated.reduce(function (a, b) { return a.o >= b.o ? a : b; })
+      : career[career.length - 1];
+    var unit = isCopa()
+      ? career.length + " Copa" + (career.length === 1 ? "" : "s")
+      : career.length + " temporada" + (career.length === 1 ? "" : "s");
     $("drawer").innerHTML =
       "<button class='close' id='close-drawer'>Fechar</button>" +
-      "<div class='eyebrow'>" + flag(best.t) + " " + esc(teamName(best.t)) + "</div>" +
+      "<div class='eyebrow'>" + teamMark(best.t) + esc(teamName(best.t)) + "</div>" +
       "<h2>" + esc(best.n) + (career.some(function (p) { return p.l; }) ? " <span class='star'>★</span>" : "") + "</h2>" +
-      "<p class='meta'>Melhor overall: <b>" + ovrText(best.o) + "</b> em " + best.y +
-      " · " + career.length + " Copa" + (career.length === 1 ? "" : "s") +
+      "<p class='meta'>Melhor overall: <b>" + ovrText(best.o) + "</b> em " + esc(seasonLabel(best)) +
+      " · " + unit +
       (best.f ? " · " + footLabel(best.f) : "") + "</p>" +
       "<div class='career'>" +
       career.map(function (p) {
+        var meta = squadMeta(p.t, isCopa() ? p.y : p.s);
         return "<div class='career-item'>" +
-          "<div class='num'><b>" + p.y + "</b></div>" +
-          "<div>" + flag(p.t) + " " + esc(teamName(p.t)) +
+          "<div class='num'><b>" + esc(seasonLabel(p)) + "</b></div>" +
+          "<div>" + teamMark(p.t) + esc(teamName(p.t)) +
           "<div class='meta'>" + p.p.map(posName).join(" · ") +
           (p.k ? " · #" + p.k : "") +
-          (p.f ? " · " + footLabel(p.f) : "") + "</div></div>" +
+          (p.f ? " · " + footLabel(p.f) : "") + "</div>" +
+          (!isCopa() && meta ? sourceLink(meta.url, "Ver elenco no 7a0") : "") +
+          "</div>" +
           "<div>" + ovrBadge(p.o) +
           (p.l ? " <span class='star'>★</span>" : "") + "</div></div>";
       }).join("") + "</div>";
@@ -335,12 +546,174 @@
     render();
   }
 
+  var loadSeq = 0;
+  var pendingComp = "";
+  var applyingHash = false;
+
+  function compName(id) {
+    if (id === "copa") return "Copa do Mundo";
+    var list = competitions();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === id) return list[i].nome;
+    }
+    return id;
+  }
+
+  function showCompetitionShell(id) {
+    $("f-comp").value = id;
+    document.body.classList.toggle("comp-clube", id !== "copa");
+    if (id === "copa") {
+      $("eyebrow").textContent = "7a0 · 1950–2026";
+      $("q").placeholder = "Jogador, seleção ou Copa…";
+    } else {
+      $("eyebrow").textContent = "7a0 · " + compName(id);
+      $("q").placeholder = "Jogador, clube ou temporada…";
+    }
+  }
+
+  function hashFromState() {
+    var parts = ["c=" + encodeURIComponent(state.comp), "v=" + encodeURIComponent(state.view)];
+    if (state.view === "elencos" && state.teamBrowse) parts.push("t=" + encodeURIComponent(state.teamBrowse));
+    if (state.view === "elencos" && state.cupBrowse != null && state.cupBrowse !== "") {
+      parts.push("s=" + encodeURIComponent(String(state.cupBrowse)));
+    }
+    return "#" + parts.join("&");
+  }
+
+  function readHash() {
+    var raw = (location.hash || "").replace(/^#/, "");
+    var out = { c: "copa", v: "buscar", t: "", s: "" };
+    if (!raw) return out;
+    raw.split("&").forEach(function (pair) {
+      var bits = pair.split("=");
+      var key = decodeURIComponent(bits[0] || "");
+      var val = decodeURIComponent(bits.slice(1).join("=") || "");
+      if (key === "c" || key === "v" || key === "t" || key === "s") out[key] = val;
+    });
+    if (["buscar", "elencos", "ranking"].indexOf(out.v) === -1) out.v = "buscar";
+    return out;
+  }
+
+  var lastNav = "";
+  function syncHistory(push) {
+    if (applyingHash) return;
+    var next = hashFromState();
+    var nav = [state.comp, state.view, state.teamBrowse || "", state.cupBrowse == null ? "" : String(state.cupBrowse)].join("|");
+    if (location.hash === next) {
+      lastNav = nav;
+      return;
+    }
+    if (push && lastNav && nav !== lastNav) history.pushState(null, "", next);
+    else history.replaceState(null, "", next);
+    lastNav = nav;
+  }
+
   function render() {
     renderTabs();
-    $("filters").style.display = state.view === "elencos" ? "none" : "flex";
+    var mobile = window.matchMedia("(max-width: 720px)").matches;
+    var filters = $("filters");
+    var toggle = $("f-toggle");
+    if (state.view === "elencos") {
+      filters.style.display = "none";
+      filters.classList.remove("open");
+      if (toggle) toggle.hidden = true;
+    } else {
+      if (toggle) toggle.hidden = false;
+      if (mobile) filters.style.display = filters.classList.contains("open") ? "flex" : "none";
+      else filters.style.display = "flex";
+    }
     if (state.view === "buscar") renderBuscar();
     else if (state.view === "ranking") renderRanking();
     else renderElencos();
+    syncHistory(true);
+  }
+
+  function applyCompetition(id, keepBrowse) {
+    state.comp = id;
+    pendingComp = "";
+    if (!keepBrowse) {
+      state.team = "";
+      state.cup = "";
+      state.teamBrowse = "";
+      state.cupBrowse = null;
+    }
+    state.limit = 80;
+    indexData(loaded[id]);
+    $("f-comp").value = id;
+    fillFilters();
+    render();
+  }
+
+  function failCompetition(id, seq) {
+    if (seq !== loadSeq) return;
+    pendingComp = id;
+    showCompetitionShell(id);
+    var offline = !navigator.onLine;
+    $("main").innerHTML = "<div class='empty'>" +
+      (offline
+        ? "Essa competição ainda não foi baixada; conecte-se à internet."
+        : "Não consegui baixar essa competição. Tente de novo.") +
+      "</div>";
+  }
+
+  function loadCompetition(id, keepBrowse) {
+    var seq = ++loadSeq;
+    showCompetitionShell(id);
+    if (id === "copa") {
+      applyCompetition("copa", keepBrowse);
+      return;
+    }
+    if (loaded[id]) {
+      applyCompetition(id, keepBrowse);
+      return;
+    }
+    $("main").innerHTML = "<div class='empty'>Carregando competição…</div>";
+    var script = document.createElement("script");
+    script.src = "explorer/data/" + id + ".js?v=12";
+    script.onload = function () {
+      if (seq !== loadSeq) return;
+      if (!window.S70C || !window.S70C[id]) {
+        failCompetition(id, seq);
+        return;
+      }
+      loaded[id] = window.S70C[id];
+      applyCompetition(id, keepBrowse);
+    };
+    script.onerror = function () {
+      failCompetition(id, seq);
+    };
+    document.body.appendChild(script);
+  }
+
+  function applyHash() {
+    var h = readHash();
+    applyingHash = true;
+    state.view = h.v;
+    var finish = function () {
+      state.teamBrowse = h.v === "elencos" ? h.t : "";
+      if (h.v === "elencos" && h.s) state.cupBrowse = h.c === "copa" ? Number(h.s) : h.s;
+      else state.cupBrowse = null;
+      applyingHash = false;
+      render();
+      history.replaceState(null, "", hashFromState());
+    };
+    if (h.c === state.comp && loaded[h.c]) {
+      finish();
+      return;
+    }
+    applyingHash = false;
+    loadCompetition(h.c || "copa", true);
+    var wait = function () {
+      if (pendingComp) return;
+      if (state.comp !== (h.c || "copa")) {
+        setTimeout(wait, 40);
+        return;
+      }
+      applyingHash = true;
+      state.view = h.v;
+      finish();
+    };
+    setTimeout(wait, 40);
   }
 
   function bind() {
@@ -354,6 +727,22 @@
       state.q = e.target.value;
       state.limit = 80;
       render();
+    });
+    $("f-comp").addEventListener("change", function (e) {
+      loadCompetition(e.target.value);
+    });
+    $("f-toggle").addEventListener("click", function () {
+      var open = !$("filters").classList.contains("open");
+      $("filters").classList.toggle("open", open);
+      $("f-toggle").setAttribute("aria-expanded", open ? "true" : "false");
+      $("f-toggle").textContent = open ? "Ocultar filtros" : "Filtros";
+      render();
+    });
+    window.addEventListener("popstate", function () {
+      applyHash();
+    });
+    window.addEventListener("online", function () {
+      if (pendingComp) loadCompetition(pendingComp);
     });
     $("f-team").addEventListener("change", function (e) { state.team = e.target.value; state.limit = 80; render(); });
     $("f-cup").addEventListener("change", function (e) { state.cup = e.target.value; state.limit = 80; render(); });
@@ -386,22 +775,38 @@
       });
     });
     $("main").addEventListener("click", function (e) {
+      if (e.target.closest("a.src-link")) return;
       var more = e.target.closest("#more");
       if (more) { state.limit += 80; render(); return; }
       var backT = e.target.closest("#back-teams");
       if (backT) { state.teamBrowse = ""; state.cupBrowse = null; render(); return; }
       var backC = e.target.closest("#back-cups");
       if (backC) { state.cupBrowse = null; render(); return; }
+      var squadJump = e.target.closest("tr[data-open-team][data-open-cup]");
+      if (squadJump) {
+        state.view = "elencos";
+        state.teamBrowse = squadJump.getAttribute("data-open-team");
+        var jumpSeason = squadJump.getAttribute("data-open-cup");
+        state.cupBrowse = isCopa() ? Number(jumpSeason) : jumpSeason;
+        render();
+        return;
+      }
       var team = e.target.closest("[data-open-team]");
       if (team) { state.teamBrowse = team.getAttribute("data-open-team"); state.cupBrowse = null; render(); return; }
       var cup = e.target.closest("[data-open-cup]");
-      if (cup) { state.cupBrowse = Number(cup.getAttribute("data-open-cup")); render(); return; }
+      if (cup) {
+        var raw = cup.getAttribute("data-open-cup");
+        state.cupBrowse = isCopa() ? Number(raw) : raw;
+        render();
+        return;
+      }
       var row = e.target.closest("[data-id]");
       if (row) openPlayer(row.getAttribute("data-id"));
     });
     $("drawer-bg").addEventListener("click", closePlayer);
     $("drawer").addEventListener("click", function (e) {
       if (e.target.id === "close-drawer") closePlayer();
+      if (e.target.closest("a.src-link")) e.stopPropagation();
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") closePlayer();
@@ -412,7 +817,13 @@
     });
   }
 
+  indexData(copa);
+  fillCompetitionSelect();
   fillFilters();
   bind();
-  render();
+  if (location.hash) applyHash();
+  else {
+    render();
+    history.replaceState(null, "", hashFromState());
+  }
 })();

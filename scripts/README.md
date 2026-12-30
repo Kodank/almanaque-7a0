@@ -1,0 +1,31 @@
+# Coleta das competições de clubes
+
+O almanaque lê a Copa em `explorer/data.js`. As outras competições ficam em `explorer/data/<competicao>.js` e só são baixadas quando alguém abre aquela competição.
+
+## Rodar de novo
+
+```bash
+pip install curl_cffi
+python3 scripts/coletar_competicoes.py
+```
+
+Para atualizar uma competição só:
+
+```bash
+python3 scripts/coletar_competicoes.py --competicao brasileirao
+```
+
+O HTML baixado fica em `scripts/.cache-7a0/` para retomar uma coleta interrompida. Use `--sem-cache` para buscar tudo de novo. `--pausa 0.5` aumenta o intervalo entre pedidos.
+
+O site pode responder 403 do Cloudflare. O script personifica um navegador, pede as páginas em português e tenta de novo. Se ainda falhar, espere um pouco e rode outra vez: o cache evita repetir o que já veio.
+
+## O que entra nos arquivos
+
+Cada competição vira `window.S70C["id"]` com clubes, temporadas, elencos e jogadores.
+
+- A temporada tem identificador em texto (`2025-26`, `1967-taca-brasil`, `2025-liga-profesional-clausura`) e o ano numérico.
+- O clube usa o slug da página (`barcelona`, `bayern-munich`), porque a sigla se repete.
+- Cada elenco guarda colocação, média do time, nome e nota do destaque, e o link da página original.
+- As páginas públicas de clube não trazem a nota de cada jogador. Nesse caso o jogador fica sem o campo `o`.
+
+No fim, o script grava `explorer/data/competicoes.js` e `scripts/ultima-coleta.json` com as contagens.

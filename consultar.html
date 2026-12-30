@@ -10,15 +10,16 @@
   <meta name="apple-mobile-web-app-title" content="Almanaque 7a0" />
   <title>Almanaque 7a0 — consultar overalls</title>
   <link rel="manifest" href="explorer/manifest.webmanifest" />
-  <link rel="stylesheet" href="explorer/styles.css?v=10" />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="stylesheet" href="explorer/styles.css?v=12" />
 </head>
 <body>
   <div class="app">
     <header class="top">
       <div class="brand">
-        <div class="eyebrow">7a0 · 1950–2026</div>
+        <div class="eyebrow" id="eyebrow">7a0 · 1950–2026</div>
         <h1>Almanaque <span>7–0</span></h1>
-        <p>Busque um jogador, abra o elenco de uma seleção ou veja o ranking de overalls. Clique em qualquer nome para ver todas as Copas dele.</p>
+        <p id="brand-copy">Busque um jogador, abra o elenco de uma seleção ou veja o ranking de overalls. Clique em qualquer nome para ver todas as Copas dele.</p>
       </div>
       <div class="stats">
         <div class="stat"><b id="stat-players">—</b><span>aparições</span></div>
@@ -29,16 +30,27 @@
     </header>
 
     <div class="chrome">
-      <div class="search-wrap">
-        <span class="lens" aria-hidden="true">⌕</span>
-        <input id="q" type="search" enterkeyhint="search" placeholder="Jogador, seleção ou Copa…" />
+      <div class="chrome-pin" id="chrome-pin">
+        <div class="comp-wrap">
+          <label for="f-comp">Competição</label>
+          <select id="f-comp">
+            <option value="copa">Copa do Mundo</option>
+          </select>
+        </div>
+
+        <div class="search-wrap">
+          <span class="lens" aria-hidden="true">⌕</span>
+          <input id="q" type="search" enterkeyhint="search" placeholder="Jogador, seleção ou Copa…" />
+        </div>
+
+        <nav class="tabs" role="tablist">
+          <button class="tab active" data-view="buscar">Buscar</button>
+          <button class="tab" data-view="elencos">Elencos</button>
+          <button class="tab" data-view="ranking">Ranking</button>
+        </nav>
       </div>
 
-      <nav class="tabs" role="tablist">
-        <button class="tab active" data-view="buscar">Buscar</button>
-        <button class="tab" data-view="elencos">Elencos</button>
-        <button class="tab" data-view="ranking">Ranking</button>
-      </nav>
+      <button type="button" class="filters-toggle" id="f-toggle" aria-expanded="false" aria-controls="filters">Filtros</button>
 
       <div class="filters" id="filters">
         <select id="f-team"><option value="">Todas as seleções</option></select>
@@ -59,13 +71,27 @@
     </div>
 
     <main id="main"></main>
+    <footer class="site-footer">
+      <p class="footer-kicker">Conteúdo externo</p>
+      <p class="footer-title">Competições de clubes no 7a0</p>
+      <nav class="footer-links" aria-label="Competições de clubes no 7a0">
+        <a href="https://7a0.com.br/competicoes/champions-league" target="_blank" rel="noopener noreferrer">Champions League</a>
+        <a href="https://7a0.com.br/competicoes/libertadores" target="_blank" rel="noopener noreferrer">Libertadores</a>
+        <a href="https://7a0.com.br/competicoes/brasileirao" target="_blank" rel="noopener noreferrer">Brasileirão</a>
+        <a href="https://7a0.com.br/competicoes/premier-league" target="_blank" rel="noopener noreferrer">Premier League</a>
+        <a href="https://7a0.com.br/competicoes/la-liga" target="_blank" rel="noopener noreferrer">La Liga</a>
+        <a href="https://7a0.com.br/competicoes/bundesliga" target="_blank" rel="noopener noreferrer">Bundesliga</a>
+        <a href="https://7a0.com.br/competicoes/liga-argentina" target="_blank" rel="noopener noreferrer">Liga Argentina</a>
+      </nav>
+    </footer>
   </div>
 
   <div class="drawer-bg" id="drawer-bg"></div>
   <aside class="drawer" id="drawer"></aside>
 
-  <script src="explorer/data.js"></script>
-  <script src="explorer/app.js?v=10"></script>
+  <script src="explorer/data.js?v=12"></script>
+  <script src="explorer/data/competicoes.js?v=12"></script>
+  <script src="explorer/app.js?v=12"></script>
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js");
