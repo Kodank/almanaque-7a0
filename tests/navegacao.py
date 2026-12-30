@@ -125,7 +125,7 @@ def open_filters(page):
             page.wait_for_timeout(50)
 
 
-def exercise_filters(page, copa: bool):
+def exercise_filters(page, copa: bool, rated: bool = False):
     page.click('.tab[data-view="buscar"]')
     open_filters(page)
     team = page.locator("#f-team option").nth(1)
@@ -139,24 +139,26 @@ def exercise_filters(page, copa: bool):
         page.select_option("#f-foot", "destro")
     elif page.locator("#f-foot").is_visible():
         fail("Filtro Pé apareceu numa competição de clube")
-    if copa:
+    if copa or rated:
+        if not page.locator("#f-ovr").is_visible() or not page.locator("#f-hide-ovr").is_visible():
+            fail("Filtro de overall ou Ocultar overall sumiu numa competição com notas")
         page.locator("#f-ovr").fill("80")
         page.locator("#f-ovr").dispatch_event("input")
     elif page.locator("#f-ovr").is_visible() or page.locator("#f-hide-ovr").is_visible():
         fail("Filtro de overall apareceu numa competição de clube")
     page.check("#f-legends")
-    if copa:
+    if copa or rated:
         page.check("#f-hide-ovr")
     page.wait_for_timeout(80)
-    if copa:
+    if copa or rated:
         hidden = page.locator(".ovr-hidden")
         if hidden.count() == 0 and page.locator("tbody tr").count() > 0:
-            fail("Copa: Ocultar overall não mostrou ??")
+            fail("Ocultar overall não mostrou ??")
     page.click("#f-clear")
     page.wait_for_timeout(80)
     if page.input_value("#f-team") or page.input_value("#f-cup") or page.input_value("#f-pos"):
         fail("Limpar filtros não zerou os selects")
-    if copa and page.is_checked("#f-hide-ovr"):
+    if (copa or rated) and page.is_checked("#f-hide-ovr"):
         # limpar filtros no app atual não desmarca Ocultar overall; o comportamento antigo também não
         page.uncheck("#f-hide-ovr")
 
@@ -273,12 +275,15 @@ def run_viewport(browser, width, height, label):
         if page.locator("#main .empty, #main tr, #main .player-row").count() == 0:
             fail(f"{label}: busca em {nome} não renderizou")
         page.fill("#q", "")
-        exercise_filters(page, copa=(comp_id == "copa"))
+        rated = comp_id in ("copa", "brasileirao")
+        exercise_filters(page, copa=(comp_id == "copa"), rated=(comp_id == "brasileirao"))
         page.click('.tab[data-view="ranking"]')
         page.wait_for_timeout(80)
-        if comp_id == "copa":
+        if rated:
             if page.locator("tbody tr").count() == 0:
-                fail(f"{label}: ranking da Copa vazio")
+                fail(f"{label}: ranking de {nome} vazio")
+            if comp_id == "brasileirao" and "Notas individuais não publicadas" in page.inner_text("#main"):
+                fail(f"{label}: ranking do Brasileirão ainda esconde as notas")
         else:
             text = page.inner_text("#main")
             if "Notas individuais não publicadas" not in text and "não publica as notas individuais" not in text:
@@ -290,6 +295,14 @@ def run_viewport(browser, width, height, label):
                 fail(f"{label}: {nome} não mostrou o aviso de notas")
             if page.locator(".ovr-none").count() != 0:
                 fail(f"{label}: {nome} ainda repete o selo sem nota")
+        if comp_id == "brasileirao":
+            page.click('.tab[data-view="buscar"]')
+            page.fill("#q", "Arrascaeta")
+            page.wait_for_timeout(80)
+            found = page.inner_text("#main")
+            if "94" not in found or "Arrascaeta" not in found:
+                fail(f"{label}: busca do Brasileirão não mostrou Arrascaeta 94")
+            page.fill("#q", "")
         shot(page, f"{label}-{comp_id}-busca")
 
         # elencos antigos e recentes
@@ -535,15 +548,15 @@ def run_extra(browser):
     page.evaluate("() => navigator.serviceWorker.ready")
     page.wait_for_timeout(400)
     keys = page.evaluate("() => caches.keys()")
-    if "almanaque-7a0-v14" not in keys:
-        fail("Cache: service worker novo não criou v14: " + str(keys))
-    elif any(k != "almanaque-7a0-v14" for k in keys):
+    if "almanaque-7a0-v15" not in keys:
+        fail("Cache: service worker novo não criou v15: " + str(keys))
+    elif any(k != "almanaque-7a0-v15" for k in keys):
         fail("Cache: sobrou cache antigo: " + str(keys))
     else:
-        ok("Cache: só o v14 ficou depois da atualização")
+        ok("Cache: só o v15 ficou depois da atualização")
     html = page.content()
-    if "explorer/data.js?v=14" not in html:
-        fail("Cache: data.js sem ?v=14")
+    if "explorer/data.js?v=15" not in html:
+        fail("Cache: data.js sem ?v=15")
     context.close()
 
     # offline de competição nunca visitada e volta da internet
@@ -632,6 +645,48 @@ def run_extra(browser):
     if "7a0.com.br" not in href:
         fail("360x600: elenco novo sem link do 7a0")
     shot(page, "celular-360-elenco")
+
+    select_comp(page, "brasileirao")
+    page.click('.tab[data-view="buscar"]')
+    page.wait_for_timeout(150)
+    card = page.locator("tbody tr").first.inner_text()
+    if "#—" in card or "#-" in card:
+        fail("360x600 Brasileirão: card ainda mostra camisa vazia")
+    if page.locator("tbody tr .ovr").count() == 0:
+        fail("360x600 Brasileirão: busca sem nota")
+    if "·" not in card:
+        fail("360x600 Brasileirão: card sem temporada: " + card.replace("\n", " | "))
+    visible = page.evaluate(
+        """() => {
+          const vh = window.innerHeight;
+          return [...document.querySelectorAll('tbody tr')].filter(tr => {
+            const r = tr.getBoundingClientRect();
+            return r.height > 0 && r.top >= 0 && r.bottom <= vh;
+          }).length;
+        }"""
+    )
+    if visible < 5:
+        fail(f"360x600 Brasileirão: só {visible} jogadores inteiros na primeira tela")
+    else:
+        ok(f"360x600 Brasileirão: {visible} jogadores inteiros com nota")
+    shot(page, "celular-360-brasileirao-busca")
+    page.click('.tab[data-view="ranking"]')
+    page.wait_for_timeout(120)
+    rank = page.inner_text("#main")
+    if "Notas individuais não publicadas" in rank:
+        fail("360x600 Brasileirão: ranking sem notas de jogador")
+    if page.locator("tbody tr .ovr").count() == 0:
+        fail("360x600 Brasileirão: ranking sem overall")
+    shot(page, "celular-360-brasileirao-ranking")
+    page.click('.tab[data-view="elencos"]')
+    page.fill("#q", "Flamengo")
+    page.locator('[data-open-team="flamengo"]').click()
+    page.locator('[data-open-cup="2025"]').click()
+    page.wait_for_selector(".player-row")
+    squad = page.inner_text("#main")
+    if "94" not in squad or "Arrascaeta" not in squad:
+        fail("360x600 Brasileirão: elenco do Flamengo 2025 sem Arrascaeta 94")
+    shot(page, "celular-360-brasileirao-elenco")
     context.close()
 
 

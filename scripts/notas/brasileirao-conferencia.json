@@ -1,0 +1,809 @@
+{
+  "competicao": "brasileirao",
+  "linhasCsv": 8392,
+  "elencosCsv": 287,
+  "notasCasadas": 8392,
+  "jogadoresComNota": 8392,
+  "elencosComNota": 287,
+  "linhasSemElenco": 0,
+  "problemas": [],
+  "elencosComDivergencia": 46,
+  "divergencias": [
+    {
+      "clube": "fluminense",
+      "temporada": "1970",
+      "jogadores": 21,
+      "mxCsv": 85,
+      "avgCsv": 77.8,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 85,
+          "maiores": [
+            "Félix"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "fluminense",
+      "temporada": "1991",
+      "jogadores": 24,
+      "mxCsv": 84,
+      "avgCsv": 76.8,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 84,
+          "maiores": [
+            "Pires",
+            "Renato Carioca",
+            "Ézio"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "gremio",
+      "temporada": "1997",
+      "jogadores": 34,
+      "mxCsv": 86,
+      "avgCsv": 76.0,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 86,
+          "maiores": [
+            "Sérgio Manoel"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "gremio",
+      "temporada": "1995",
+      "jogadores": 44,
+      "mxCsv": 86,
+      "avgCsv": 76.8,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 86,
+          "maiores": [
+            "Mário Jardel"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "gremio",
+      "temporada": "2012",
+      "jogadores": 29,
+      "mxCsv": 88,
+      "avgCsv": 76.1,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 86,
+          "csv": 88,
+          "maiores": [
+            "Elano"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "gremio",
+      "temporada": "2010",
+      "jogadores": 38,
+      "mxCsv": 88,
+      "avgCsv": 74.4,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 74.5,
+          "csv": 74.4,
+          "media": 74.447
+        }
+      ]
+    },
+    {
+      "clube": "guarani",
+      "temporada": "1986",
+      "jogadores": 23,
+      "mxCsv": 88,
+      "avgCsv": 77.0,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 85,
+          "csv": 88,
+          "maiores": [
+            "Evair"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "internacional",
+      "temporada": "1962",
+      "jogadores": 17,
+      "mxCsv": 85,
+      "avgCsv": 78.6,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 85,
+          "maiores": [
+            "Alfeu",
+            "Osvaldinho"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "internacional",
+      "temporada": "1988",
+      "jogadores": 23,
+      "mxCsv": 89,
+      "avgCsv": 76.9,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 92,
+          "csv": 89,
+          "maiores": [
+            "Cláudio Taffarel",
+            "Nílson"
+          ]
+        },
+        {
+          "campo": "destaque",
+          "publicado": "Cláudio Taffarel",
+          "notaPublicada": 92,
+          "notaCsv": [
+            89
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 77.0,
+          "csv": 76.9,
+          "media": 76.913
+        }
+      ]
+    },
+    {
+      "clube": "internacional",
+      "temporada": "2006",
+      "jogadores": 40,
+      "mxCsv": 88,
+      "avgCsv": 75.3,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 75.4,
+          "csv": 75.3,
+          "media": 75.275
+        }
+      ]
+    },
+    {
+      "clube": "internacional",
+      "temporada": "2009",
+      "jogadores": 35,
+      "mxCsv": 86,
+      "avgCsv": 75.2,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 86,
+          "maiores": [
+            "Andrés D'Alessandro"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "londrina",
+      "temporada": "1977",
+      "jogadores": 29,
+      "mxCsv": 84,
+      "avgCsv": 76.4,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.5,
+          "csv": 76.4,
+          "media": 76.448
+        }
+      ]
+    },
+    {
+      "clube": "internacional",
+      "temporada": "2010",
+      "jogadores": 41,
+      "mxCsv": 90,
+      "avgCsv": 75.2,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 90,
+          "maiores": [
+            "Andrés D'Alessandro"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "palmeiras",
+      "temporada": "1967-taca-brasil",
+      "jogadores": 29,
+      "mxCsv": 87,
+      "avgCsv": 78.5,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 86,
+          "csv": 87,
+          "maiores": [
+            "Djalma Santos"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "palmeiras",
+      "temporada": "1999",
+      "jogadores": 24,
+      "mxCsv": 94,
+      "avgCsv": 79.1,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 91,
+          "csv": 94,
+          "maiores": [
+            "Marcão"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "athletico-paranaense",
+      "temporada": "1983",
+      "jogadores": 22,
+      "mxCsv": 88,
+      "avgCsv": 76.4,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 90,
+          "csv": 88,
+          "maiores": [
+            "Roberto Costa"
+          ]
+        },
+        {
+          "campo": "destaque",
+          "publicado": "Roberto Costa",
+          "notaPublicada": 90,
+          "notaCsv": [
+            88
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 76.5,
+          "csv": 76.4,
+          "media": 76.364
+        }
+      ]
+    },
+    {
+      "clube": "atletico-mineiro",
+      "temporada": "1983",
+      "jogadores": 23,
+      "mxCsv": 90,
+      "avgCsv": 77.3,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.4,
+          "csv": 77.3,
+          "media": 77.348
+        }
+      ]
+    },
+    {
+      "clube": "america-rj",
+      "temporada": "1986",
+      "jogadores": 29,
+      "mxCsv": 83,
+      "avgCsv": 74.4,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 74.5,
+          "csv": 74.4,
+          "media": 74.448
+        }
+      ]
+    },
+    {
+      "clube": "atletico-mineiro",
+      "temporada": "1970",
+      "jogadores": 21,
+      "mxCsv": 85,
+      "avgCsv": 77.5,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 85,
+          "maiores": [
+            "Vaguinho"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "palmeiras",
+      "temporada": "2025",
+      "jogadores": 39,
+      "mxCsv": 88,
+      "avgCsv": 75.2,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 86,
+          "csv": 88,
+          "maiores": [
+            "Vitor Roque"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "santos",
+      "temporada": "2007",
+      "jogadores": 35,
+      "mxCsv": 86,
+      "avgCsv": 75.9,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 86,
+          "maiores": [
+            "Kléber Pereira"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "santos",
+      "temporada": "1983",
+      "jogadores": 23,
+      "mxCsv": 88,
+      "avgCsv": 77.3,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.4,
+          "csv": 77.3,
+          "media": 77.348
+        }
+      ]
+    },
+    {
+      "clube": "santos",
+      "temporada": "2003",
+      "jogadores": 34,
+      "mxCsv": 92,
+      "avgCsv": 76.6,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.7,
+          "csv": 76.6,
+          "media": 76.647
+        }
+      ]
+    },
+    {
+      "clube": "sao-paulo",
+      "temporada": "1971",
+      "jogadores": 25,
+      "mxCsv": 95,
+      "avgCsv": 77.6,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 95,
+          "maiores": [
+            "Gérson"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "sao-paulo",
+      "temporada": "1991",
+      "jogadores": 22,
+      "mxCsv": 86,
+      "avgCsv": 79.0,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 79.1,
+          "csv": 79.0,
+          "media": 79.045
+        }
+      ]
+    },
+    {
+      "clube": "sao-paulo",
+      "temporada": "1999",
+      "jogadores": 28,
+      "mxCsv": 84,
+      "avgCsv": 76.0,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 84,
+          "maiores": [
+            "França"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "sao-paulo",
+      "temporada": "2009",
+      "jogadores": 34,
+      "mxCsv": 88,
+      "avgCsv": 76.6,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.7,
+          "csv": 76.6,
+          "media": 76.647
+        }
+      ]
+    },
+    {
+      "clube": "vasco-da-gama",
+      "temporada": "1998",
+      "jogadores": 36,
+      "mxCsv": 86,
+      "avgCsv": 76.1,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 86,
+          "maiores": [
+            "Felipe"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "vasco-da-gama",
+      "temporada": "2011",
+      "jogadores": 52,
+      "mxCsv": 87,
+      "avgCsv": 74.4,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 87,
+          "maiores": [
+            "Diego Souza"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "atletico-mineiro",
+      "temporada": "2016",
+      "jogadores": 41,
+      "mxCsv": 90,
+      "avgCsv": 76.0,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 86,
+          "csv": 90,
+          "maiores": [
+            "Lucas Pratto"
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 76.1,
+          "csv": 76.0,
+          "media": 76.049
+        }
+      ]
+    },
+    {
+      "clube": "atletico-mineiro",
+      "temporada": "2001",
+      "jogadores": 24,
+      "mxCsv": 90,
+      "avgCsv": 77.2,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 88,
+          "csv": 90,
+          "maiores": [
+            "Gilberto Silva"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "atletico-mineiro",
+      "temporada": "1991",
+      "jogadores": 25,
+      "mxCsv": 86,
+      "avgCsv": 76.8,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 86,
+          "maiores": [
+            "Moacir"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "botafogo",
+      "temporada": "1995",
+      "jogadores": 26,
+      "mxCsv": 93,
+      "avgCsv": 76.8,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.9,
+          "csv": 76.8,
+          "media": 76.846
+        }
+      ]
+    },
+    {
+      "clube": "brasil-de-pelotas",
+      "temporada": "1985",
+      "jogadores": 26,
+      "mxCsv": 81,
+      "avgCsv": 75.3,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 75.4,
+          "csv": 75.3,
+          "media": 75.346
+        }
+      ]
+    },
+    {
+      "clube": "corinthians",
+      "temporada": "1990",
+      "jogadores": 26,
+      "mxCsv": 91,
+      "avgCsv": 76.6,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 91,
+          "maiores": [
+            "Neto"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "corinthians",
+      "temporada": "1994",
+      "jogadores": 29,
+      "mxCsv": 93,
+      "avgCsv": 76.8,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 86,
+          "csv": 93,
+          "maiores": [
+            "Branco"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "corinthians",
+      "temporada": "1976",
+      "jogadores": 23,
+      "mxCsv": 87,
+      "avgCsv": 77.8,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 87,
+          "maiores": [
+            "Zé Maria"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "corinthians",
+      "temporada": "2002",
+      "jogadores": 24,
+      "mxCsv": 86,
+      "avgCsv": 75.9,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 86,
+          "maiores": [
+            "Deivid"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "corinthians",
+      "temporada": "2011",
+      "jogadores": 27,
+      "mxCsv": 86,
+      "avgCsv": 76.1,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.2,
+          "csv": 76.1,
+          "media": 76.148
+        }
+      ]
+    },
+    {
+      "clube": "corinthians",
+      "temporada": "2022",
+      "jogadores": 44,
+      "mxCsv": 84,
+      "avgCsv": 75.5,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 75.6,
+          "csv": 75.5,
+          "media": 75.545
+        }
+      ]
+    },
+    {
+      "clube": "corinthians",
+      "temporada": "2010",
+      "jogadores": 27,
+      "mxCsv": 88,
+      "avgCsv": 76.9,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 88,
+          "maiores": [
+            "Ronaldo"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "cruzeiro",
+      "temporada": "2010",
+      "jogadores": 53,
+      "mxCsv": 87,
+      "avgCsv": 73.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 84,
+          "csv": 87,
+          "maiores": [
+            "Walter Montillo"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "cruzeiro",
+      "temporada": "2009",
+      "jogadores": 46,
+      "mxCsv": 84,
+      "avgCsv": 73.5,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 84,
+          "maiores": [
+            "Henrique",
+            "Fabrício de Souza"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "cruzeiro",
+      "temporada": "1998",
+      "jogadores": 24,
+      "mxCsv": 89,
+      "avgCsv": 78.0,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 86,
+          "csv": 89,
+          "maiores": [
+            "Fábio Júnior"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "cruzeiro",
+      "temporada": "2008",
+      "jogadores": 37,
+      "mxCsv": 84,
+      "avgCsv": 74.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 84,
+          "maiores": [
+            "Wágner",
+            "Guilherme"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "cruzeiro",
+      "temporada": "1995",
+      "jogadores": 25,
+      "mxCsv": 88,
+      "avgCsv": 76.8,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 88,
+          "maiores": [
+            "Marcelo Ramos"
+          ]
+        }
+      ]
+    }
+  ]
+}

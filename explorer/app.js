@@ -343,18 +343,20 @@
     }
     var teamHead = isCopa() ? "Seleção" : "Clube";
     var cupHead = isCopa() ? "Copa" : "Temporada";
+    var clubRated = !isCopa() && hasRatings();
     var html = "";
     if (!isCopa() && !hasRatings()) {
       html += "<p class='note-hint'>As notas individuais desta competição não são públicas.</p>";
     }
-    html += "<div class='table-wrap'><table class='tbl tbl-search" + (showsOvr() ? "" : " tbl-club") + "'><thead><tr>" +
+    html += "<div class='table-wrap'><table class='tbl tbl-search" +
+      (isCopa() ? "" : (clubRated ? " tbl-club-ovr" : " tbl-club")) + "'><thead><tr>" +
       (showsOvr() ? "<th>OVR</th>" : "") + "<th>Jogador</th><th>Posição</th><th>" + teamHead + "</th><th class='hide-sm'>" + cupHead + "</th><th></th>" +
       "</tr></thead><tbody>";
     shown.forEach(function (p) {
       html += "<tr" + rowAttrs(p) + ">" +
         (showsOvr() ? "<td>" + ovrBadge(p.o) + "</td>" : "") +
         "<td><div class='name'>" + esc(p.n) + "</div>" +
-        (showsOvr()
+        (isCopa()
           ? (shirtLabel(p) ? "<div class='meta'>" + shirtLabel(p) + "</div>" : "")
           : "<div class='meta club-line'>" + esc(posName(p.p[0])) + " · " + teamMark(p.t) + esc(teamName(p.t)) + " · " + esc(seasonShort(p)) + "</div>") +
         "</td>" +
@@ -738,7 +740,7 @@
     }
     $("main").innerHTML = "<div class='empty'>Carregando competição…</div>";
     var script = document.createElement("script");
-    script.src = "explorer/data/" + id + ".js?v=14";
+    script.src = "explorer/data/" + id + ".js?v=15";
     script.onload = function () {
       if (seq !== loadSeq) return;
       if (!window.S70C || !window.S70C[id]) {
