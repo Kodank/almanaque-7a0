@@ -10,15 +10,15 @@
   <meta name="apple-mobile-web-app-title" content="Almanaque 7a0" />
   <title>Almanaque 7a0 — consultar overalls</title>
   <link rel="manifest" href="explorer/manifest.webmanifest" />
-  <link rel="stylesheet" href="explorer/styles.css?v=10" />
+  <link rel="stylesheet" href="explorer/styles.css?v=12" />
 </head>
 <body>
   <div class="app">
     <header class="top">
       <div class="brand">
-        <div class="eyebrow">7a0 · 1950–2026</div>
+        <div class="eyebrow" id="eyebrow">7a0 · 1950–2026</div>
         <h1>Almanaque <span>7–0</span></h1>
-        <p>Busque um jogador, abra o elenco de uma seleção ou veja o ranking de overalls. Clique em qualquer nome para ver todas as Copas dele.</p>
+        <p id="brand-copy">Busque um jogador, abra o elenco de uma seleção ou veja o ranking de overalls. Clique em qualquer nome para ver todas as Copas dele.</p>
       </div>
       <div class="stats">
         <div class="stat"><b id="stat-players">—</b><span>aparições</span></div>
@@ -29,6 +29,13 @@
     </header>
 
     <div class="chrome">
+      <div class="comp-wrap">
+        <label for="f-comp">Competição</label>
+        <select id="f-comp">
+          <option value="copa">Copa do Mundo</option>
+        </select>
+      </div>
+
       <div class="search-wrap">
         <span class="lens" aria-hidden="true">⌕</span>
         <input id="q" type="search" enterkeyhint="search" placeholder="Jogador, seleção ou Copa…" />
@@ -65,7 +72,8 @@
   <aside class="drawer" id="drawer"></aside>
 
   <script src="explorer/data.js"></script>
-  <script src="explorer/app.js?v=10"></script>
+  <script src="explorer/data/competicoes.js?v=12"></script>
+  <script src="explorer/app.js?v=12"></script>
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js");

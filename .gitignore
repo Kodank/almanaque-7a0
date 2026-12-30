@@ -1,0 +1,8 @@
+scripts/.cache-7a0/
+__pycache__/
+.pytest_cache/
+node_modules/
+test-results/
+playwright-report/
+tests/capturas/
+tests/ultimo-resultado.json

@@ -1,10 +1,11 @@
 /* global self, caches, fetch */
-var CACHE = "almanaque-7a0-v10";
+var CACHE = "almanaque-7a0-v12";
 var PRECACHE = [
   "./consultar.html",
   "./explorer/styles.css",
   "./explorer/app.js",
   "./explorer/data.js",
+  "./explorer/data/competicoes.js",
   "./explorer/manifest.webmanifest"
 ];
 
@@ -41,7 +42,10 @@ self.addEventListener("fetch", function (event) {
       return res;
     }).catch(function () {
       return caches.match(event.request).then(function (hit) {
-        return hit || caches.match("./consultar.html");
+        if (hit) return hit;
+        return caches.match(event.request, { ignoreSearch: true }).then(function (plain) {
+          return plain || caches.match("./consultar.html");
+        });
       });
     })
   );
