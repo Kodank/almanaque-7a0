@@ -38,6 +38,14 @@ python3 scripts/completar_elencos_do_jogo.py
 
 Esse passo lê o manifesto público do jogo e os arquivos `/squads/<competicao>/<slug>.json`. Entram nome, posição, camisa e lenda. A força nesses arquivos vem ofuscada e não é importada.
 
+## Notas importadas de um CSV
+
+```bash
+python3 scripts/importar_notas.py --competicao brasileirao --csv scripts/notas/brasileirao.csv
+```
+
+O CSV tem as colunas `clube,temporada,jogador,camisa,posicao,nota,id`. O importador casa cada linha com o jogador do almanaque pelo elenco e pelo nome, usando camisa e posição só para desempate. Nome e posição do repositório ficam como estão. A conferência com `mx`, `destaque` e `avg` vai para `scripts/notas/<competicao>-conferencia.json`.
+
 ## Notas lidas na tela
 
 ```bash
