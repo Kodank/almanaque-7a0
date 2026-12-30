@@ -459,6 +459,9 @@ tbody tr:hover { background: #fff8e6; }
     min-width: 0;
     font-size: 16px;
   }
+  .filters select {
+    flex: 1 1 100%;
+  }
   .ovr-range { width: 100%; flex-basis: 100%; }
   .ovr-range input[type="range"] { flex: 1; width: auto; }
   .count { margin-left: 0; width: 100%; }

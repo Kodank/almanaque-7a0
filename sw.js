@@ -5,7 +5,8 @@ var PRECACHE = [
   "./explorer/styles.css",
   "./explorer/app.js",
   "./explorer/data.js",
-  "./explorer/manifest.webmanifest"
+  "./explorer/manifest.webmanifest",
+  "./favicon.ico"
 ];
 
 self.addEventListener("install", function (event) {
