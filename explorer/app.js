@@ -431,9 +431,12 @@
       html += "<tr" + rowAttrs(p) + ">" +
         "<td class='num meta'>" + (i + 1) + "</td>" +
         "<td>" + ovrBadge(p.o) + "</td>" +
-        "<td><div class='name'>" + esc(p.n) + "</div><div class='meta'>" + esc(posName(p.p[0])) +
-        (p.f ? " · " + footLabel(p.f) : "") + "</div></td>" +
-        "<td>" + teamMark(p.t) + esc(teamName(p.t)) + " · " + esc(seasonLabel(p)) + "</td>" +
+        "<td><div class='name'>" + esc(p.n) + "</div><div class='meta" + (isCopa() ? "" : " club-line") + "'>" + esc(posName(p.p[0])) +
+        (isCopa()
+          ? (p.f ? " · " + footLabel(p.f) : "")
+          : " · " + teamMark(p.t) + esc(teamName(p.t)) + " · " + esc(seasonShort(p))) +
+        "</div></td>" +
+        "<td>" + teamMark(p.t) + esc(teamName(p.t)) + " · " + esc(isCopa() ? seasonLabel(p) : seasonShort(p)) + "</td>" +
         "<td>" + (p.l ? "<span class='star'>★</span>" : "") + "</td></tr>";
     });
     html += "</tbody></table></div>";
@@ -740,7 +743,7 @@
     }
     $("main").innerHTML = "<div class='empty'>Carregando competição…</div>";
     var script = document.createElement("script");
-    script.src = "explorer/data/" + id + ".js?v=15";
+    script.src = "explorer/data/" + id + ".js?v=17";
     script.onload = function () {
       if (seq !== loadSeq) return;
       if (!window.S70C || !window.S70C[id]) {

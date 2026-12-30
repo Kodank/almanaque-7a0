@@ -44,7 +44,7 @@ Esse passo lê o manifesto público do jogo e os arquivos `/squads/<competicao>/
 python3 scripts/importar_notas.py --competicao brasileirao --csv scripts/notas/brasileirao.csv
 ```
 
-O CSV tem as colunas `clube,temporada,jogador,camisa,posicao,nota,id`. O importador casa cada linha com o jogador do almanaque pelo elenco e pelo nome, usando camisa e posição só para desempate. Nome e posição do repositório ficam como estão. A conferência com `mx`, `destaque` e `avg` vai para `scripts/notas/<competicao>-conferencia.json`.
+O CSV tem as colunas `clube,temporada,jogador,camisa,posicao,nota,id`. O clube casa pelo slug no fim do `id`, porque o nome pode vir em inglês. A temporada pode ser `2025` ou `1985-86`. Se o mesmo ano tiver mais de um torneio, o torneio do `id` escolhe qual. O importador casa cada linha com o jogador do almanaque pelo elenco e pelo nome, usando camisa e posição só para desempate. Nome e posição do repositório ficam como estão. A conferência com `mx`, `destaque` e `avg` vai para `scripts/notas/<competicao>-conferencia.json`.
 
 ## Notas lidas na tela
 

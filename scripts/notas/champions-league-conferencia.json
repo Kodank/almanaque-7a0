@@ -1,0 +1,662 @@
+{
+  "competicao": "champions-league",
+  "linhasCsv": 7368,
+  "elencosCsv": 275,
+  "notasCasadas": 7368,
+  "jogadoresComNota": 7368,
+  "elencosComNota": 275,
+  "linhasSemElenco": 0,
+  "problemas": [],
+  "elencosComDivergencia": 38,
+  "divergencias": [
+    {
+      "clube": "feyenoord",
+      "temporada": "1969-70",
+      "jogadores": 21,
+      "mxCsv": 88,
+      "avgCsv": 77.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 87,
+          "csv": 88,
+          "maiores": [
+            "Rinus Israël"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "inter",
+      "temporada": "2024-25",
+      "jogadores": 31,
+      "mxCsv": 88,
+      "avgCsv": 77.5,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 86,
+          "csv": 88,
+          "maiores": [
+            "Lautaro Martínez"
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 77.6,
+          "csv": 77.5,
+          "media": 77.548
+        }
+      ]
+    },
+    {
+      "clube": "juventus",
+      "temporada": "2014-15",
+      "jogadores": 31,
+      "mxCsv": 87,
+      "avgCsv": 78.1,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 89,
+          "csv": 87,
+          "maiores": [
+            "Chiellini",
+            "Andrea Pirlo",
+            "Paul Pogba"
+          ]
+        },
+        {
+          "campo": "destaque",
+          "publicado": "Gianluigi Buffon",
+          "notaPublicada": 89,
+          "notaCsv": [
+            86
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 78.4,
+          "csv": 78.1,
+          "media": 78.129
+        }
+      ]
+    },
+    {
+      "clube": "liverpool",
+      "temporada": "1983-84",
+      "jogadores": 20,
+      "mxCsv": 89,
+      "avgCsv": 77.8,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.9,
+          "csv": 77.8,
+          "media": 77.75
+        }
+      ]
+    },
+    {
+      "clube": "liverpool",
+      "temporada": "2006-07",
+      "jogadores": 31,
+      "mxCsv": 91,
+      "avgCsv": 76.7,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.8,
+          "csv": 76.7,
+          "media": 76.742
+        }
+      ]
+    },
+    {
+      "clube": "liverpool",
+      "temporada": "2007-08",
+      "jogadores": 28,
+      "mxCsv": 90,
+      "avgCsv": 78.1,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 78.0,
+          "csv": 78.1,
+          "media": 78.071
+        }
+      ]
+    },
+    {
+      "clube": "liverpool",
+      "temporada": "2021-22",
+      "jogadores": 29,
+      "mxCsv": 91,
+      "avgCsv": 79.0,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 79.1,
+          "csv": 79.0,
+          "media": 79.034
+        }
+      ]
+    },
+    {
+      "clube": "manchester-city",
+      "temporada": "2015-16",
+      "jogadores": 32,
+      "mxCsv": 91,
+      "avgCsv": 77.5,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.6,
+          "csv": 77.5,
+          "media": 77.531
+        }
+      ]
+    },
+    {
+      "clube": "manchester-united",
+      "temporada": "2001-02",
+      "jogadores": 33,
+      "mxCsv": 90,
+      "avgCsv": 77.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 91,
+          "csv": 90,
+          "maiores": [
+            "David Beckham"
+          ]
+        },
+        {
+          "campo": "destaque",
+          "publicado": "Ruud van Nistelrooy",
+          "notaPublicada": 91,
+          "notaCsv": [
+            86
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 77.5,
+          "csv": 77.3,
+          "media": 77.333
+        }
+      ]
+    },
+    {
+      "clube": "manchester-united",
+      "temporada": "2010-11",
+      "jogadores": 37,
+      "mxCsv": 89,
+      "avgCsv": 76.8,
+      "divergencias": [
+        {
+          "campo": "destaque",
+          "publicado": "Nemanja Vidić",
+          "notaPublicada": 89,
+          "notaCsv": [
+            88
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "manchester-united",
+      "temporada": "2007-08",
+      "jogadores": 37,
+      "mxCsv": 95,
+      "avgCsv": 76.9,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.0,
+          "csv": 76.9,
+          "media": 76.919
+        }
+      ]
+    },
+    {
+      "clube": "marseille",
+      "temporada": "1992-93",
+      "jogadores": 21,
+      "mxCsv": 86,
+      "avgCsv": 78.1,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 86,
+          "maiores": [
+            "Basile Boli",
+            "Franck Sauzée"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "monaco",
+      "temporada": "1993-94",
+      "jogadores": 27,
+      "mxCsv": 89,
+      "avgCsv": 76.9,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 88,
+          "csv": 89,
+          "maiores": [
+            "Lilian Thuram"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "panathinaikos",
+      "temporada": "1970-71",
+      "jogadores": 22,
+      "mxCsv": 85,
+      "avgCsv": 76.7,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 82,
+          "csv": 85,
+          "maiores": [
+            "Mimis Domazos"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "nottingham-forest",
+      "temporada": "1978-79",
+      "jogadores": 22,
+      "mxCsv": 92,
+      "avgCsv": 77.5,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.6,
+          "csv": 77.5,
+          "media": 77.545
+        }
+      ]
+    },
+    {
+      "clube": "arsenal",
+      "temporada": "2008-09",
+      "jogadores": 34,
+      "mxCsv": 88,
+      "avgCsv": 76.5,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.6,
+          "csv": 76.5,
+          "media": 76.5
+        }
+      ]
+    },
+    {
+      "clube": "atalanta",
+      "temporada": "2019-20",
+      "jogadores": 31,
+      "mxCsv": 86,
+      "avgCsv": 75.6,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 75.7,
+          "csv": 75.6,
+          "media": 75.645
+        }
+      ]
+    },
+    {
+      "clube": "arsenal",
+      "temporada": "2025-26",
+      "jogadores": 29,
+      "mxCsv": 91,
+      "avgCsv": 78.7,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 89,
+          "csv": 91,
+          "maiores": [
+            "Gabriel"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "arsenal",
+      "temporada": "2024-25",
+      "jogadores": 32,
+      "mxCsv": 91,
+      "avgCsv": 78.0,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 89,
+          "csv": 91,
+          "maiores": [
+            "Gabriel"
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 78.1,
+          "csv": 78.0,
+          "media": 77.969
+        }
+      ]
+    },
+    {
+      "clube": "real-madrid",
+      "temporada": "1967-68",
+      "jogadores": 24,
+      "mxCsv": 89,
+      "avgCsv": 76.5,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.8,
+          "csv": 76.5,
+          "media": 76.542
+        }
+      ]
+    },
+    {
+      "clube": "real-madrid",
+      "temporada": "2003-04",
+      "jogadores": 34,
+      "mxCsv": 94,
+      "avgCsv": 77.2,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.3,
+          "csv": 77.2,
+          "media": 77.235
+        }
+      ]
+    },
+    {
+      "clube": "real-madrid",
+      "temporada": "1999-00",
+      "jogadores": 31,
+      "mxCsv": 92,
+      "avgCsv": 77.7,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.8,
+          "csv": 77.7,
+          "media": 77.742
+        }
+      ]
+    },
+    {
+      "clube": "real-madrid",
+      "temporada": "2002-03",
+      "jogadores": 36,
+      "mxCsv": 93,
+      "avgCsv": 77.5,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.6,
+          "csv": 77.5,
+          "media": 77.5
+        }
+      ]
+    },
+    {
+      "clube": "saint-etienne",
+      "temporada": "1975-76",
+      "jogadores": 23,
+      "mxCsv": 86,
+      "avgCsv": 76.3,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.4,
+          "csv": 76.3,
+          "media": 76.348
+        }
+      ]
+    },
+    {
+      "clube": "roma",
+      "temporada": "2017-18",
+      "jogadores": 25,
+      "mxCsv": 91,
+      "avgCsv": 77.2,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.3,
+          "csv": 77.2,
+          "media": 77.16
+        }
+      ]
+    },
+    {
+      "clube": "estrela-vermelha",
+      "temporada": "1991-92",
+      "jogadores": 22,
+      "mxCsv": 86,
+      "avgCsv": 76.4,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.5,
+          "csv": 76.4,
+          "media": 76.409
+        }
+      ]
+    },
+    {
+      "clube": "villarreal",
+      "temporada": "2005-06",
+      "jogadores": 34,
+      "mxCsv": 88,
+      "avgCsv": 75.6,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 75.7,
+          "csv": 75.6,
+          "media": 75.647
+        }
+      ]
+    },
+    {
+      "clube": "tottenham",
+      "temporada": "2018-19",
+      "jogadores": 31,
+      "mxCsv": 87,
+      "avgCsv": 77.5,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 86,
+          "csv": 87,
+          "maiores": [
+            "Eriksen"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "barcelona",
+      "temporada": "1974-75",
+      "jogadores": 26,
+      "mxCsv": 93,
+      "avgCsv": 77.3,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 77.4,
+          "csv": 77.3,
+          "media": 77.346
+        }
+      ]
+    },
+    {
+      "clube": "atletico-madrid",
+      "temporada": "2025-26",
+      "jogadores": 37,
+      "mxCsv": 91,
+      "avgCsv": 76.6,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 85,
+          "csv": 91,
+          "maiores": [
+            "Julián Alvarez"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "barcelona",
+      "temporada": "1993-94",
+      "jogadores": 23,
+      "mxCsv": 95,
+      "avgCsv": 79.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 94,
+          "csv": 95,
+          "maiores": [
+            "Romário"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "barcelona",
+      "temporada": "2024-25",
+      "jogadores": 37,
+      "mxCsv": 93,
+      "avgCsv": 77.8,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 92,
+          "csv": 93,
+          "maiores": [
+            "Raphinha"
+          ]
+        }
+      ]
+    },
+    {
+      "clube": "barcelona",
+      "temporada": "2019-20",
+      "jogadores": 28,
+      "mxCsv": 95,
+      "avgCsv": 79.0,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 79.1,
+          "csv": 79.0,
+          "media": 79.0
+        }
+      ]
+    },
+    {
+      "clube": "barcelona",
+      "temporada": "2009-10",
+      "jogadores": 27,
+      "mxCsv": 97,
+      "avgCsv": 80.6,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 80.7,
+          "csv": 80.6,
+          "media": 80.593
+        }
+      ]
+    },
+    {
+      "clube": "bayern-munich",
+      "temporada": "1989-90",
+      "jogadores": 19,
+      "mxCsv": 86,
+      "avgCsv": 78.3,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 78.4,
+          "csv": 78.3,
+          "media": 78.316
+        }
+      ]
+    },
+    {
+      "clube": "borussia-dortmund",
+      "temporada": "2012-13",
+      "jogadores": 31,
+      "mxCsv": 91,
+      "avgCsv": 76.8,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 76.9,
+          "csv": 76.8,
+          "media": 76.806
+        }
+      ]
+    },
+    {
+      "clube": "chelsea",
+      "temporada": "2007-08",
+      "jogadores": 26,
+      "mxCsv": 89,
+      "avgCsv": 80.2,
+      "divergencias": [
+        {
+          "campo": "avg",
+          "publicado": 80.4,
+          "csv": 80.2,
+          "media": 80.154
+        }
+      ]
+    },
+    {
+      "clube": "chelsea",
+      "temporada": "2013-14",
+      "jogadores": 29,
+      "mxCsv": 86,
+      "avgCsv": 77.3,
+      "divergencias": [
+        {
+          "campo": "mx",
+          "publicado": 85,
+          "csv": 86,
+          "maiores": [
+            "Eden Hazard"
+          ]
+        },
+        {
+          "campo": "avg",
+          "publicado": 77.5,
+          "csv": 77.3,
+          "media": 77.345
+        }
+      ]
+    }
+  ]
+}

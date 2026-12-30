@@ -275,15 +275,17 @@ def run_viewport(browser, width, height, label):
         if page.locator("#main .empty, #main tr, #main .player-row").count() == 0:
             fail(f"{label}: busca em {nome} não renderizou")
         page.fill("#q", "")
-        rated = comp_id in ("copa", "brasileirao")
-        exercise_filters(page, copa=(comp_id == "copa"), rated=(comp_id == "brasileirao"))
+        rated = True
+        exercise_filters(page, copa=(comp_id == "copa"), rated=(rated and comp_id != "copa"))
         page.click('.tab[data-view="ranking"]')
         page.wait_for_timeout(80)
         if rated:
             if page.locator("tbody tr").count() == 0:
                 fail(f"{label}: ranking de {nome} vazio")
-            if comp_id == "brasileirao" and "Notas individuais não publicadas" in page.inner_text("#main"):
-                fail(f"{label}: ranking do Brasileirão ainda esconde as notas")
+            if comp_id != "copa" and "Notas individuais não publicadas" in page.inner_text("#main"):
+                fail(f"{label}: ranking de {nome} ainda esconde as notas")
+            if comp_id != "copa" and nome in page.inner_text("#main"):
+                fail(f"{label}: ranking de {nome} repete o nome da competição")
         else:
             text = page.inner_text("#main")
             if "Notas individuais não publicadas" not in text and "não publica as notas individuais" not in text:
@@ -548,15 +550,15 @@ def run_extra(browser):
     page.evaluate("() => navigator.serviceWorker.ready")
     page.wait_for_timeout(400)
     keys = page.evaluate("() => caches.keys()")
-    if "almanaque-7a0-v15" not in keys:
-        fail("Cache: service worker novo não criou v15: " + str(keys))
-    elif any(k != "almanaque-7a0-v15" for k in keys):
+    if "almanaque-7a0-v17" not in keys:
+        fail("Cache: service worker novo não criou v17: " + str(keys))
+    elif any(k != "almanaque-7a0-v17" for k in keys):
         fail("Cache: sobrou cache antigo: " + str(keys))
     else:
-        ok("Cache: só o v15 ficou depois da atualização")
+        ok("Cache: só o v17 ficou depois da atualização")
     html = page.content()
-    if "explorer/data.js?v=15" not in html:
-        fail("Cache: data.js sem ?v=15")
+    if "explorer/data.js?v=17" not in html:
+        fail("Cache: data.js sem ?v=17")
     context.close()
 
     # offline de competição nunca visitada e volta da internet
@@ -601,8 +603,10 @@ def run_extra(browser):
     card = page.locator("tbody tr").first.inner_text()
     if "#—" in card or "#-" in card:
         fail("360x600: card ainda mostra camisa vazia")
-    if "2026" not in card and "Campeonato" not in card:
+    if not any(token in card for token in ("2026", "1980", "Campeonato", "campeonato", "torneo")):
         fail("360x600: card sem temporada: " + card.replace("\n", " | "))
+    if page.locator("tbody tr .ovr").count() == 0:
+        fail("360x600 Argentino: busca sem nota")
     gap = page.evaluate(
         """() => {
           const btn = document.getElementById('f-toggle').getBoundingClientRect();
@@ -625,7 +629,7 @@ def run_extra(browser):
         fail(f"360x600: só {visible} jogadores inteiros na primeira tela")
     else:
         ok(f"360x600: {visible} jogadores inteiros, temporada visível, folga de {gap:.0f}px")
-    shot(page, "celular-360-busca")
+    shot(page, "celular-360-argentino-busca")
     page.click('.tab[data-view="ranking"]')
     page.wait_for_timeout(120)
     rank = page.inner_text("#main")
@@ -633,7 +637,7 @@ def run_extra(browser):
         fail("360x600: ranking repete o nome da competição")
     if "null" in rank or "NaN" in rank:
         fail("360x600: ranking mostrou null ou NaN")
-    shot(page, "celular-360-ranking")
+    shot(page, "celular-360-argentino-ranking")
     page.click('.tab[data-view="elencos"]')
     page.locator('[data-open-team="racing"]').click()
     page.locator('[data-open-cup="1967-campeonato-metropolitano"]').click()
@@ -644,7 +648,7 @@ def run_extra(browser):
     href = page.locator("a.src-link").first.get_attribute("href") or ""
     if "7a0.com.br" not in href:
         fail("360x600: elenco novo sem link do 7a0")
-    shot(page, "celular-360-elenco")
+    shot(page, "celular-360-argentino-elenco")
 
     select_comp(page, "brasileirao")
     page.click('.tab[data-view="buscar"]')
