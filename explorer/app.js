@@ -556,42 +556,231 @@
     $("main").innerHTML = html;
   }
 
-  function openPlayer(id) {
-    var career = (byPlayer[id] || []).slice().sort(function (a, b) {
+  var careerSeq = 0;
+  var pendingSquad = null;
+
+  function compTitle(id) {
+    if (id === "copa") return "Copa do Mundo";
+    return compName(id);
+  }
+
+  function sourceOf(comp) {
+    return comp === "copa" ? copa : loaded[comp];
+  }
+
+  function teamNameIn(src, code) {
+    var teams = (src && src.teams) || [];
+    for (var i = 0; i < teams.length; i++) {
+      if (teams[i].c === code) return teams[i].pt || code;
+    }
+    return code;
+  }
+
+  function squadUrl(src, comp, team, season) {
+    if (comp === "copa") return "https://7a0.com.br/copas/" + season + "/" + String(team).toLowerCase();
+    var squads = (src && src.squads) || [];
+    for (var i = 0; i < squads.length; i++) {
+      if (squads[i].t === team && String(squads[i].s) === String(season)) return squads[i].url || "";
+    }
+    return "";
+  }
+
+  function localCareer(id) {
+    return (byPlayer[id] || []).map(function (p) {
+      return {
+        c: state.comp,
+        cn: compTitle(state.comp),
+        i: p.i,
+        n: p.n,
+        t: p.t,
+        tn: teamName(p.t),
+        s: seasonKey(p),
+        y: p.y,
+        p: p.p,
+        k: p.k,
+        o: p.o,
+        l: p.l,
+        f: p.f,
+        u: squadUrl(data, state.comp, p.t, seasonKey(p))
+      };
+    });
+  }
+
+  var COMP_FROM_CODE = { c: "copa", b: "brasileirao", l: "libertadores", h: "champions-league", p: "premier-league", e: "la-liga", d: "bundesliga", a: "liga-argentina" };
+  var COMP_TO_CODE = { copa: "c", brasileirao: "b", libertadores: "l", "champions-league": "h", "premier-league": "p", "la-liga": "e", bundesliga: "d", "liga-argentina": "a" };
+  var playerIndex = null;
+
+  function indexGroups() {
+    if (playerIndex) return playerIndex;
+    playerIndex = {};
+    (window.S70J || []).forEach(function (group) {
+      for (var i = 1; i < group.length; i++) playerIndex[group[i]] = group;
+    });
+    return playerIndex;
+  }
+
+  function linkedCareer(id) {
+    if (!window.S70J) return null;
+    var person = indexGroups()[COMP_TO_CODE[state.comp] + ":" + id];
+    if (!person) return null;
+    var rows = [];
+    var missing = [];
+    for (var n = 1; n < person.length; n++) {
+      var key = person[n];
+      var cut = key.indexOf(":");
+      var comp = COMP_FROM_CODE[key.slice(0, cut)];
+      var pid = key.slice(cut + 1);
+      var src = sourceOf(comp);
+      if (!src) {
+        missing.push(comp);
+        continue;
+      }
+      src.players.forEach(function (p) {
+        if (p.i !== pid) return;
+        var season = comp === "copa" ? String(p.y) : String(p.s || p.y);
+        rows.push({
+          c: comp,
+          cn: compTitle(comp),
+          i: p.i,
+          n: p.n,
+          t: p.t,
+          tn: teamNameIn(src, p.t),
+          s: season,
+          y: p.y,
+          p: p.p,
+          k: p.k,
+          o: p.o,
+          l: p.l,
+          f: p.f,
+          u: squadUrl(src, comp, p.t, season)
+        });
+      });
+    }
+    return { nome: person[0], rows: rows, missing: missing };
+  }
+
+  function renderCareer(id, career, title, missing) {
+    career = career.slice().sort(function (a, b) {
       if (a.y !== b.y) return a.y - b.y;
-      return String(seasonKey(a)).localeCompare(String(seasonKey(b)));
+      return String(a.c + a.s).localeCompare(String(b.c + b.s));
     });
     if (!career.length) return;
-    var rated = career.filter(hasNote);
+    var rated = career.filter(function (p) { return typeof p.o === "number"; });
     var best = rated.length
       ? rated.reduce(function (a, b) { return a.o >= b.o ? a : b; })
       : career[career.length - 1];
-    var unit = isCopa()
-      ? career.length + " Copa" + (career.length === 1 ? "" : "s")
-      : career.length + " temporada" + (career.length === 1 ? "" : "s");
+    var clubs = {};
+    var nations = {};
+    career.forEach(function (p) {
+      if (p.c === "copa") nations[p.tn] = true;
+      else clubs[p.tn] = true;
+    });
+    var clubCount = Object.keys(clubs).length;
+    var nationCount = Object.keys(nations).length;
     $("drawer").innerHTML =
       "<button class='close' id='close-drawer'>Fechar</button>" +
-      "<div class='eyebrow'>" + teamMark(best.t) + esc(teamName(best.t)) + "</div>" +
-      "<h2>" + esc(best.n) + (career.some(function (p) { return p.l; }) ? " <span class='star'>★</span>" : "") + "</h2>" +
-      "<p class='meta'>Melhor overall: <b>" + ovrText(best.o) + "</b> em " + esc(seasonLabel(best)) +
-      " · " + unit +
-      (best.f ? " · " + footLabel(best.f) : "") + "</p>" +
+      "<div class='eyebrow'>" + esc(best.tn) + "</div>" +
+      "<h2>" + esc(title || best.n) + (career.some(function (p) { return p.l; }) ? " <span class='star'>★</span>" : "") + "</h2>" +
+      "<p class='meta'>Melhor nota: <b>" + ovrText(best.o) + "</b> em " + esc(best.cn) + " " + esc(best.s) +
+      " · " + career.length + " apariç" + (career.length === 1 ? "ão" : "ões") +
+      " · " + clubCount + " clube" + (clubCount === 1 ? "" : "s") +
+      (nationCount ? " · " + nationCount + " seleção" + (nationCount === 1 ? "" : "ões") : "") +
+      "</p>" +
+      (missing && missing.length ? "<p class='meta'>Algumas competições ainda não carregaram.</p>" : "") +
       "<div class='career'>" +
       career.map(function (p) {
-        var meta = squadMeta(p.t, isCopa() ? p.y : p.s);
-        return "<div class='career-item'>" +
-          "<div class='num'><b>" + esc(seasonLabel(p)) + "</b></div>" +
-          "<div>" + teamMark(p.t) + esc(teamName(p.t)) +
+        return "<div class='career-item' data-career-comp='" + esc(p.c) + "' data-career-team='" + esc(p.t) +
+          "' data-career-season='" + esc(p.s) + "'>" +
+          "<div><span class='career-comp'>" + esc(p.cn) + " · " + esc(p.s) + "</span>" +
+          "<span class='career-club'>" + esc(p.tn) + "</span>" +
           "<div class='meta'>" + p.p.map(posName).join(" · ") +
-          (p.k ? " · #" + p.k : "") +
-          (p.f ? " · " + footLabel(p.f) : "") + "</div>" +
-          (!isCopa() && meta ? sourceLink(meta.url, "Ver elenco no 7a0") : "") +
+          (p.k ? " · #" + p.k : "") + "</div>" +
+          (p.u ? sourceLink(p.u, "Ver elenco no 7a0") : "") +
           "</div>" +
-          "<div>" + ovrBadge(p.o) +
+          "<div class='career-side'>" + ovrBadge(p.o) +
           (p.l ? " <span class='star'>★</span>" : "") + "</div></div>";
       }).join("") + "</div>";
     $("drawer").classList.add("open");
     $("drawer-bg").classList.add("open");
+  }
+
+  function loadScript(src, done) {
+    var script = document.createElement("script");
+    script.src = src;
+    script.onload = function () { done(true); };
+    script.onerror = function () { done(false); };
+    document.head.appendChild(script);
+  }
+
+  function ensureCompetitionData(comp, done) {
+    if (comp === "copa" || loaded[comp]) {
+      done(true);
+      return;
+    }
+    loadScript("explorer/data/" + comp + ".js?v=19", function (ok) {
+      if (ok && window.S70C && window.S70C[comp]) {
+        loaded[comp] = window.S70C[comp];
+        done(true);
+      } else done(false);
+    });
+  }
+
+  function expandCareer(id, seq) {
+    function finish() {
+      if (seq !== careerSeq) return;
+      var linked = linkedCareer(id);
+      if (!linked) return;
+      var missing = [];
+      var pending = linked.missing.slice();
+      function next() {
+        if (seq !== careerSeq) return;
+        if (!pending.length) {
+          var again = linkedCareer(id);
+          if (again) renderCareer(id, again.rows, again.nome, missing);
+          return;
+        }
+        var comp = pending.shift();
+        ensureCompetitionData(comp, function (ok) {
+          if (!ok) missing.push(comp);
+          next();
+        });
+      }
+      next();
+    }
+    if (window.S70J) {
+      finish();
+      return;
+    }
+    playerIndex = null;
+    loadScript("explorer/data/jogadores.js?v=19", function () { finish(); });
+  }
+
+  function openPlayer(id) {
+    var career = localCareer(id);
+    if (!career.length) return;
+    var seq = ++careerSeq;
+    renderCareer(id, career, career[0].n, []);
+    expandCareer(id, seq);
+  }
+
+  function openCareerSquad(comp, team, season) {
+    closePlayer();
+    pendingSquad = { comp: comp, team: team, season: season };
+    if (state.comp === comp && (comp === "copa" || loaded[comp])) {
+      applyPendingSquad();
+      return;
+    }
+    loadCompetition(comp, true);
+  }
+
+  function applyPendingSquad() {
+    if (!pendingSquad || pendingSquad.comp !== state.comp) return;
+    state.view = "elencos";
+    state.teamBrowse = pendingSquad.team;
+    state.cupBrowse = pendingSquad.comp === "copa" ? Number(pendingSquad.season) : pendingSquad.season;
+    state.q = "";
+    pendingSquad = null;
+    render();
   }
 
   function closePlayer() {
@@ -715,7 +904,8 @@
     indexData(loaded[id]);
     $("f-comp").value = id;
     fillFilters();
-    render();
+    if (pendingSquad && pendingSquad.comp === id) applyPendingSquad();
+    else render();
   }
 
   function failCompetition(id, seq) {
@@ -743,7 +933,7 @@
     }
     $("main").innerHTML = "<div class='empty'>Carregando competição…</div>";
     var script = document.createElement("script");
-    script.src = "explorer/data/" + id + ".js?v=17";
+    script.src = "explorer/data/" + id + ".js?v=19";
     script.onload = function () {
       if (seq !== loadSeq) return;
       if (!window.S70C || !window.S70C[id]) {
@@ -880,7 +1070,15 @@
     $("drawer-bg").addEventListener("click", closePlayer);
     $("drawer").addEventListener("click", function (e) {
       if (e.target.id === "close-drawer") closePlayer();
-      if (e.target.closest("a.src-link")) e.stopPropagation();
+      if (e.target.closest("a.src-link")) return;
+      var career = e.target.closest("[data-career-comp]");
+      if (career) {
+        openCareerSquad(
+          career.getAttribute("data-career-comp"),
+          career.getAttribute("data-career-team"),
+          career.getAttribute("data-career-season")
+        );
+      }
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") closePlayer();

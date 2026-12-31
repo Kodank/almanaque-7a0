@@ -38,6 +38,14 @@ python3 scripts/completar_elencos_do_jogo.py
 
 Esse passo lê o manifesto público do jogo e os arquivos `/squads/<competicao>/<slug>.json`. Entram nome, posição, camisa e lenda. A força nesses arquivos vem ofuscada e não é importada.
 
+## Índice de jogadores
+
+```bash
+python3 scripts/gerar_jogadores.py
+```
+
+Gera `explorer/data/jogadores.js` com a identidade de cada jogador entre a Copa e as competições de clube. O relatório de casos duvidosos fica em `scripts/jogadores-relatorio.json`.
+
 ## Notas importadas de um CSV
 
 ```bash

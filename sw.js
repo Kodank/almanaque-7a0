@@ -1,11 +1,11 @@
 /* global self, caches, fetch */
-var CACHE = "almanaque-7a0-v17";
+var CACHE = "almanaque-7a0-v19";
 var PRECACHE = [
   "./consultar.html",
-  "./explorer/styles.css?v=17",
-  "./explorer/app.js?v=17",
-  "./explorer/data.js?v=17",
-  "./explorer/data/competicoes.js?v=17",
+  "./explorer/styles.css?v=19",
+  "./explorer/app.js?v=19",
+  "./explorer/data.js?v=19",
+  "./explorer/data/competicoes.js?v=19",
   "./explorer/manifest.webmanifest",
   "./favicon.ico"
 ];
