@@ -306,6 +306,14 @@ tbody tr:hover { background: #fff8e6; }
 .foot-destro { background: #d7e6f6; color: #163a6b; }
 .foot-canhoto { background: #f6d7d7; color: #7a1d1d; }
 .foot-ambos { background: #e7e3f4; color: #3d2f6b; }
+.foot-src {
+  margin-left: 4px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0;
+  opacity: 0.7;
+  text-transform: lowercase;
+}
 
 .grid {
   display: grid;
@@ -666,6 +674,7 @@ body.comp-sem-nota .player-row > div { min-width: 0; }
   .tbl-club-ovr td:nth-child(6) { grid-column: 3; grid-row: 1; }
   .tbl-club-ovr .name { font-size: 15px; }
   .tbl-club-ovr .ovr { min-width: 36px; }
+  .club-line .foot-pill { margin-left: 6px; }
 
   .tbl-rank tbody tr { grid-template-columns: 28px 52px 1fr auto; }
   body.comp-sem-nota .tbl-rank tbody tr { grid-template-columns: 28px 76px 1fr auto; }

@@ -60,6 +60,11 @@ def main() -> int:
         ("c:ederson", "c:ederson-jose"),
         ("c:gary-stevens", "c:gary-stevens-tottenham"),
         ("b:miranda", "b:paulo-miranda-gremio-2018"),
+        ("c:oscar@2014", "b:oscar"),
+        ("c:oscar@2014", "c:oscar@1978"),
+        ("c:julio-cesar@2006", "b:julio-cesar"),
+        ("c:julio-cesar@2006", "c:julio-cesar@1986"),
+        ("c:julio-cesar@2006", "d:julio-cesar"),
     ]
     juntos = [
         ("h:lionel-messi", "c:lionel-messi"),
@@ -78,6 +83,9 @@ def main() -> int:
         ("c:giovani-dos-santos", "h:giovani-dos-santos"),
         ("c:alan-ball", "p:alan-ball"),
         ("c:laudrup-michael", "e:michael-laudrup"),
+        ("c:oscar@1978", "b:oscar"),
+        ("c:julio-cesar@1986", "b:julio-cesar"),
+        ("c:julio-cesar@1986", "d:julio-cesar"),
     ]
 
     for left, right in separados:
@@ -86,6 +94,13 @@ def main() -> int:
     for left, right in juntos:
         if not same(by_key, left, right):
             failures.append(f"deveriam estar juntos: {left} e {right}")
+
+    oscar = by_key.get("b:oscar") or []
+    if "c:oscar@1978" not in oscar or "c:oscar@2014" in oscar or "c:oscar" in oscar:
+        failures.append("Oscar zagueiro ficou misturado com o meia Oscar")
+    julio = by_key.get("b:julio-cesar") or []
+    if "c:julio-cesar@1986" not in julio or "c:julio-cesar@2006" in julio or "c:julio-cesar" in julio:
+        failures.append("Júlio César zagueiro ficou misturado com o goleiro")
 
     size = INDEX.stat().st_size
     if size > 1_500_000:

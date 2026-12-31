@@ -289,6 +289,8 @@ def display_names_allow(a: dict, b: dict) -> bool:
 
 
 def pair_ok(a: dict, b: dict, same_id: bool) -> bool:
+    if a["pos"] and b["pos"] and incompatible_positions(a["pos"], b["pos"]) and not (a["pos"] & b["pos"]):
+        return False
     if a["comp"] == b["comp"]:
         if not nickname_pair(a, b):
             return False
@@ -336,7 +338,45 @@ def nickname_pair(a: dict, b: dict) -> bool:
     return False
 
 
+ATTACK = {"MEI", "PD", "PE", "CA"}
+
+
+def incompatible_positions(a: set[str], b: set[str]) -> bool:
+    if not a or not b:
+        return False
+    if ("GOL" in a) != ("GOL" in b) and (("GOL" in a and "GOL" not in b) or ("GOL" in b and "GOL" not in a)):
+        if ("GOL" in a and not (b & {"GOL"})) or ("GOL" in b and not (a & {"GOL"})):
+            return True
+    a_zag = "ZAG" in a and not (a & ATTACK)
+    b_zag = "ZAG" in b and not (b & ATTACK)
+    a_mei = "MEI" in a and "ZAG" not in a
+    b_mei = "MEI" in b and "ZAG" not in b
+    return (a_zag and b_mei) or (b_zag and a_mei)
+
+
+def split_appearances(rows: list[dict]) -> list[list[dict]]:
+    clusters: list[dict] = []
+    for player in sorted(rows, key=lambda item: item["y"]):
+        pos = set(player.get("p") or [])
+        placed = None
+        for cluster in clusters:
+            if not incompatible_positions(pos, cluster["pos"]):
+                placed = cluster
+                break
+        if placed is None:
+            clusters.append({"pos": set(pos), "rows": [player]})
+        else:
+            placed["rows"].append(player)
+            placed["pos"].update(pos)
+    return [cluster["rows"] for cluster in clusters] or [rows]
+
+
 def group_ok(members: list[dict]) -> bool:
+    positions = set()
+    for rec in members:
+        if positions and incompatible_positions(positions, rec["pos"]) and not (positions & rec["pos"]):
+            return False
+        positions |= rec["pos"]
     births = {birth_year(rec["i"]) for rec in members if birth_year(rec["i"])}
     if len(births) > 1:
         return False
@@ -391,40 +431,53 @@ def main() -> int:
                     CLUB_TOKENS.add(norm(part))
     records: dict[str, dict] = {}
     appearances: dict[str, list] = defaultdict(list)
+    raw: dict[str, list] = defaultdict(list)
 
     for comp, src in data.items():
         for player in src["players"]:
-            key = comp + "|" + player["i"]
-            season = str(player["y"]) if comp == "copa" else str(player.get("s") or player["y"])
-            appearances[key].append(player)
-            rec = records.get(key)
-            if not rec:
-                rec = {
-                    "key": key,
-                    "comp": comp,
-                    "i": player["i"],
-                    "names": set(),
-                    "ymin": player["y"],
-                    "ymax": player["y"],
-                    "pos": set(),
-                    "clubs": set(),
-                    "nations": set(),
-                    "countries": set(),
-                    "season_clubs": defaultdict(set),
-                }
-                records[key] = rec
-            rec["names"].add(player["n"])
-            rec["ymin"] = min(rec["ymin"], player["y"])
-            rec["ymax"] = max(rec["ymax"], player["y"])
-            rec["pos"].update(player.get("p") or [])
-            if comp == "copa":
-                rec["nations"].add(player["t"])
-            else:
-                rec["clubs"].add(player["t"])
-                country = club_country(comp, player["t"])
-                if country:
-                    rec["countries"].add(country)
-                rec["season_clubs"][season].add(player["t"])
+            raw[comp + "|" + player["i"]].append(player)
+
+    split_ids = set()
+    for base, rows in raw.items():
+        clusters = split_appearances(rows)
+        if len(clusters) > 1:
+            split_ids.add(base)
+        for cluster in clusters:
+            ymin = min(player["y"] for player in cluster)
+            key = base if len(clusters) == 1 else base + "@" + str(ymin)
+            comp, ident = base.split("|", 1)
+            for player in cluster:
+                season = str(player["y"]) if comp == "copa" else str(player.get("s") or player["y"])
+                appearances[key].append(player)
+                rec = records.get(key)
+                if not rec:
+                    rec = {
+                        "key": key,
+                        "comp": comp,
+                        "i": ident,
+                        "pub": ident if len(clusters) == 1 else ident + "@" + str(ymin),
+                        "names": set(),
+                        "ymin": player["y"],
+                        "ymax": player["y"],
+                        "pos": set(),
+                        "clubs": set(),
+                        "nations": set(),
+                        "countries": set(),
+                        "season_clubs": defaultdict(set),
+                    }
+                    records[key] = rec
+                rec["names"].add(player["n"])
+                rec["ymin"] = min(rec["ymin"], player["y"])
+                rec["ymax"] = max(rec["ymax"], player["y"])
+                rec["pos"].update(player.get("p") or [])
+                if comp == "copa":
+                    rec["nations"].add(player["t"])
+                else:
+                    rec["clubs"].add(player["t"])
+                    country = club_country(comp, player["t"])
+                    if country:
+                        rec["countries"].add(country)
+                    rec["season_clubs"][season].add(player["t"])
 
     union = Union()
     for key in records:
@@ -548,8 +601,8 @@ def main() -> int:
         display = sorted(names, key=lambda name: (-len(name), name))[0]
         short_keys = []
         for key in sorted(keys):
-            comp, ident = key.split("|", 1)
-            short_keys.append(COMP_CODE[comp] + ":" + ident)
+            comp = key.split("|", 1)[0]
+            short_keys.append(COMP_CODE[comp] + ":" + records[key]["pub"])
         groups_out.append([display, *short_keys])
 
     OUT.write_text(
@@ -561,7 +614,7 @@ def main() -> int:
     for label, ident in EXAMPLES.items():
         hit = None
         for group in groups_out:
-            if any(item.endswith(":" + ident) for item in group[1:]):
+            if any(item.split(":", 1)[1].split("@", 1)[0] == ident for item in group[1:]):
                 hit = group
                 break
         if not hit:

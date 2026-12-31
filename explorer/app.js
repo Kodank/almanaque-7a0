@@ -126,10 +126,20 @@
     if (f === "ambos") return "Ambos";
     return "";
   }
-  function footPill(f) {
+  function footPill(f, wiki) {
     var lab = footLabel(f);
     if (!lab) return "";
-    return "<span class='foot-pill foot-" + esc(f) + "'>" + lab + "</span>";
+    return "<span class='foot-pill foot-" + esc(f) + (wiki ? " foot-wiki" : "") + "'>" + lab + (wiki ? "<span class='foot-src' title='Fonte Wikipédia'>wiki</span>" : "") + "</span>";
+  }
+  function footEntry(p) {
+    if (p.f) return { f: p.f, wiki: false };
+    var hit = window.S70P && window.S70P[state.comp + "|" + p.i + "|" + p.y + "|" + p.t];
+    if (!hit) return null;
+    return { f: hit[0], wiki: hit[1] === "wiki", url: hit[3] || "", lang: hit[2] || "" };
+  }
+  function footOf(p) {
+    var entry = footEntry(p);
+    return entry ? entry.f : "";
   }
   function ovrClass(n) {
     if (n >= 97) return "ovr ovr-99";
@@ -218,16 +228,12 @@
 
     teamSel.value = state.team;
     cupSel.value = state.cup;
-    $("f-foot").hidden = !isCopa();
+    $("f-foot").hidden = false;
     $("f-ovr").closest("label").hidden = !showsOvr();
     $("f-hide-ovr").closest("label").hidden = !showsOvr();
     if (!showsOvr()) {
       state.minOvr = 64;
       state.hideOvr = false;
-    }
-    if (!isCopa()) {
-      state.foot = "";
-      $("f-foot").value = "";
     }
     updateStats();
     updateChrome();
@@ -275,7 +281,7 @@
       return false;
     }
     if (state.legends && !p.l) return false;
-    if (state.foot && p.f !== state.foot) return false;
+    if (state.foot && footOf(p) !== state.foot) return false;
     if (state.q) {
       var q = norm(state.q);
       var blob = norm(
@@ -358,9 +364,9 @@
         "<td><div class='name'>" + esc(p.n) + "</div>" +
         (isCopa()
           ? (shirtLabel(p) ? "<div class='meta'>" + shirtLabel(p) + "</div>" : "")
-          : "<div class='meta club-line'>" + esc(posName(p.p[0])) + " · " + teamMark(p.t) + esc(teamName(p.t)) + " · " + esc(seasonShort(p)) + "</div>") +
+          : "<div class='meta club-line'>" + esc(posName(p.p[0])) + " · " + teamMark(p.t) + esc(teamName(p.t)) + " · " + esc(seasonShort(p)) + footPill(footOf(p), !!(footEntry(p) && footEntry(p).wiki)) + "</div>") +
         "</td>" +
-        "<td><span class='pos-pill'>" + esc(posName(p.p[0])) + "</span>" + footPill(p.f) + "</td>" +
+        "<td><span class='pos-pill'>" + esc(posName(p.p[0])) + "</span>" + footPill(footOf(p), !!(footEntry(p) && footEntry(p).wiki)) + "</td>" +
         "<td>" + teamMark(p.t) + esc(teamName(p.t)) + "</td>" +
         "<td class='hide-sm num'>" + esc(seasonLabel(p)) + "</td>" +
         "<td>" + (p.l ? "<span class='star' title='Lenda'>★</span>" : "") + "</td>" +
@@ -433,7 +439,7 @@
         "<td>" + ovrBadge(p.o) + "</td>" +
         "<td><div class='name'>" + esc(p.n) + "</div><div class='meta" + (isCopa() ? "" : " club-line") + "'>" + esc(posName(p.p[0])) +
         (isCopa()
-          ? (p.f ? " · " + footLabel(p.f) : "")
+          ? (footOf(p) ? " · " + footLabel(footOf(p)) : "")
           : " · " + teamMark(p.t) + esc(teamName(p.t)) + " · " + esc(seasonShort(p))) +
         "</div></td>" +
         "<td>" + teamMark(p.t) + esc(teamName(p.t)) + " · " + esc(isCopa() ? seasonLabel(p) : seasonShort(p)) + "</td>" +
@@ -548,7 +554,7 @@
           "</div><div class='meta'>" + p.p.map(posName).join(" · ") + "</div></div>" +
           "<span>" +
           "<span class='pos-pill'>" + esc(posName(p.p[0])) + "</span>" +
-          footPill(p.f) +
+          footPill(footOf(p), !!(footEntry(p) && footEntry(p).wiki)) +
           "</span></div>";
       });
       html += "</section>";
@@ -585,8 +591,27 @@
     return "";
   }
 
-  function localCareer(id) {
-    return (byPlayer[id] || []).map(function (p) {
+  function localCareer(id, year) {
+    var rows = byPlayer[id] || [];
+    if (year) {
+      var opened = rows.filter(function (p) { return String(p.y) === String(year); })[0];
+      if (opened) {
+        rows = rows.filter(function (p) {
+          var a = opened.p || [];
+          var b = p.p || [];
+          var golA = a.indexOf("GOL") !== -1;
+          var golB = b.indexOf("GOL") !== -1;
+          if (golA !== golB) return false;
+          var zagA = a.indexOf("ZAG") !== -1 && a.indexOf("MEI") === -1;
+          var meiB = b.indexOf("MEI") !== -1 && b.indexOf("ZAG") === -1;
+          var zagB = b.indexOf("ZAG") !== -1 && b.indexOf("MEI") === -1;
+          var meiA = a.indexOf("MEI") !== -1 && a.indexOf("ZAG") === -1;
+          if ((zagA && meiB) || (zagB && meiA)) return false;
+          return true;
+        });
+      }
+    }
+    return rows.map(function (p) {
       return {
         c: state.comp,
         cn: compTitle(state.comp),
@@ -619,9 +644,20 @@
     return playerIndex;
   }
 
-  function linkedCareer(id) {
+  function linkedCareer(id, year) {
     if (!window.S70J) return null;
-    var person = indexGroups()[COMP_TO_CODE[state.comp] + ":" + id];
+    var code = COMP_TO_CODE[state.comp];
+    var person = indexGroups()[code + ":" + id];
+    if (!person && year) {
+      var prefix = code + ":" + id + "@";
+      var best = "";
+      Object.keys(indexGroups()).forEach(function (key) {
+        if (key.indexOf(prefix) !== 0) return;
+        var start = Number(key.slice(prefix.length));
+        if (start <= Number(year) && (!best || start > Number(best.slice(prefix.length)))) best = key;
+      });
+      person = best && indexGroups()[best];
+    }
     if (!person) return null;
     var rows = [];
     var missing = [];
@@ -659,6 +695,19 @@
     return { nome: person[0], rows: rows, missing: missing };
   }
 
+  function footNote(career) {
+    var wiki = null;
+    career.forEach(function (p) {
+      if (wiki) return;
+      var hit = window.S70P && window.S70P[p.c + "|" + p.i + "|" + p.y + "|" + p.t];
+      if (hit && hit[1] === "wiki") wiki = hit;
+    });
+    if (!wiki) return "";
+    var label = footLabel(wiki[0]);
+    var link = wiki[3] ? " <a class='src-link' href='" + esc(wiki[3]) + "' target='_blank' rel='noopener noreferrer'>Wikipédia</a>" : "";
+    return "<p class='meta'>Pé: " + esc(label) + " · fonte Wikipédia" + link + "</p>";
+  }
+
   function renderCareer(id, career, title, missing) {
     career = career.slice().sort(function (a, b) {
       if (a.y !== b.y) return a.y - b.y;
@@ -686,6 +735,7 @@
       " · " + clubCount + " clube" + (clubCount === 1 ? "" : "s") +
       (nationCount ? " · " + nationCount + " seleção" + (nationCount === 1 ? "" : "ões") : "") +
       "</p>" +
+      footNote(career) +
       (missing && missing.length ? "<p class='meta'>Algumas competições ainda não carregaram.</p>" : "") +
       "<div class='career'>" +
       career.map(function (p) {
@@ -717,7 +767,7 @@
       done(true);
       return;
     }
-    loadScript("explorer/data/" + comp + ".js?v=19", function (ok) {
+    loadScript("explorer/data/" + comp + ".js?v=20", function (ok) {
       if (ok && window.S70C && window.S70C[comp]) {
         loaded[comp] = window.S70C[comp];
         done(true);
@@ -728,14 +778,14 @@
   function expandCareer(id, seq) {
     function finish() {
       if (seq !== careerSeq) return;
-      var linked = linkedCareer(id);
+      var linked = linkedCareer(id, state.openYear);
       if (!linked) return;
       var missing = [];
       var pending = linked.missing.slice();
       function next() {
         if (seq !== careerSeq) return;
         if (!pending.length) {
-          var again = linkedCareer(id);
+          var again = linkedCareer(id, state.openYear);
           if (again) renderCareer(id, again.rows, again.nome, missing);
           return;
         }
@@ -752,11 +802,12 @@
       return;
     }
     playerIndex = null;
-    loadScript("explorer/data/jogadores.js?v=19", function () { finish(); });
+    loadScript("explorer/data/jogadores.js?v=20", function () { finish(); });
   }
 
-  function openPlayer(id) {
-    var career = localCareer(id);
+  function openPlayer(id, year) {
+    state.openYear = year || "";
+    var career = localCareer(id, year);
     if (!career.length) return;
     var seq = ++careerSeq;
     renderCareer(id, career, career[0].n, []);
@@ -933,7 +984,7 @@
     }
     $("main").innerHTML = "<div class='empty'>Carregando competição…</div>";
     var script = document.createElement("script");
-    script.src = "explorer/data/" + id + ".js?v=19";
+    script.src = "explorer/data/" + id + ".js?v=20";
     script.onload = function () {
       if (seq !== loadSeq) return;
       if (!window.S70C || !window.S70C[id]) {
@@ -1065,7 +1116,7 @@
         return;
       }
       var row = e.target.closest("[data-id]");
-      if (row) openPlayer(row.getAttribute("data-id"));
+      if (row) openPlayer(row.getAttribute("data-id"), row.getAttribute("data-y"));
     });
     $("drawer-bg").addEventListener("click", closePlayer);
     $("drawer").addEventListener("click", function (e) {
