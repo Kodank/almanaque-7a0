@@ -550,15 +550,15 @@ def run_extra(browser):
     page.evaluate("() => navigator.serviceWorker.ready")
     page.wait_for_timeout(400)
     keys = page.evaluate("() => caches.keys()")
-    if "almanaque-7a0-v17" not in keys:
-        fail("Cache: service worker novo não criou v17: " + str(keys))
-    elif any(k != "almanaque-7a0-v17" for k in keys):
+    if "almanaque-7a0-v18" not in keys:
+        fail("Cache: service worker novo não criou v18: " + str(keys))
+    elif any(k != "almanaque-7a0-v18" for k in keys):
         fail("Cache: sobrou cache antigo: " + str(keys))
     else:
-        ok("Cache: só o v17 ficou depois da atualização")
+        ok("Cache: só o v18 ficou depois da atualização")
     html = page.content()
-    if "explorer/data.js?v=17" not in html:
-        fail("Cache: data.js sem ?v=17")
+    if "explorer/data.js?v=18" not in html:
+        fail("Cache: data.js sem ?v=18")
     context.close()
 
     # offline de competição nunca visitada e volta da internet
@@ -692,6 +692,98 @@ def run_extra(browser):
         fail("360x600 Brasileirão: elenco do Flamengo 2025 sem Arrascaeta 94")
     shot(page, "celular-360-brasileirao-elenco")
     context.close()
+
+    check_career_panel(browser)
+
+
+def career_overlap(page) -> list[str]:
+    return page.evaluate(
+        """() => {
+          const problems = [];
+          for (const item of document.querySelectorAll('.career-item')) {
+            const comp = item.querySelector('.career-comp');
+            const club = item.querySelector('.career-club');
+            if (!comp || !club) {
+              problems.push('linha sem competição ou clube');
+              continue;
+            }
+            const a = comp.getBoundingClientRect();
+            const b = club.getBoundingClientRect();
+            const overlap = !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top + 1 || a.top >= b.bottom);
+            if (overlap) problems.push((comp.textContent || '') + ' sobrepõe ' + (club.textContent || ''));
+            if (a.width < 40 || b.width < 40) problems.push('coluna estreita em ' + (club.textContent || ''));
+          }
+          return problems;
+        }"""
+    )
+
+
+def check_career_panel(browser) -> None:
+    for width in (360, 390, 430):
+        context = browser.new_context(viewport={"width": width, "height": 740}, locale="pt-BR", is_mobile=True, has_touch=True)
+        page = context.new_page()
+        page.goto(BASE, wait_until="networkidle")
+        wait_ready(page)
+        select_comp(page, "champions-league")
+        page.fill("#q", "Lionel Messi")
+        page.wait_for_timeout(80)
+        page.locator("[data-id='lionel-messi']").first.click()
+        page.wait_for_selector("#drawer.open")
+        page.wait_for_function(
+            "() => document.getElementById('drawer').innerText.includes('Argentina')",
+            timeout=20000,
+        )
+        text = page.inner_text("#drawer")
+        if "Barcelona" not in text or "Argentina" not in text or "Copa do Mundo" not in text:
+            fail(f"Painel {width}: carreira do Messi incompleta")
+        problems = career_overlap(page)
+        if problems:
+            fail(f"Painel {width}: {problems[0]}")
+        if width == 360:
+            shot(page, "celular-360-painel-messi")
+        page.locator(".career-item[data-career-comp='copa'] .career-club").first.click()
+        page.wait_for_function("() => document.getElementById('f-comp').value === 'copa'")
+        page.wait_for_selector(".player-row")
+        if "Argentina" not in page.inner_text("#main") and "ARG" not in page.inner_text("#main"):
+            fail(f"Painel {width}: linha da Copa não abriu o elenco da Argentina")
+        context.close()
+
+    context = browser.new_context(viewport={"width": 360, "height": 740}, locale="pt-BR", is_mobile=True, has_touch=True)
+    page = context.new_page()
+    page.goto(BASE, wait_until="networkidle")
+    wait_ready(page)
+    select_comp(page, "brasileirao")
+    page.fill("#q", "Pelé")
+    page.wait_for_timeout(80)
+    page.locator("[data-id='pele']").first.click()
+    page.wait_for_selector("#drawer.open")
+    page.wait_for_function(
+        "() => document.getElementById('drawer').innerText.includes('Brasil') && document.getElementById('drawer').innerText.includes('seleção')",
+        timeout=20000,
+    )
+    text = page.inner_text("#drawer")
+    if "Santos" not in text or "Brasil" not in text:
+        fail("Painel: carreira do Pelé incompleta")
+    problems = career_overlap(page)
+    if problems:
+        fail("Painel Pelé: " + problems[0])
+    shot(page, "celular-360-painel-pele")
+
+    page.click("#close-drawer")
+    page.fill("#q", "Alexandr")
+    page.wait_for_timeout(80)
+    long_row = page.locator("[data-id]").first
+    if long_row.count():
+        long_row.click()
+        page.wait_for_selector("#drawer.open")
+        problems = career_overlap(page)
+        if problems:
+            fail("Painel nome longo: " + problems[0])
+    else:
+        ok("Painel: busca de nome longo sem resultado, sobreposição não medida")
+    context.close()
+    if not failures:
+        ok("Painel: carreira unificada sem sobreposição de 360 a 430")
 
 
 def main() -> int:
