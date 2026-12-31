@@ -606,21 +606,34 @@
     });
   }
 
+  var COMP_FROM_CODE = { c: "copa", b: "brasileirao", l: "libertadores", h: "champions-league", p: "premier-league", e: "la-liga", d: "bundesliga", a: "liga-argentina" };
+  var COMP_TO_CODE = { copa: "c", brasileirao: "b", libertadores: "l", "champions-league": "h", "premier-league": "p", "la-liga": "e", bundesliga: "d", "liga-argentina": "a" };
+  var playerIndex = null;
+
+  function indexGroups() {
+    if (playerIndex) return playerIndex;
+    playerIndex = {};
+    (window.S70J || []).forEach(function (group) {
+      for (var i = 1; i < group.length; i++) playerIndex[group[i]] = group;
+    });
+    return playerIndex;
+  }
+
   function linkedCareer(id) {
     if (!window.S70J) return null;
-    var personId = window.S70J.byKey[state.comp + "|" + id];
-    var person = personId && window.S70J.people[personId];
+    var person = indexGroups()[COMP_TO_CODE[state.comp] + ":" + id];
     if (!person) return null;
     var rows = [];
     var missing = [];
-    person.k.forEach(function (key) {
-      var cut = key.indexOf("|");
-      var comp = key.slice(0, cut);
+    for (var n = 1; n < person.length; n++) {
+      var key = person[n];
+      var cut = key.indexOf(":");
+      var comp = COMP_FROM_CODE[key.slice(0, cut)];
       var pid = key.slice(cut + 1);
       var src = sourceOf(comp);
       if (!src) {
         missing.push(comp);
-        return;
+        continue;
       }
       src.players.forEach(function (p) {
         if (p.i !== pid) return;
@@ -642,8 +655,8 @@
           u: squadUrl(src, comp, p.t, season)
         });
       });
-    });
-    return { nome: person.n, rows: rows, missing: missing };
+    }
+    return { nome: person[0], rows: rows, missing: missing };
   }
 
   function renderCareer(id, career, title, missing) {
@@ -669,7 +682,7 @@
       "<div class='eyebrow'>" + esc(best.tn) + "</div>" +
       "<h2>" + esc(title || best.n) + (career.some(function (p) { return p.l; }) ? " <span class='star'>★</span>" : "") + "</h2>" +
       "<p class='meta'>Melhor nota: <b>" + ovrText(best.o) + "</b> em " + esc(best.cn) + " " + esc(best.s) +
-      " · " + career.length + " temporada" + (career.length === 1 ? "" : "s") +
+      " · " + career.length + " apariç" + (career.length === 1 ? "ão" : "ões") +
       " · " + clubCount + " clube" + (clubCount === 1 ? "" : "s") +
       (nationCount ? " · " + nationCount + " seleção" + (nationCount === 1 ? "" : "ões") : "") +
       "</p>" +
@@ -704,7 +717,7 @@
       done(true);
       return;
     }
-    loadScript("explorer/data/" + comp + ".js?v=18", function (ok) {
+    loadScript("explorer/data/" + comp + ".js?v=19", function (ok) {
       if (ok && window.S70C && window.S70C[comp]) {
         loaded[comp] = window.S70C[comp];
         done(true);
@@ -738,7 +751,8 @@
       finish();
       return;
     }
-    loadScript("explorer/data/jogadores.js?v=18", function () { finish(); });
+    playerIndex = null;
+    loadScript("explorer/data/jogadores.js?v=19", function () { finish(); });
   }
 
   function openPlayer(id) {
@@ -919,7 +933,7 @@
     }
     $("main").innerHTML = "<div class='empty'>Carregando competição…</div>";
     var script = document.createElement("script");
-    script.src = "explorer/data/" + id + ".js?v=18";
+    script.src = "explorer/data/" + id + ".js?v=19";
     script.onload = function () {
       if (seq !== loadSeq) return;
       if (!window.S70C || !window.S70C[id]) {

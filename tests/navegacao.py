@@ -550,15 +550,15 @@ def run_extra(browser):
     page.evaluate("() => navigator.serviceWorker.ready")
     page.wait_for_timeout(400)
     keys = page.evaluate("() => caches.keys()")
-    if "almanaque-7a0-v18" not in keys:
-        fail("Cache: service worker novo não criou v18: " + str(keys))
-    elif any(k != "almanaque-7a0-v18" for k in keys):
+    if "almanaque-7a0-v19" not in keys:
+        fail("Cache: service worker novo não criou v19: " + str(keys))
+    elif any(k != "almanaque-7a0-v19" for k in keys):
         fail("Cache: sobrou cache antigo: " + str(keys))
     else:
-        ok("Cache: só o v18 ficou depois da atualização")
+        ok("Cache: só o v19 ficou depois da atualização")
     html = page.content()
-    if "explorer/data.js?v=18" not in html:
-        fail("Cache: data.js sem ?v=18")
+    if "explorer/data.js?v=19" not in html:
+        fail("Cache: data.js sem ?v=19")
     context.close()
 
     # offline de competição nunca visitada e volta da internet
@@ -736,6 +736,10 @@ def check_career_panel(browser) -> None:
         text = page.inner_text("#drawer")
         if "Barcelona" not in text or "Argentina" not in text or "Copa do Mundo" not in text:
             fail(f"Painel {width}: carreira do Messi incompleta")
+        if "apariç" not in text:
+            fail(f"Painel {width}: resumo não fala em aparições")
+        if "temporadas" in text:
+            fail(f"Painel {width}: resumo ainda chama aparições de temporadas")
         problems = career_overlap(page)
         if problems:
             fail(f"Painel {width}: {problems[0]}")
