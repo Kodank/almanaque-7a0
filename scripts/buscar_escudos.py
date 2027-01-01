@@ -289,9 +289,10 @@ def crest_problem(raw: bytes, filename: str) -> str:
     # Escudo geométrico, como o losango do Hamburger SV, pode ter o fundo da própria cor.
     if transparent < 0.04 and len(colors) > 90:
         return "fundo não transparente"
-    if len(colors) > 250 and transparent < 0.12:
+    # Escudo ilustrado, como o do Huddersfield, tem muitas cores e ainda assim fundo vazado.
+    if len(colors) > 250 and transparent < 0.08:
         return "foto"
-    if len(colors) > 480 and transparent < 0.25:
+    if len(colors) > 520 and transparent < 0.20:
         return "cores demais"
     return ""
 
