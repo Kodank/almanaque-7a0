@@ -11,7 +11,7 @@
   <title>Almanaque 7a0 — consultar overalls</title>
   <link rel="manifest" href="explorer/manifest.webmanifest" />
   <link rel="icon" href="favicon.ico" />
-  <link rel="stylesheet" href="explorer/styles.css?v=19" />
+  <link rel="stylesheet" href="explorer/styles.css?v=20" />
 </head>
 <body>
   <div class="app">
@@ -58,7 +58,7 @@
         <select id="f-cup"><option value="">Todas as Copas</option></select>
         <select id="f-pos"><option value="">Posição</option></select>
         <select id="f-foot">
-          <option value="">Pé (zagueiros)</option>
+          <option value="">Pé</option>
           <option value="destro">Destro</option>
           <option value="canhoto">Canhoto</option>
           <option value="ambos">Ambos</option>
@@ -90,9 +90,10 @@
   <div class="drawer-bg" id="drawer-bg"></div>
   <aside class="drawer" id="drawer"></aside>
 
-  <script src="explorer/data.js?v=19"></script>
-  <script src="explorer/data/competicoes.js?v=19"></script>
-  <script src="explorer/app.js?v=19"></script>
+  <script src="explorer/data.js?v=20"></script>
+  <script src="explorer/data/competicoes.js?v=20"></script>
+  <script src="explorer/data/pe.js?v=20"></script>
+  <script src="explorer/app.js?v=20"></script>
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js");

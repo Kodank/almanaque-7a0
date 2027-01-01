@@ -1,7 +1,7 @@
 {
-  "jogadoresLigados": 5458,
-  "chavesLigadas": 12713,
-  "ambiguos": 529,
+  "jogadoresLigados": 5460,
+  "chavesLigadas": 12726,
+  "ambiguos": 565,
   "casosAmbiguos": [
     {
       "motivo": "mesmo identificador sem evidência suficiente",
@@ -65,6 +65,38 @@
       "lados": [
         "premier-league|brian-laudrup",
         "bundesliga|brian-laudrup"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "julio-cesar",
+      "lados": [
+        "copa|julio-cesar@1986",
+        "copa|julio-cesar@2006"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "julio-cesar",
+      "lados": [
+        "copa|julio-cesar@2006",
+        "brasileirao|julio-cesar"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "julio-cesar",
+      "lados": [
+        "copa|julio-cesar@2006",
+        "champions-league|julio-cesar"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "julio-cesar",
+      "lados": [
+        "copa|julio-cesar@2006",
+        "bundesliga|julio-cesar"
       ]
     },
     {
@@ -149,6 +181,22 @@
     },
     {
       "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "oscar",
+      "lados": [
+        "copa|oscar@1978",
+        "copa|oscar@2014"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "oscar",
+      "lados": [
+        "copa|oscar@2014",
+        "brasileirao|oscar"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
       "id": "leandro-paredes",
       "lados": [
         "copa|leandro-paredes",
@@ -165,6 +213,30 @@
     },
     {
       "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "emmanuel-petit",
+      "lados": [
+        "copa|emmanuel-petit@1998",
+        "copa|emmanuel-petit@2002"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "emmanuel-petit",
+      "lados": [
+        "champions-league|emmanuel-petit@1993",
+        "champions-league|emmanuel-petit@2003"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "emmanuel-petit",
+      "lados": [
+        "premier-league|emmanuel-petit@1997",
+        "premier-league|emmanuel-petit@2002"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
       "id": "julio-abbadie",
       "lados": [
         "copa|julio-abbadie",
@@ -177,6 +249,94 @@
       "lados": [
         "copa|bo-larsson",
         "champions-league|bo-larsson"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "pirri",
+      "lados": [
+        "copa|pirri@1966",
+        "copa|pirri@1978"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "pirri",
+      "lados": [
+        "copa|pirri@1966",
+        "champions-league|pirri@1975"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "pirri",
+      "lados": [
+        "copa|pirri@1966",
+        "la-liga|pirri@1974"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "pirri",
+      "lados": [
+        "copa|pirri@1978",
+        "champions-league|pirri@1965"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "pirri",
+      "lados": [
+        "copa|pirri@1978",
+        "la-liga|pirri@1964"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "pirri",
+      "lados": [
+        "champions-league|pirri@1965",
+        "champions-league|pirri@1975"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "pirri",
+      "lados": [
+        "champions-league|pirri@1965",
+        "la-liga|pirri@1974"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "pirri",
+      "lados": [
+        "champions-league|pirri@1975",
+        "la-liga|pirri@1964"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "pirri",
+      "lados": [
+        "la-liga|pirri@1964",
+        "la-liga|pirri@1974"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "phillip-cocu",
+      "lados": [
+        "copa|phillip-cocu@1998",
+        "copa|phillip-cocu@2006"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "phillip-cocu",
+      "lados": [
+        "champions-league|phillip-cocu@1999",
+        "champions-league|phillip-cocu@2004"
       ]
     },
     {
@@ -249,6 +409,14 @@
       "lados": [
         "premier-league|serge-gnabry",
         "bundesliga|serge-gnabry"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "giovanni-van-bronckhorst",
+      "lados": [
+        "copa|giovanni-van-bronckhorst@1998",
+        "copa|giovanni-van-bronckhorst@2006"
       ]
     },
     {
@@ -377,6 +545,22 @@
       "lados": [
         "premier-league|robert-pires",
         "la-liga|robert-pires"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "olaf-thon",
+      "lados": [
+        "copa|olaf-thon@1986",
+        "copa|olaf-thon@1998"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "olaf-thon",
+      "lados": [
+        "bundesliga|olaf-thon@1988",
+        "bundesliga|olaf-thon@1995"
       ]
     },
     {
@@ -613,6 +797,22 @@
     },
     {
       "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "jaime-graca",
+      "lados": [
+        "copa|jaime-graca",
+        "champions-league|jaime-graca@1971"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "jaime-graca",
+      "lados": [
+        "champions-league|jaime-graca@1967",
+        "champions-league|jaime-graca@1971"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
       "id": "guido-rodriguez",
       "lados": [
         "copa|guido-rodriguez",
@@ -665,6 +865,14 @@
       "lados": [
         "copa|ricardo-quaresma",
         "la-liga|ricardo-quaresma"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "ricardo-pereira",
+      "lados": [
+        "copa|ricardo-pereira@2002",
+        "copa|ricardo-pereira@2018"
       ]
     },
     {
@@ -785,6 +993,30 @@
       "lados": [
         "copa|bernhard-cullmann",
         "champions-league|bernhard-cullmann"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "bernhard-cullmann",
+      "lados": [
+        "copa|bernhard-cullmann",
+        "bundesliga|bernhard-cullmann@1978"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "bernhard-cullmann",
+      "lados": [
+        "champions-league|bernhard-cullmann",
+        "bundesliga|bernhard-cullmann@1969"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "bernhard-cullmann",
+      "lados": [
+        "bundesliga|bernhard-cullmann@1969",
+        "bundesliga|bernhard-cullmann@1978"
       ]
     },
     {
@@ -989,6 +1221,22 @@
     },
     {
       "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "paulo-sergio",
+      "lados": [
+        "copa|paulo-sergio@1982",
+        "copa|paulo-sergio@1994"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "paulo-sergio",
+      "lados": [
+        "copa|paulo-sergio@1994",
+        "brasileirao|paulo-sergio"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
       "id": "alfred-pfaff",
       "lados": [
         "copa|alfred-pfaff",
@@ -1072,7 +1320,15 @@
       "id": "lima",
       "lados": [
         "copa|lima",
-        "brasileirao|lima"
+        "brasileirao|lima@1961"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "lima",
+      "lados": [
+        "copa|lima",
+        "brasileirao|lima@1963"
       ]
     },
     {
@@ -1087,7 +1343,15 @@
       "motivo": "mesmo identificador sem evidência suficiente",
       "id": "lima",
       "lados": [
-        "brasileirao|lima",
+        "brasileirao|lima@1961",
+        "libertadores|lima"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "lima",
+      "lados": [
+        "brasileirao|lima@1963",
         "libertadores|lima"
       ]
     },
@@ -1145,6 +1409,14 @@
       "lados": [
         "libertadores|pedro-troglio",
         "liga-argentina|pedro-troglio"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "beto",
+      "lados": [
+        "copa|beto@2002",
+        "copa|beto@2010"
       ]
     },
     {
@@ -1425,6 +1697,22 @@
       "lados": [
         "copa|aureliano-torres",
         "liga-argentina|aureliano-torres"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "ze-carlos",
+      "lados": [
+        "copa|ze-carlos@1990",
+        "copa|ze-carlos@1998"
+      ]
+    },
+    {
+      "motivo": "mesmo identificador sem evidência suficiente",
+      "id": "ze-carlos",
+      "lados": [
+        "copa|ze-carlos@1998",
+        "brasileirao|ze-carlos"
       ]
     },
     {
@@ -2114,294 +2402,6 @@
         "brasileirao|rosinei",
         "libertadores|rosinei"
       ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "fabio-braga",
-      "lados": [
-        "brasileirao|fabio-braga",
-        "libertadores|fabio-braga"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "marquinhos-1981",
-      "lados": [
-        "brasileirao|marquinhos-1981",
-        "bundesliga|marquinhos-1981"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "paulo-assuncao",
-      "lados": [
-        "brasileirao|paulo-assuncao",
-        "la-liga|paulo-assuncao"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "lucas-moura",
-      "lados": [
-        "brasileirao|lucas-moura",
-        "champions-league|lucas-moura"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "lucas-moura",
-      "lados": [
-        "brasileirao|lucas-moura",
-        "premier-league|lucas-moura"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "cicero-santos",
-      "lados": [
-        "brasileirao|cicero-santos",
-        "libertadores|cicero-santos"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "cicero-santos",
-      "lados": [
-        "brasileirao|cicero-santos",
-        "bundesliga|cicero-santos"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "carlos-alberto",
-      "lados": [
-        "brasileirao|carlos-alberto",
-        "champions-league|carlos-alberto"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "carlos-alberto",
-      "lados": [
-        "brasileirao|carlos-alberto",
-        "bundesliga|carlos-alberto"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "dario-bottinelli",
-      "lados": [
-        "brasileirao|dario-bottinelli",
-        "liga-argentina|dario-bottinelli"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "rodrigo-alvim",
-      "lados": [
-        "brasileirao|rodrigo-alvim",
-        "bundesliga|rodrigo-alvim"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "dejan-petkovic",
-      "lados": [
-        "libertadores|dejan-petkovic",
-        "la-liga|dejan-petkovic"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "diogo-oliveira",
-      "lados": [
-        "brasileirao|diogo-oliveira",
-        "libertadores|diogo-oliveira"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "fernando-bob",
-      "lados": [
-        "brasileirao|fernando-bob",
-        "libertadores|fernando-bob"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "charles",
-      "lados": [
-        "brasileirao|charles",
-        "libertadores|charles"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "rodrigo-possebon",
-      "lados": [
-        "brasileirao|rodrigo-possebon",
-        "champions-league|rodrigo-possebon"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "rodrigo-possebon",
-      "lados": [
-        "brasileirao|rodrigo-possebon",
-        "premier-league|rodrigo-possebon"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "rodrigo-possebon",
-      "lados": [
-        "libertadores|rodrigo-possebon",
-        "champions-league|rodrigo-possebon"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "rodrigo-possebon",
-      "lados": [
-        "libertadores|rodrigo-possebon",
-        "premier-league|rodrigo-possebon"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "diego-renan",
-      "lados": [
-        "brasileirao|diego-renan",
-        "libertadores|diego-renan"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "elicarlos",
-      "lados": [
-        "brasileirao|elicarlos",
-        "libertadores|elicarlos"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "marquinhos-parana",
-      "lados": [
-        "brasileirao|marquinhos-parana",
-        "libertadores|marquinhos-parana"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "walter-montillo",
-      "lados": [
-        "brasileirao|walter-montillo",
-        "liga-argentina|walter-montillo"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "fabinho-1980",
-      "lados": [
-        "brasileirao|fabinho-1980",
-        "libertadores|fabinho-1980"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "jucilei",
-      "lados": [
-        "brasileirao|jucilei",
-        "libertadores|jucilei"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "boquita",
-      "lados": [
-        "brasileirao|boquita",
-        "libertadores|boquita"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "iarley",
-      "lados": [
-        "brasileirao|iarley",
-        "liga-argentina|iarley"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "matias-defederico",
-      "lados": [
-        "brasileirao|matias-defederico",
-        "liga-argentina|matias-defederico"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "joilson",
-      "lados": [
-        "brasileirao|joilson",
-        "libertadores|joilson"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "rochemback",
-      "lados": [
-        "brasileirao|rochemback",
-        "champions-league|rochemback"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "rochemback",
-      "lados": [
-        "brasileirao|rochemback",
-        "la-liga|rochemback"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "sandro",
-      "lados": [
-        "brasileirao|sandro",
-        "libertadores|sandro"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "sandro",
-      "lados": [
-        "brasileirao|sandro",
-        "premier-league|sandro"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "pablo-guinazu",
-      "lados": [
-        "brasileirao|pablo-guinazu",
-        "libertadores|pablo-guinazu"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "pablo-guinazu",
-      "lados": [
-        "brasileirao|pablo-guinazu",
-        "liga-argentina|pablo-guinazu"
-      ]
-    },
-    {
-      "motivo": "mesmo identificador sem evidência suficiente",
-      "id": "wilson-tiago",
-      "lados": [
-        "brasileirao|wilson-tiago",
-        "libertadores|wilson-tiago"
-      ]
     }
   ],
   "exemplos": {
@@ -2464,5 +2464,5 @@
       ]
     }
   },
-  "arquivoBytes": 324207
+  "arquivoBytes": 324608
 }

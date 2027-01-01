@@ -94,7 +94,7 @@ def club_files(urls):
     names = []
     for url in urls:
         if "/explorer/data/" in url and url.endswith(".js") or "/explorer/data/" in url and ".js?" in url:
-            if "competicoes.js" not in url:
+            if "competicoes.js" not in url and "pe.js" not in url and "jogadores.js" not in url:
                 names.append(url)
     return names
 
@@ -135,10 +135,10 @@ def exercise_filters(page, copa: bool, rated: bool = False):
     if cup.count():
         page.select_option("#f-cup", cup.get_attribute("value"))
     page.select_option("#f-pos", "CA")
-    if copa:
+    if not page.locator("#f-foot").is_visible():
+        fail("Filtro Pé sumiu")
+    else:
         page.select_option("#f-foot", "destro")
-    elif page.locator("#f-foot").is_visible():
-        fail("Filtro Pé apareceu numa competição de clube")
     if copa or rated:
         if not page.locator("#f-ovr").is_visible() or not page.locator("#f-hide-ovr").is_visible():
             fail("Filtro de overall ou Ocultar overall sumiu numa competição com notas")
@@ -508,13 +508,22 @@ def run_extra(browser):
         ok("Celular: overall mínimo visível, sem sobrepor Só lendas")
     shot(page, "celular-filtros-abertos")
 
-    # pé escondido nas competições de clube
+    # pé também vale nas competições de clube
     select_comp(page, "brasileirao")
     open_filters(page)
-    if page.locator("#f-foot").is_visible():
-        fail("Celular: filtro Pé continua visível no Brasileirão")
+    if not page.locator("#f-foot").is_visible():
+        fail("Celular: filtro Pé sumiu no Brasileirão")
     else:
-        ok("Celular: filtro Pé escondido no Brasileirão")
+        page.select_option("#f-foot", "destro")
+        page.wait_for_timeout(80)
+        rows = page.locator("tbody tr")
+        if rows.count() == 0:
+            fail("Celular: filtro Pé destro não mostrou zagueiro no Brasileirão")
+        elif "Destro" not in page.inner_text("tbody"):
+            fail("Celular: filtro Pé destro não mostrou a pílula Destro")
+        else:
+            ok("Celular: filtro Pé funciona no Brasileirão")
+        page.click("#f-clear")
 
     # botão voltar
     page.click('.tab[data-view="elencos"]')
@@ -550,15 +559,15 @@ def run_extra(browser):
     page.evaluate("() => navigator.serviceWorker.ready")
     page.wait_for_timeout(400)
     keys = page.evaluate("() => caches.keys()")
-    if "almanaque-7a0-v19" not in keys:
-        fail("Cache: service worker novo não criou v19: " + str(keys))
-    elif any(k != "almanaque-7a0-v19" for k in keys):
+    if "almanaque-7a0-v20" not in keys:
+        fail("Cache: service worker novo não criou v20: " + str(keys))
+    elif any(k != "almanaque-7a0-v20" for k in keys):
         fail("Cache: sobrou cache antigo: " + str(keys))
     else:
-        ok("Cache: só o v19 ficou depois da atualização")
+        ok("Cache: só o v20 ficou depois da atualização")
     html = page.content()
-    if "explorer/data.js?v=19" not in html:
-        fail("Cache: data.js sem ?v=19")
+    if "explorer/data.js?v=20" not in html:
+        fail("Cache: data.js sem ?v=20")
     context.close()
 
     # offline de competição nunca visitada e volta da internet
@@ -790,6 +799,42 @@ def check_career_panel(browser) -> None:
         ok("Painel: carreira unificada sem sobreposição de 360 a 430")
 
 
+def check_wiki_foot(browser) -> None:
+    for width, height, mobile in ((1366, 900, False), (390, 844, True)):
+        context = browser.new_context(
+            viewport={"width": width, "height": height},
+            locale="pt-BR",
+            is_mobile=mobile,
+            has_touch=mobile,
+        )
+        page = context.new_page()
+        page.goto(BASE, wait_until="networkidle")
+        wait_ready(page)
+        select_comp(page, "brasileirao")
+        page.fill("#q", "Léo Ortiz")
+        page.wait_for_timeout(80)
+        page.locator("[data-id='leo-ortiz']").first.click()
+        page.wait_for_selector("#drawer.open")
+        text = page.inner_text("#drawer")
+        if "fonte Wikipédia" not in text or "Destro" not in text:
+            fail(f"Pé wiki {width}: painel do zagueiro sem a fonte da Wikipédia")
+        if width == 390:
+            shot(page, "celular-390-zagueiro-wiki")
+        page.click("#close-drawer")
+        page.fill("#q", "Luiz Araújo")
+        page.wait_for_timeout(80)
+        page.locator("[data-id='luiz-araujo']").first.click()
+        page.wait_for_selector("#drawer.open")
+        text = page.inner_text("#drawer")
+        if "fonte Wikipédia" not in text:
+            fail(f"Pé wiki {width}: painel do ponta sem a fonte da Wikipédia")
+        if width == 390:
+            shot(page, "celular-390-ponta-wiki")
+        context.close()
+    if not failures:
+        ok("Pé: filtro e marca da Wikipédia no computador e no celular")
+
+
 def main() -> int:
     SHOTS.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
@@ -798,6 +843,7 @@ def main() -> int:
         run_viewport(browser, 390, 844, "celular")
         run_offline(browser)
         run_extra(browser)
+        check_wiki_foot(browser)
         browser.close()
 
     report = {"falhas": failures, "notas": notes}
