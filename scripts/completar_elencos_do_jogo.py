@@ -12,6 +12,7 @@ Uso:
 from __future__ import annotations
 
 import json
+import re
 import time
 from pathlib import Path
 
@@ -62,6 +63,35 @@ def save_comp(data: dict) -> None:
     )
 
 
+SEASON_LABELS = (
+    ("liga-profesional-tabla-anual", "Liga Profesional — Tabla anual"),
+    ("liga-profesional-apertura", "Liga Profesional — Torneo Apertura"),
+    ("liga-profesional-clausura", "Liga Profesional — Torneo Clausura"),
+    ("primera-division-copa-de-honor", "Copa de Honor"),
+    ("campeonato-metropolitano", "Campeonato Metropolitano"),
+    ("campeonato-nacional", "Campeonato Nacional"),
+    ("torneo-apertura", "Torneo Apertura"),
+    ("torneo-clausura", "Torneo Clausura"),
+    ("torneo-inicial", "Torneo Inicial"),
+    ("torneo-final", "Torneo Final"),
+    ("primera-division", "Primera División"),
+    ("torneio-roberto-gomes-pedrosa", "Torneio Roberto Gomes Pedrosa"),
+    ("taca-brasil", "Taça Brasil"),
+    ("first-division", "First Division"),
+)
+
+
+def season_nome(comp_nome: str, season_id: str) -> str:
+    match = re.fullmatch(r"(\d{4}(?:-\d{2})?)(?:-(.+))?", season_id)
+    if not match or not match.group(2):
+        return f"{comp_nome} {season_id}"
+    year, rest = match.group(1), match.group(2)
+    for key, label in SEASON_LABELS:
+        if rest == key:
+            return f"{comp_nome} {label} {year}"
+    return f"{comp_nome} {season_id}"
+
+
 def season_id_for(data: dict, competicao: str, edicao: str) -> str:
     ids = {s["id"] for s in data["seasons"]}
     if edicao in ids:
@@ -83,7 +113,7 @@ def ensure_season(data: dict, season_id: str, edicao: str, competicao: str) -> N
     data["seasons"].append({
         "id": season_id,
         "y": year,
-        "nome": f"{data['nome']} {season_id}",
+        "nome": season_nome(data["nome"], season_id),
         "campeao": "",
         "vice": "",
         "resultado": "",

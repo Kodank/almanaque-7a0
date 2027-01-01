@@ -559,15 +559,15 @@ def run_extra(browser):
     page.evaluate("() => navigator.serviceWorker.ready")
     page.wait_for_timeout(400)
     keys = page.evaluate("() => caches.keys()")
-    if "almanaque-7a0-v29" not in keys:
-        fail("Cache: service worker novo não criou v29: " + str(keys))
-    elif any(k != "almanaque-7a0-v29" for k in keys):
+    if "almanaque-7a0-v31" not in keys:
+        fail("Cache: service worker novo não criou v31: " + str(keys))
+    elif any(k != "almanaque-7a0-v31" for k in keys):
         fail("Cache: sobrou cache antigo: " + str(keys))
     else:
-        ok("Cache: só o v29 ficou depois da atualização")
+        ok("Cache: só o v31 ficou depois da atualização")
     html = page.content()
-    if "explorer/data.js?v=29" not in html:
-        fail("Cache: data.js sem ?v=29")
+    if "explorer/data.js?v=31" not in html:
+        fail("Cache: data.js sem ?v=31")
     context.close()
 
     # offline de competição nunca visitada e volta da internet
@@ -612,7 +612,7 @@ def run_extra(browser):
     card = page.locator("tbody tr").first.inner_text()
     if "#—" in card or "#-" in card:
         fail("360x600: card ainda mostra camisa vazia")
-    if not any(token in card for token in ("2026", "1980", "Campeonato", "campeonato", "torneo")):
+    if not any(token in card for token in ("2026", "1980", "2025", "Campeonato", "campeonato", "torneo", "Apertura", "Clausura", "Nacional")):
         fail("360x600: card sem temporada: " + card.replace("\n", " | "))
     if page.locator("tbody tr .ovr").count() == 0:
         fail("360x600 Argentino: busca sem nota")
@@ -956,14 +956,82 @@ def check_crests(browser) -> None:
         if not page.locator("[data-open-team='boca-juniors'] img.crest").count():
             fail(f"Escudos {width}: clube já publicado não reaproveitou o escudo")
         if not page.locator("[data-open-team='gimnasia-mendoza'] img.crest").count():
-            fail(f"Escudos {width}: Gimnasia y Esgrima ficou sem escudo")
+            fail(f"Escudos {width}: Gimnasia de Mendoza ficou sem escudo")
+        gimnasia_names = page.locator("[data-open-team='gimnasia-la-plata'] h3, [data-open-team='gimnasia-mendoza'] h3").all_inner_texts()
+        if set(gimnasia_names) != {"Gimnasia La Plata", "Gimnasia de Mendoza"}:
+            fail(f"Escudos {width}: nomes dos Gimnasia {gimnasia_names}")
+        page.fill("#q", "Gimnasia")
+        page.wait_for_timeout(80)
+        found = page.locator("[data-open-team='gimnasia-la-plata'] h3, [data-open-team='gimnasia-mendoza'] h3").all_inner_texts()
+        if set(found) != {"Gimnasia La Plata", "Gimnasia de Mendoza"}:
+            fail(f"Escudos {width}: busca Gimnasia {found}")
+        page.fill("#q", "")
+        page.wait_for_timeout(80)
+        page.locator("[data-open-team='gimnasia-la-plata']").click()
+        page.locator("[data-open-cup]").first.click()
+        page.wait_for_selector(".squad-head h2")
+        plata_title = page.locator(".squad-head h2").inner_text()
+        if "Gimnasia La Plata" not in plata_title:
+            fail(f"Escudos {width}: elenco de Gimnasia La Plata {plata_title}")
+        page.locator(".player-row").first.click()
+        page.wait_for_selector("#drawer.open")
+        if "Gimnasia La Plata" not in page.locator("#drawer").inner_text():
+            fail(f"Escudos {width}: carreira sem Gimnasia La Plata")
+        page.click("#close-drawer")
+        page.click("#back-cups")
+        page.click("#back-teams")
+        page.locator("[data-open-team='gimnasia-mendoza']").click()
+        page.locator("[data-open-cup]").first.click()
+        page.wait_for_selector(".squad-head h2")
+        mendoza_title = page.locator(".squad-head h2").inner_text()
+        if "Gimnasia de Mendoza" not in mendoza_title:
+            fail(f"Escudos {width}: elenco de Gimnasia de Mendoza {mendoza_title}")
+        if width == 390:
+            shot(page, "celular-390-argentino-gimnasia")
+        page.click("#back-cups")
+        page.click("#back-teams")
+        page.wait_for_selector("[data-open-team='rosario-central']")
         if not page.locator("[data-open-team='rosario-central'] img.crest").count():
             fail(f"Escudos {width}: Rosario Central ficou sem escudo")
         page.locator("[data-open-team='huracan']").click()
-        page.locator("[data-open-cup]").first.click()
+        page.locator("[data-open-cup='2025-liga-profesional-apertura']").click()
         page.wait_for_selector(".squad-head img.crest")
+        huracan_title = page.locator(".squad-head h2").inner_text()
+        if "liga-profesional" in huracan_title or "Apertura" not in huracan_title:
+            fail(f"Escudos {width}: título do Huracán ainda mostra o slug: {huracan_title}")
         if width == 390:
             shot(page, "celular-390-argentino-elenco")
+        page.click("#back-cups")
+        page.click("#back-teams")
+        page.wait_for_selector("[data-open-team='racing']")
+        racing_names = page.locator("[data-open-team='racing'] h3, [data-open-team='racing-de-cordoba'] h3").all_inner_texts()
+        if racing_names != ["Racing Club", "Racing de Córdoba"] and set(racing_names) != {"Racing Club", "Racing de Córdoba"}:
+            fail(f"Escudos {width}: nomes dos Racings {racing_names}")
+        if page.locator("[data-open-team='racing'] img.crest").count() == 0 or page.locator("[data-open-team='racing-de-cordoba'] img.crest").count() == 0:
+            fail(f"Escudos {width}: um dos Racings ficou sem escudo")
+        page.locator("[data-open-team='racing-de-cordoba']").click()
+        page.locator("[data-open-cup='1980-campeonato-nacional']").click()
+        page.wait_for_selector(".squad-head h2")
+        cordoba_title = page.locator(".squad-head h2").inner_text()
+        if "Racing de Córdoba" not in cordoba_title or "Nacional" not in cordoba_title:
+            fail(f"Escudos {width}: elenco do Racing de Córdoba {cordoba_title}")
+        if width == 390:
+            shot(page, "celular-390-racing-cordoba")
+        page.click("#back-cups")
+        page.click("#back-teams")
+        page.locator("[data-open-team='racing']").click()
+        page.locator("[data-open-cup='2025-liga-profesional-clausura']").click()
+        page.wait_for_selector(".player-row")
+        racing_title = page.locator(".squad-head h2").inner_text()
+        if "Racing Club" not in racing_title or "Clausura" not in racing_title:
+            fail(f"Escudos {width}: elenco do Racing Club {racing_title}")
+        page.locator(".player-row").first.click()
+        page.wait_for_selector("#drawer.open")
+        career = page.locator("#drawer").inner_text()
+        if "Racing de Córdoba" in career and "Racing Club" not in career:
+            fail(f"Escudos {width}: carreira do Racing Club apontou para Córdoba")
+        if width == 390:
+            shot(page, "celular-390-racing-club")
         context.close()
     if not failures:
         ok("Escudos: imagens, tamanho, texto alternativo e distintivo de reserva")

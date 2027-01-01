@@ -102,6 +102,16 @@ def main() -> int:
     if "c:julio-cesar@1986" not in julio or "c:julio-cesar@2006" in julio or "c:julio-cesar" in julio:
         failures.append("Júlio César zagueiro ficou misturado com o goleiro")
 
+    # Racing Club e Racing de Córdoba são clubes diferentes.
+    if "a:luis-amuchastegui" not in by_key or "a:roberto-perfumo" not in by_key:
+        failures.append("índice sem os jogadores dos dois Racings")
+    elif same(by_key, "a:luis-amuchastegui", "a:roberto-perfumo"):
+        failures.append("jogador do Racing de Córdoba misturado com o Racing Club")
+    if not same(by_key, "l:roberto-perfumo", "a:roberto-perfumo"):
+        failures.append("Roberto Perfumo do Racing Club ficou separado entre Libertadores e Argentino")
+    if not same(by_key, "l:luis-amuchastegui", "a:luis-amuchastegui"):
+        failures.append("Luis Amuchástegui do Racing de Córdoba ficou separado da Libertadores")
+
     size = INDEX.stat().st_size
     if size > 1_500_000:
         failures.append(f"índice grande demais: {size} bytes")
