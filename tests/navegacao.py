@@ -94,7 +94,7 @@ def club_files(urls):
     names = []
     for url in urls:
         if "/explorer/data/" in url and url.endswith(".js") or "/explorer/data/" in url and ".js?" in url:
-            if "competicoes.js" not in url and "pe.js" not in url and "jogadores.js" not in url:
+            if "competicoes.js" not in url and "pe.js" not in url and "jogadores.js" not in url and "escudos.js" not in url:
                 names.append(url)
     return names
 
@@ -559,15 +559,15 @@ def run_extra(browser):
     page.evaluate("() => navigator.serviceWorker.ready")
     page.wait_for_timeout(400)
     keys = page.evaluate("() => caches.keys()")
-    if "almanaque-7a0-v20" not in keys:
-        fail("Cache: service worker novo não criou v20: " + str(keys))
-    elif any(k != "almanaque-7a0-v20" for k in keys):
+    if "almanaque-7a0-v22" not in keys:
+        fail("Cache: service worker novo não criou v22: " + str(keys))
+    elif any(k != "almanaque-7a0-v22" for k in keys):
         fail("Cache: sobrou cache antigo: " + str(keys))
     else:
-        ok("Cache: só o v20 ficou depois da atualização")
+        ok("Cache: só o v22 ficou depois da atualização")
     html = page.content()
-    if "explorer/data.js?v=20" not in html:
-        fail("Cache: data.js sem ?v=20")
+    if "explorer/data.js?v=22" not in html:
+        fail("Cache: data.js sem ?v=22")
     context.close()
 
     # offline de competição nunca visitada e volta da internet
@@ -835,6 +835,51 @@ def check_wiki_foot(browser) -> None:
         ok("Pé: filtro e marca da Wikipédia no computador e no celular")
 
 
+def check_crests(browser) -> None:
+    for width, height, mobile in ((1366, 900, False), (390, 844, True)):
+        context = browser.new_context(
+            viewport={"width": width, "height": height},
+            locale="pt-BR",
+            is_mobile=mobile,
+            has_touch=mobile,
+        )
+        page = context.new_page()
+        page.goto(BASE, wait_until="networkidle")
+        wait_ready(page)
+        select_comp(page, "brasileirao")
+        page.click('.tab[data-view="elencos"]')
+        page.wait_for_selector(".card .crest")
+        page.wait_for_function(
+            """() => Array.from(document.querySelectorAll('img.crest')).every(img => img.complete && img.naturalWidth > 0)"""
+        )
+        broken = page.evaluate(
+            """() => Array.from(document.querySelectorAll('img.crest')).filter(img => !img.complete || img.naturalWidth === 0).map(img => img.alt)"""
+        )
+        if broken:
+            fail(f"Escudos {width}: imagem quebrada {broken[0]}")
+        sample = page.locator("img.crest").first
+        box = sample.bounding_box()
+        if not box or abs(box["width"] - 22) > 1 or abs(box["height"] - 22) > 1:
+            fail(f"Escudos {width}: tamanho do escudo fora de 22px {box}")
+        if not sample.get_attribute("alt"):
+            fail(f"Escudos {width}: escudo sem texto alternativo")
+        page.locator("[data-open-team='flamengo']").click()
+        page.locator("[data-open-cup]").first.click()
+        page.wait_for_selector(".squad-head img.crest")
+        if width == 390:
+            shot(page, "celular-390-elenco-escudo")
+        select_comp(page, "libertadores")
+        page.click('.tab[data-view="elencos"]')
+        page.wait_for_selector("[data-open-team='boca-juniors'] .crest-fallback")
+        if page.locator("[data-open-team='boca-juniors'] img.crest").count():
+            fail(f"Escudos {width}: clube sem escudo não mostrou o distintivo")
+        if not page.locator("[data-open-team='flamengo'] img.crest").count():
+            fail(f"Escudos {width}: clube já publicado não reaproveitou o escudo")
+        context.close()
+    if not failures:
+        ok("Escudos: imagens, tamanho, texto alternativo e distintivo de reserva")
+
+
 def main() -> int:
     SHOTS.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
@@ -844,6 +889,7 @@ def main() -> int:
         run_offline(browser)
         run_extra(browser)
         check_wiki_foot(browser)
+        check_crests(browser)
         browser.close()
 
     report = {"falhas": failures, "notas": notes}

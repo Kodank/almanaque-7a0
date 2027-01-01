@@ -116,8 +116,20 @@
   }
   function teamMark(code) {
     if (isCopa()) return flag(code) + " ";
-    var sigla = teamsByCode[code] && teamsByCode[code].sigla;
-    return sigla ? sigla + " " : "";
+    return crestMark(code);
+  }
+  function crestMark(code, name) {
+    var team = teamsByCode[code] || {};
+    var label = name || team.pt || code;
+    var sigla = team.sigla || String(code || "").slice(0, 3).toUpperCase();
+    if (window.S70E && window.S70E[code]) {
+      return "<img class='crest' src='explorer/escudos/" + esc(code) + ".webp?v=22' width='22' height='22' alt='" + esc(label) + "' loading='lazy'>";
+    }
+    return "<span class='crest crest-fallback' title='" + esc(label) + "'>" + esc(sigla) + "</span>";
+  }
+  function careerMark(row) {
+    if (row.c === "copa") return "<span class='crest-flag' aria-hidden='true'>" + (FLAGS[row.t] || "🏳️") + "</span>";
+    return crestMark(row.t, row.tn);
   }
   function posName(code) { return POS[code] || code || "—"; }
   function footLabel(f) {
@@ -481,7 +493,7 @@
           ? cups.length + " Copa" + (cups.length === 1 ? "" : "s")
           : cups.length + " temporada" + (cups.length === 1 ? "" : "s");
         html += "<button class='card' data-open-team='" + esc(t.c) + "'>" +
-          "<div class='flag'>" + (isCopa() ? flag(t.c) : "<span class='sigla'>" + esc(t.sigla || t.c) + "</span>") + "</div>" +
+          "<div class='flag'>" + (isCopa() ? flag(t.c) : crestMark(t.c, t.pt)) + "</div>" +
           "<h3>" + esc(t.pt) + "</h3>" +
           "<div class='sub'>" + unit + "</div></button>";
       });
@@ -742,7 +754,7 @@
         return "<div class='career-item' data-career-comp='" + esc(p.c) + "' data-career-team='" + esc(p.t) +
           "' data-career-season='" + esc(p.s) + "'>" +
           "<div><span class='career-comp'>" + esc(p.cn) + " · " + esc(p.s) + "</span>" +
-          "<span class='career-club'>" + esc(p.tn) + "</span>" +
+          "<span class='career-club'>" + careerMark(p) + esc(p.tn) + "</span>" +
           "<div class='meta'>" + p.p.map(posName).join(" · ") +
           (p.k ? " · #" + p.k : "") + "</div>" +
           (p.u ? sourceLink(p.u, "Ver elenco no 7a0") : "") +
@@ -767,7 +779,7 @@
       done(true);
       return;
     }
-    loadScript("explorer/data/" + comp + ".js?v=20", function (ok) {
+    loadScript("explorer/data/" + comp + ".js?v=22", function (ok) {
       if (ok && window.S70C && window.S70C[comp]) {
         loaded[comp] = window.S70C[comp];
         done(true);
@@ -802,7 +814,7 @@
       return;
     }
     playerIndex = null;
-    loadScript("explorer/data/jogadores.js?v=20", function () { finish(); });
+    loadScript("explorer/data/jogadores.js?v=22", function () { finish(); });
   }
 
   function openPlayer(id, year) {
@@ -984,7 +996,7 @@
     }
     $("main").innerHTML = "<div class='empty'>Carregando competição…</div>";
     var script = document.createElement("script");
-    script.src = "explorer/data/" + id + ".js?v=20";
+    script.src = "explorer/data/" + id + ".js?v=22";
     script.onload = function () {
       if (seq !== loadSeq) return;
       if (!window.S70C || !window.S70C[id]) {
