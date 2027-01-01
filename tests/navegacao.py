@@ -559,15 +559,15 @@ def run_extra(browser):
     page.evaluate("() => navigator.serviceWorker.ready")
     page.wait_for_timeout(400)
     keys = page.evaluate("() => caches.keys()")
-    if "almanaque-7a0-v28" not in keys:
-        fail("Cache: service worker novo não criou v28: " + str(keys))
-    elif any(k != "almanaque-7a0-v28" for k in keys):
+    if "almanaque-7a0-v29" not in keys:
+        fail("Cache: service worker novo não criou v29: " + str(keys))
+    elif any(k != "almanaque-7a0-v29" for k in keys):
         fail("Cache: sobrou cache antigo: " + str(keys))
     else:
-        ok("Cache: só o v28 ficou depois da atualização")
+        ok("Cache: só o v29 ficou depois da atualização")
     html = page.content()
-    if "explorer/data.js?v=28" not in html:
-        fail("Cache: data.js sem ?v=28")
+    if "explorer/data.js?v=29" not in html:
+        fail("Cache: data.js sem ?v=29")
     context.close()
 
     # offline de competição nunca visitada e volta da internet
@@ -947,6 +947,23 @@ def check_crests(browser) -> None:
         page.wait_for_selector(".squad-head img.crest")
         if width == 390:
             shot(page, "celular-390-bundesliga-elenco")
+        select_comp(page, "liga-argentina")
+        page.click('.tab[data-view="elencos"]')
+        page.wait_for_selector("[data-open-team='huracan'] img.crest")
+        page.wait_for_function(
+            """() => { const img = document.querySelector("[data-open-team='huracan'] img.crest"); return img && img.complete && img.naturalWidth > 0; }"""
+        )
+        if not page.locator("[data-open-team='boca-juniors'] img.crest").count():
+            fail(f"Escudos {width}: clube já publicado não reaproveitou o escudo")
+        if not page.locator("[data-open-team='gimnasia-mendoza'] img.crest").count():
+            fail(f"Escudos {width}: Gimnasia y Esgrima ficou sem escudo")
+        if not page.locator("[data-open-team='rosario-central'] img.crest").count():
+            fail(f"Escudos {width}: Rosario Central ficou sem escudo")
+        page.locator("[data-open-team='huracan']").click()
+        page.locator("[data-open-cup]").first.click()
+        page.wait_for_selector(".squad-head img.crest")
+        if width == 390:
+            shot(page, "celular-390-argentino-elenco")
         context.close()
     if not failures:
         ok("Escudos: imagens, tamanho, texto alternativo e distintivo de reserva")
