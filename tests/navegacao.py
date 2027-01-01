@@ -559,15 +559,15 @@ def run_extra(browser):
     page.evaluate("() => navigator.serviceWorker.ready")
     page.wait_for_timeout(400)
     keys = page.evaluate("() => caches.keys()")
-    if "almanaque-7a0-v30" not in keys:
-        fail("Cache: service worker novo não criou v30: " + str(keys))
-    elif any(k != "almanaque-7a0-v30" for k in keys):
+    if "almanaque-7a0-v31" not in keys:
+        fail("Cache: service worker novo não criou v31: " + str(keys))
+    elif any(k != "almanaque-7a0-v31" for k in keys):
         fail("Cache: sobrou cache antigo: " + str(keys))
     else:
-        ok("Cache: só o v30 ficou depois da atualização")
+        ok("Cache: só o v31 ficou depois da atualização")
     html = page.content()
-    if "explorer/data.js?v=30" not in html:
-        fail("Cache: data.js sem ?v=30")
+    if "explorer/data.js?v=31" not in html:
+        fail("Cache: data.js sem ?v=31")
     context.close()
 
     # offline de competição nunca visitada e volta da internet
@@ -956,7 +956,41 @@ def check_crests(browser) -> None:
         if not page.locator("[data-open-team='boca-juniors'] img.crest").count():
             fail(f"Escudos {width}: clube já publicado não reaproveitou o escudo")
         if not page.locator("[data-open-team='gimnasia-mendoza'] img.crest").count():
-            fail(f"Escudos {width}: Gimnasia y Esgrima ficou sem escudo")
+            fail(f"Escudos {width}: Gimnasia de Mendoza ficou sem escudo")
+        gimnasia_names = page.locator("[data-open-team='gimnasia-la-plata'] h3, [data-open-team='gimnasia-mendoza'] h3").all_inner_texts()
+        if set(gimnasia_names) != {"Gimnasia La Plata", "Gimnasia de Mendoza"}:
+            fail(f"Escudos {width}: nomes dos Gimnasia {gimnasia_names}")
+        page.fill("#q", "Gimnasia")
+        page.wait_for_timeout(80)
+        found = page.locator("[data-open-team='gimnasia-la-plata'] h3, [data-open-team='gimnasia-mendoza'] h3").all_inner_texts()
+        if set(found) != {"Gimnasia La Plata", "Gimnasia de Mendoza"}:
+            fail(f"Escudos {width}: busca Gimnasia {found}")
+        page.fill("#q", "")
+        page.wait_for_timeout(80)
+        page.locator("[data-open-team='gimnasia-la-plata']").click()
+        page.locator("[data-open-cup]").first.click()
+        page.wait_for_selector(".squad-head h2")
+        plata_title = page.locator(".squad-head h2").inner_text()
+        if "Gimnasia La Plata" not in plata_title:
+            fail(f"Escudos {width}: elenco de Gimnasia La Plata {plata_title}")
+        page.locator(".player-row").first.click()
+        page.wait_for_selector("#drawer.open")
+        if "Gimnasia La Plata" not in page.locator("#drawer").inner_text():
+            fail(f"Escudos {width}: carreira sem Gimnasia La Plata")
+        page.click("#close-drawer")
+        page.click("#back-cups")
+        page.click("#back-teams")
+        page.locator("[data-open-team='gimnasia-mendoza']").click()
+        page.locator("[data-open-cup]").first.click()
+        page.wait_for_selector(".squad-head h2")
+        mendoza_title = page.locator(".squad-head h2").inner_text()
+        if "Gimnasia de Mendoza" not in mendoza_title:
+            fail(f"Escudos {width}: elenco de Gimnasia de Mendoza {mendoza_title}")
+        if width == 390:
+            shot(page, "celular-390-argentino-gimnasia")
+        page.click("#back-cups")
+        page.click("#back-teams")
+        page.wait_for_selector("[data-open-team='rosario-central']")
         if not page.locator("[data-open-team='rosario-central'] img.crest").count():
             fail(f"Escudos {width}: Rosario Central ficou sem escudo")
         page.locator("[data-open-team='huracan']").click()
