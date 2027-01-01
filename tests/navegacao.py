@@ -559,15 +559,15 @@ def run_extra(browser):
     page.evaluate("() => navigator.serviceWorker.ready")
     page.wait_for_timeout(400)
     keys = page.evaluate("() => caches.keys()")
-    if "almanaque-7a0-v23" not in keys:
-        fail("Cache: service worker novo não criou v23: " + str(keys))
-    elif any(k != "almanaque-7a0-v23" for k in keys):
+    if "almanaque-7a0-v24" not in keys:
+        fail("Cache: service worker novo não criou v24: " + str(keys))
+    elif any(k != "almanaque-7a0-v24" for k in keys):
         fail("Cache: sobrou cache antigo: " + str(keys))
     else:
-        ok("Cache: só o v23 ficou depois da atualização")
+        ok("Cache: só o v24 ficou depois da atualização")
     html = page.content()
-    if "explorer/data.js?v=23" not in html:
-        fail("Cache: data.js sem ?v=23")
+    if "explorer/data.js?v=24" not in html:
+        fail("Cache: data.js sem ?v=24")
     context.close()
 
     # offline de competição nunca visitada e volta da internet
@@ -876,11 +876,19 @@ def check_crests(browser) -> None:
         )
         if not page.locator("[data-open-team='flamengo'] img.crest").count():
             fail(f"Escudos {width}: clube já publicado não reaproveitou o escudo")
+        for code in ("america-de-cali", "colo-colo", "guadalajara", "tigres-uanl", "union-espanola"):
+            if not page.locator(f"[data-open-team='{code}'] img.crest").count():
+                fail(f"Escudos {width}: {code} ficou sem o escudo da infobox")
         select_comp(page, "champions-league")
         page.click('.tab[data-view="elencos"]')
         page.wait_for_selector("[data-open-team='ajax'] .crest-fallback")
         if page.locator("[data-open-team='ajax'] img.crest").count():
             fail(f"Escudos {width}: clube sem escudo não mostrou o distintivo")
+        badge = page.locator("[data-open-team='ajax'] .crest-fallback").evaluate(
+            "el => getComputedStyle(el).backgroundColor"
+        )
+        if badge in ("rgb(92, 86, 72)", "rgba(0, 0, 0, 0)"):
+            fail(f"Escudos {width}: distintivo sem a cor do clube {badge}")
         context.close()
     if not failures:
         ok("Escudos: imagens, tamanho, texto alternativo e distintivo de reserva")

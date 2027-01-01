@@ -118,14 +118,25 @@
     if (isCopa()) return flag(code) + " ";
     return crestMark(code);
   }
+  function contrastInk(hex) {
+    var raw = String(hex || "").replace("#", "");
+    if (raw.length !== 6) return "#FFFFFF";
+    var r = parseInt(raw.slice(0, 2), 16);
+    var g = parseInt(raw.slice(2, 4), 16);
+    var b = parseInt(raw.slice(4, 6), 16);
+    return (r * 299 + g * 587 + b * 114) / 1000 > 160 ? "#1A1A1A" : "#FFFFFF";
+  }
   function crestMark(code, name) {
     var team = teamsByCode[code] || {};
     var label = name || team.pt || code;
     var sigla = team.sigla || String(code || "").slice(0, 3).toUpperCase();
     if (window.S70E && window.S70E[code]) {
-      return "<img class='crest' src='explorer/escudos/" + esc(code) + ".webp?v=23' width='22' height='22' alt='" + esc(label) + "' loading='lazy'>";
+      return "<img class='crest' src='explorer/escudos/" + esc(code) + ".webp?v=24' width='22' height='22' alt='" + esc(label) + "' loading='lazy'>";
     }
-    return "<span class='crest crest-fallback' title='" + esc(label) + "'>" + esc(sigla) + "</span>";
+    var colors = (window.S70K && window.S70K[code]) || ["#5C5648"];
+    var bg = colors[0] || "#5C5648";
+    var fg = contrastInk(bg);
+    return "<span class='crest crest-fallback' title='" + esc(label) + "' style='background:" + esc(bg) + ";color:" + fg + "'>" + esc(sigla) + "</span>";
   }
   function careerMark(row) {
     if (row.c === "copa") return "<span class='crest-flag' aria-hidden='true'>" + (FLAGS[row.t] || "🏳️") + "</span>";
@@ -779,7 +790,7 @@
       done(true);
       return;
     }
-    loadScript("explorer/data/" + comp + ".js?v=23", function (ok) {
+    loadScript("explorer/data/" + comp + ".js?v=24", function (ok) {
       if (ok && window.S70C && window.S70C[comp]) {
         loaded[comp] = window.S70C[comp];
         done(true);
@@ -814,7 +825,7 @@
       return;
     }
     playerIndex = null;
-    loadScript("explorer/data/jogadores.js?v=23", function () { finish(); });
+    loadScript("explorer/data/jogadores.js?v=24", function () { finish(); });
   }
 
   function openPlayer(id, year) {
@@ -996,7 +1007,7 @@
     }
     $("main").innerHTML = "<div class='empty'>Carregando competição…</div>";
     var script = document.createElement("script");
-    script.src = "explorer/data/" + id + ".js?v=23";
+    script.src = "explorer/data/" + id + ".js?v=24";
     script.onload = function () {
       if (seq !== loadSeq) return;
       if (!window.S70C || !window.S70C[id]) {
