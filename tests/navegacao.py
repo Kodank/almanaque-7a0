@@ -559,15 +559,15 @@ def run_extra(browser):
     page.evaluate("() => navigator.serviceWorker.ready")
     page.wait_for_timeout(400)
     keys = page.evaluate("() => caches.keys()")
-    if "almanaque-7a0-v26" not in keys:
-        fail("Cache: service worker novo não criou v26: " + str(keys))
-    elif any(k != "almanaque-7a0-v26" for k in keys):
+    if "almanaque-7a0-v27" not in keys:
+        fail("Cache: service worker novo não criou v27: " + str(keys))
+    elif any(k != "almanaque-7a0-v27" for k in keys):
         fail("Cache: sobrou cache antigo: " + str(keys))
     else:
-        ok("Cache: só o v26 ficou depois da atualização")
+        ok("Cache: só o v27 ficou depois da atualização")
     html = page.content()
-    if "explorer/data.js?v=26" not in html:
-        fail("Cache: data.js sem ?v=26")
+    if "explorer/data.js?v=27" not in html:
+        fail("Cache: data.js sem ?v=27")
     context.close()
 
     # offline de competição nunca visitada e volta da internet
@@ -911,12 +911,27 @@ def check_crests(browser) -> None:
             shot(page, "celular-390-premier-elenco")
         select_comp(page, "la-liga")
         page.click('.tab[data-view="elencos"]')
-        page.wait_for_selector("[data-open-team='sevilla'] .crest-fallback")
-        if page.locator("[data-open-team='sevilla'] img.crest").count():
-            fail(f"Escudos {width}: clube sem escudo não mostrou o distintivo")
+        page.wait_for_selector("[data-open-team='sevilla'] img.crest")
+        page.wait_for_function(
+            """() => { const img = document.querySelector("[data-open-team='sevilla'] img.crest"); return img && img.complete && img.naturalWidth > 0; }"""
+        )
         if not page.locator("[data-open-team='barcelona'] img.crest").count():
             fail(f"Escudos {width}: clube já publicado não reaproveitou o escudo")
-        badge = page.locator("[data-open-team='sevilla'] .crest-fallback").evaluate(
+        if not page.locator("[data-open-team='athletic-bilbao'] img.crest").count():
+            fail(f"Escudos {width}: Athletic Bilbao ficou sem escudo")
+        page.locator("[data-open-team='sevilla']").click()
+        page.locator("[data-open-cup]").first.click()
+        page.wait_for_selector(".squad-head img.crest")
+        if width == 390:
+            shot(page, "celular-390-laliga-elenco")
+        select_comp(page, "bundesliga")
+        page.click('.tab[data-view="elencos"]')
+        page.wait_for_selector("[data-open-team='schalke-04'] .crest-fallback")
+        if page.locator("[data-open-team='schalke-04'] img.crest").count():
+            fail(f"Escudos {width}: clube sem escudo não mostrou o distintivo")
+        if not page.locator("[data-open-team='bayern-munich'] img.crest").count():
+            fail(f"Escudos {width}: clube já publicado não reaproveitou o escudo")
+        badge = page.locator("[data-open-team='schalke-04'] .crest-fallback").evaluate(
             "el => getComputedStyle(el).backgroundColor"
         )
         if badge in ("rgb(92, 86, 72)", "rgba(0, 0, 0, 0)"):
