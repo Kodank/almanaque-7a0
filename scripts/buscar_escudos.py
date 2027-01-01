@@ -96,8 +96,8 @@ def infobox_image(lang: str, title: str) -> str:
     if isinstance(text, dict):
         text = text.get("*") or ""
     # Alguns clubes, como o Vasco, guardam a infobox num modelo próprio.
-    nested = re.search(r"\{\{\s*(Info/Clube de futebol/[^}|]+)", text, re.I)
-    if nested and "imagem" not in text[:800].lower() and "| img" not in text[:800].lower():
+    nested = re.search(r"\{\{\s*(Info/[^}|]+)", text, re.I)
+    if nested and nested.group(1).strip().lower() not in {"info/clube de futebol"} and "| img" not in text[:1200].lower() and "|imagem" not in text[:1200].lower():
         nested_data = api(f"{lang}.wikipedia.org", {
             "action": "parse",
             "page": "Predefinição:" + nested.group(1).strip(),
@@ -144,6 +144,28 @@ def commons_thumb(filename: str) -> dict:
     }
 
 
+def crest_problem(raw: bytes, filename: str) -> str:
+    if re.search(r"\.jpe?g$", filename, re.I):
+        return "foto"
+    image = Image.open(BytesIO(raw)).convert("RGBA")
+    pixels = list(image.getdata())
+    if not pixels:
+        return "vazia"
+    transparent = sum(1 for pixel in pixels if pixel[3] < 16) / len(pixels)
+    colors = set()
+    for red, green, blue, alpha in pixels:
+        if alpha < 16:
+            continue
+        colors.add((red // 16, green // 16, blue // 16))
+    if transparent < 0.04:
+        return "fundo não transparente"
+    if len(colors) > 250 and transparent < 0.12:
+        return "foto"
+    if len(colors) > 480 and transparent < 0.25:
+        return "cores demais"
+    return ""
+
+
 def save_webp(raw: bytes, dest: Path) -> None:
     image = Image.open(BytesIO(raw)).convert("RGBA")
     image.thumbnail((64, 64))
@@ -170,11 +192,13 @@ def main() -> int:
         lang = spec.get("lang") or "en"
         title = spec.get("title") or team.get("pt") or code
         qid, resolved = page_wikidata(lang, title)
-        filename = wikidata_logo(qid)
-        source = "wikidata"
-        if not filename:
-            filename = infobox_image(lang, resolved or title)
-            source = "infobox"
+        candidates = []
+        logo = wikidata_logo(qid)
+        if logo:
+            candidates.append((logo, "wikidata"))
+        infobox = infobox_image(lang, resolved or title)
+        if infobox and infobox not in {item[0] for item in candidates}:
+            candidates.append((infobox, "infobox"))
         dest = OUT_DIR / f"{code}.webp"
         row = {
             "clube": code,
@@ -186,7 +210,11 @@ def main() -> int:
             "fonte": "",
             "pagina": f"https://{lang}.wikipedia.org/wiki/" + urllib.parse.quote((resolved or title).replace(" ", "_")),
         }
-        if filename and not NOT_LOGO.search(filename):
+        rejected = []
+        for filename, source in candidates:
+            if NOT_LOGO.search(filename):
+                rejected.append(filename + " não é escudo")
+                continue
             info = commons_thumb(filename)
             if not info.get("thumb"):
                 local = api(f"{lang}.wikipedia.org", {
@@ -206,19 +234,29 @@ def main() -> int:
                         "license": re.sub("<[^>]+>", "", str((meta.get("LicenseShortName") or {}).get("value") or "")),
                         "author": re.sub("<[^>]+>", "", str((meta.get("Artist") or {}).get("value") or "")),
                     }
-            if info.get("thumb"):
-                try:
-                    save_webp(download(info["thumb"]), dest)
-                    row.update({
-                        "arquivo": f"explorer/escudos/{code}.webp",
-                        "url": info.get("file_url") or info["thumb"],
-                        "licenca": info.get("license") or "",
-                        "autor": info.get("author") or "",
-                        "fonte": source,
-                    })
-                    ok += 1
-                except Exception as exc:
-                    row["fonte"] = f"falhou: {exc}"
+            if not info.get("thumb"):
+                rejected.append(filename + " sem arquivo")
+                continue
+            try:
+                raw = download(info["thumb"])
+                problem = crest_problem(raw, filename)
+                if problem:
+                    rejected.append(filename + " " + problem)
+                    continue
+                save_webp(raw, dest)
+                row.update({
+                    "arquivo": f"explorer/escudos/{code}.webp",
+                    "url": info.get("file_url") or info["thumb"],
+                    "licenca": info.get("license") or "",
+                    "autor": info.get("author") or "",
+                    "fonte": source,
+                })
+                ok += 1
+                break
+            except Exception as exc:
+                rejected.append(str(exc))
+        if not row["arquivo"] and rejected:
+            row["fonte"] = "rejeitado: " + "; ".join(rejected)
         rows.append(row)
         print(code, row["fonte"] or "sem escudo", flush=True)
 

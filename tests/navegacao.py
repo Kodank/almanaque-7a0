@@ -559,15 +559,15 @@ def run_extra(browser):
     page.evaluate("() => navigator.serviceWorker.ready")
     page.wait_for_timeout(400)
     keys = page.evaluate("() => caches.keys()")
-    if "almanaque-7a0-v21" not in keys:
-        fail("Cache: service worker novo não criou v21: " + str(keys))
-    elif any(k != "almanaque-7a0-v21" for k in keys):
+    if "almanaque-7a0-v22" not in keys:
+        fail("Cache: service worker novo não criou v22: " + str(keys))
+    elif any(k != "almanaque-7a0-v22" for k in keys):
         fail("Cache: sobrou cache antigo: " + str(keys))
     else:
-        ok("Cache: só o v21 ficou depois da atualização")
+        ok("Cache: só o v22 ficou depois da atualização")
     html = page.content()
-    if "explorer/data.js?v=21" not in html:
-        fail("Cache: data.js sem ?v=21")
+    if "explorer/data.js?v=22" not in html:
+        fail("Cache: data.js sem ?v=22")
     context.close()
 
     # offline de competição nunca visitada e volta da internet
