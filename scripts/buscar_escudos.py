@@ -27,7 +27,7 @@ CSV_PATH = ROOT / "scripts" / "escudos.csv"
 UA = "Almanaque7a0/1.0 (https://github.com/Kodank/almanaque-7a0; escudos dos clubes)"
 DELAY = 0.12
 LOGO_HINT = re.compile(r"logo|crest|escudo|badge|wappen|stemma|coat|shield|insigna", re.I)
-NOT_LOGO = re.compile(r"stadium|estadio|estádio|kit|camis|jersey|uniforme|shirt|photo|foto", re.I)
+NOT_LOGO = re.compile(r"stadium|estadio|estádio|kit|camis|jersey|uniforme|shirt|photo|foto|flag of|text logo|wordmark|logotipo|freundschaft|fußball|fussball| by ", re.I)
 LANG_ORDER = ("pt", "en", "es", "de")
 COLOR_WORDS = {
     "vermelho": "#C8102E", "roja": "#C8102E", "rojo": "#C8102E", "red": "#C8102E", "rubro": "#C8102E",
@@ -139,12 +139,16 @@ def wiki_thumb(lang: str, filename: str) -> dict:
         "iiurlwidth": 64,
     })
     pages = ((data.get("query") or {}).get("pages") or [])
-    if not pages or pages[0].get("missing"):
+    if not pages:
         return {}
     image = ((pages[0].get("imageinfo") or [{}])[0])
+    thumb = image.get("thumburl") or image.get("url") or ""
+    # Arquivo do Commons aparece como ausente na wiki local, mas a miniatura vem mesmo assim.
+    if not thumb:
+        return {}
     meta = image.get("extmetadata") or {}
     return {
-        "thumb": image.get("thumburl") or image.get("url") or "",
+        "thumb": thumb,
         "file_url": image.get("descriptionurl") or "",
         "license": re.sub("<[^>]+>", "", str((meta.get("LicenseShortName") or {}).get("value") or "")),
         "author": re.sub("<[^>]+>", "", str((meta.get("Artist") or {}).get("value") or "")),
@@ -277,7 +281,13 @@ def crest_problem(raw: bytes, filename: str) -> str:
         if alpha < 16:
             continue
         colors.add((red // 16, green // 16, blue // 16))
-    if transparent < 0.04:
+    bbox = image.getbbox()
+    if bbox:
+        width, height = bbox[2] - bbox[0], bbox[3] - bbox[1]
+        if height and width / height >= 2.4:
+            return "logotipo horizontal"
+    # Escudo geométrico, como o losango do Hamburger SV, pode ter o fundo da própria cor.
+    if transparent < 0.04 and len(colors) > 90:
         return "fundo não transparente"
     if len(colors) > 250 and transparent < 0.12:
         return "foto"
@@ -405,13 +415,15 @@ def main() -> int:
             if code_lang not in order and articles.get(code_lang):
                 order.append(code_lang)
         candidates = []
-        logo = wikidata_logo(qid)
-        if logo:
-            candidates.append((logo, "wikidata", lang))
+        # A infobox mostra o escudo atual do clube. O Wikidata às vezes aponta
+        # para o emblema antigo do clube esportivo, como o TSV Bayer Leverkusen.
         for code_lang in order:
             infobox = infobox_image(code_lang, articles[code_lang])
             if infobox and infobox not in {item[0] for item in candidates}:
                 candidates.append((infobox, "infobox-" + code_lang, code_lang))
+        logo = wikidata_logo(qid)
+        if logo and logo not in {item[0] for item in candidates}:
+            candidates.append((logo, "wikidata", lang))
         dest = OUT_DIR / f"{code}.webp"
         row = {
             "clube": code,
@@ -471,8 +483,22 @@ def main() -> int:
         writer.writeheader()
         writer.writerows(merged)
     print(f"escudos {ok} de {len(rows)}")
+    write_flags()
     write_colors(titles)
     return 0
+
+
+def write_flags() -> None:
+    dest = ROOT / "explorer" / "data" / "escudos.js"
+    current = dest.read_text(encoding="utf-8") if dest.exists() else "window.S70E={};\n"
+    match = re.search(r"window\.S70E=(\{.*?\});", current)
+    flags = json.loads(match.group(1)) if match else {}
+    for comp in ("brasileirao", "libertadores", "champions-league", "premier-league", "la-liga", "bundesliga", "liga-argentina"):
+        for team in clubs(comp):
+            flags[team["c"]] = 1 if (OUT_DIR / f"{team['c']}.webp").exists() else 0
+    lines = [line for line in current.splitlines() if not line.startswith("window.S70E=")]
+    lines.insert(0, "window.S70E=" + json.dumps(flags, ensure_ascii=False, separators=(",", ":")) + ";")
+    dest.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def write_colors(titles: dict) -> None:
