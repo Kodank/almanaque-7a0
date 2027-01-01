@@ -123,7 +123,7 @@
     var label = name || team.pt || code;
     var sigla = team.sigla || String(code || "").slice(0, 3).toUpperCase();
     if (window.S70E && window.S70E[code]) {
-      return "<img class='crest' src='explorer/escudos/" + esc(code) + ".webp?v=22' width='22' height='22' alt='" + esc(label) + "' loading='lazy'>";
+      return "<img class='crest' src='explorer/escudos/" + esc(code) + ".webp?v=23' width='22' height='22' alt='" + esc(label) + "' loading='lazy'>";
     }
     return "<span class='crest crest-fallback' title='" + esc(label) + "'>" + esc(sigla) + "</span>";
   }
@@ -779,7 +779,7 @@
       done(true);
       return;
     }
-    loadScript("explorer/data/" + comp + ".js?v=22", function (ok) {
+    loadScript("explorer/data/" + comp + ".js?v=23", function (ok) {
       if (ok && window.S70C && window.S70C[comp]) {
         loaded[comp] = window.S70C[comp];
         done(true);
@@ -814,7 +814,7 @@
       return;
     }
     playerIndex = null;
-    loadScript("explorer/data/jogadores.js?v=22", function () { finish(); });
+    loadScript("explorer/data/jogadores.js?v=23", function () { finish(); });
   }
 
   function openPlayer(id, year) {
@@ -996,7 +996,7 @@
     }
     $("main").innerHTML = "<div class='empty'>Carregando competição…</div>";
     var script = document.createElement("script");
-    script.src = "explorer/data/" + id + ".js?v=22";
+    script.src = "explorer/data/" + id + ".js?v=23";
     script.onload = function () {
       if (seq !== loadSeq) return;
       if (!window.S70C || !window.S70C[id]) {

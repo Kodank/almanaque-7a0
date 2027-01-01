@@ -95,6 +95,10 @@ def infobox_image(lang: str, title: str) -> str:
     text = ((data.get("parse") or {}).get("wikitext") or "")
     if isinstance(text, dict):
         text = text.get("*") or ""
+    # A imagem do escudo fica na primeira infobox, não no restante do artigo.
+    start = text.find("{{")
+    if start >= 0:
+        text = text[start:start + 2500]
     # Alguns clubes, como o Vasco, guardam a infobox num modelo próprio.
     nested = re.search(r"\{\{\s*(Info/[^}|]+)", text, re.I)
     if nested and nested.group(1).strip().lower() not in {"info/clube de futebol"} and "| img" not in text[:1200].lower() and "|imagem" not in text[:1200].lower():
@@ -107,7 +111,7 @@ def infobox_image(lang: str, title: str) -> str:
         nested_text = ((nested_data.get("parse") or {}).get("wikitext") or "")
         if isinstance(nested_text, str) and nested_text:
             text = nested_text
-    for field in ("imagem", "img", "image", "logo", "escudo", "image_logo", "wappen"):
+    for field in ("imagem", "img", "image", "logo", "escudo", "image_logo", "wappen", "imagen", "imagen principal"):
         match = re.search(r"\|\s*" + field + r"\s*=\s*([^\n|}{]+)", text, re.I)
         if not match:
             continue
@@ -115,7 +119,7 @@ def infobox_image(lang: str, title: str) -> str:
         name = re.sub(r"^\[\[(?:File|Ficheiro|Archivo|Datei|Fichier|Imagem):", "", name, flags=re.I)
         name = re.sub(r"^(?:File|Ficheiro|Archivo|Datei|Fichier|Imagem):", "", name, flags=re.I)
         name = name.split("|", 1)[0].strip().rstrip("]")
-        if name and not NOT_LOGO.search(name) and re.search(r"\.(svg|png|jpg|jpeg|webp|gif)$", name, re.I):
+        if name and not NOT_LOGO.search(name) and not re.search(r"años|anos 40|1925|1947|histór", name, re.I) and re.search(r"\.(svg|png|jpg|jpeg|webp|gif)$", name, re.I):
             return name
     return ""
 
@@ -188,6 +192,9 @@ def main() -> int:
     ok = 0
     for team in clubs(comp):
         code = team["c"]
+        if (OUT_DIR / f"{code}.webp").exists():
+            print(code, "reaproveitado", flush=True)
+            continue
         spec = titles.get(code) or {}
         lang = spec.get("lang") or "en"
         title = spec.get("title") or team.get("pt") or code
