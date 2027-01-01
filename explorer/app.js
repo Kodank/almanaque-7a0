@@ -83,6 +83,32 @@
     var season = seasonsById[p.s];
     return (season && (season.nome || season.id)) || p.s || String(p.y);
   }
+  function seasonShortLabel(id) {
+    id = String(id || "");
+    if (/^\d{4}(-\d{2})?$/.test(id)) return id;
+    var match = id.match(/^(\d{4}(?:-\d{2})?)-(.+)$/);
+    if (!match) return id;
+    var year = match[1];
+    var rest = match[2];
+    var words = {
+      "primera-division": "",
+      "primera-division-copa-de-honor": "Copa de Honor",
+      "campeonato-metropolitano": "Metropolitano",
+      "campeonato-nacional": "Nacional",
+      "torneo-apertura": "Apertura",
+      "torneo-clausura": "Clausura",
+      "torneo-inicial": "Inicial",
+      "torneo-final": "Final",
+      "liga-profesional-apertura": "Apertura",
+      "liga-profesional-clausura": "Clausura",
+      "liga-profesional-tabla-anual": "Tabla anual",
+      "taca-brasil": "Taça Brasil",
+      "torneio-roberto-gomes-pedrosa": "Roberto Gomes Pedrosa",
+      "first-division": "First Division"
+    };
+    if (!(rest in words)) return year + " " + rest.replace(/-/g, " ");
+    return words[rest] ? year + " " + words[rest] : year;
+  }
   function competitions() {
     var list = window.S70_COMPS && window.S70_COMPS.length ? window.S70_COMPS : COMP_FALLBACK;
     return list;
@@ -131,7 +157,7 @@
     var label = name || team.pt || code;
     var sigla = team.sigla || String(code || "").slice(0, 3).toUpperCase();
     if (window.S70E && window.S70E[code]) {
-      return "<img class='crest' src='explorer/escudos/" + esc(code) + ".webp?v=29' width='22' height='22' alt='" + esc(label) + "' loading='lazy'>";
+      return "<img class='crest' src='explorer/escudos/" + esc(code) + ".webp?v=30' width='22' height='22' alt='" + esc(label) + "' loading='lazy'>";
     }
     var colors = (window.S70K && window.S70K[code]) || ["#5C5648"];
     var bg = colors[0] || "#5C5648";
@@ -353,7 +379,7 @@
   }
 
   function seasonShort(p) {
-    return isCopa() ? String(p.y) : String(p.s || p.y);
+    return isCopa() ? String(p.y) : seasonShortLabel(p.s || p.y);
   }
 
   function renderBuscar() {
@@ -435,13 +461,13 @@
           "<td class='num meta'>" + (i + 1) + "</td>" +
           "<td>" + avgBadge(s.avg) + "</td>" +
           "<td><div class='name'>" + esc(teamName(s.t)) + "</div><div class='meta'>" +
-          esc(String(s.s).replace(/-/g, " ")) +
+          esc(seasonShortLabel(s.s)) +
           (s.col ? " · " + esc(s.col) : "") +
           (s.destaque ? " · " + esc(s.destaque) : "") +
           (typeof s.mx === "number" ? " · " + s.mx : "") +
           (typeof s.avg === "number" ? " · média " + fmtAvg(s.avg) : "") +
           "</div></td>" +
-          "<td class='hide-sm'>" + esc(s.s) + "</td>" +
+          "<td class='hide-sm'>" + esc(seasonShortLabel(s.s)) + "</td>" +
           "</tr>";
       });
       clubHtml += "</tbody></table></div>";
@@ -547,7 +573,7 @@
       return bo - ao || a.n.localeCompare(b.n, "pt");
     });
     var meta = squadMeta(state.teamBrowse, isCopa() ? Number(season) : season);
-    var titleSeason = isCopa() ? season : season;
+    var titleSeason = isCopa() ? season : seasonShortLabel(season);
     var html = "<button class='back' id='back-cups'>← " + esc(teamName(state.teamBrowse)) + "</button>" +
       "<div class='squad-head'><div><h2>" + teamMark(state.teamBrowse) +
       esc(teamName(state.teamBrowse)) + " " + esc(String(titleSeason)) + "</h2>" +
@@ -753,7 +779,7 @@
       "<button class='close' id='close-drawer'>Fechar</button>" +
       "<div class='eyebrow'>" + esc(best.tn) + "</div>" +
       "<h2>" + esc(title || best.n) + (career.some(function (p) { return p.l; }) ? " <span class='star'>★</span>" : "") + "</h2>" +
-      "<p class='meta'>Melhor nota: <b>" + ovrText(best.o) + "</b> em " + esc(best.cn) + " " + esc(best.s) +
+      "<p class='meta'>Melhor nota: <b>" + ovrText(best.o) + "</b> em " + esc(best.cn) + " " + esc(best.c === "copa" ? best.s : seasonShortLabel(best.s)) +
       " · " + career.length + " apariç" + (career.length === 1 ? "ão" : "ões") +
       " · " + clubCount + " clube" + (clubCount === 1 ? "" : "s") +
       (nationCount ? " · " + nationCount + " seleção" + (nationCount === 1 ? "" : "ões") : "") +
@@ -764,7 +790,7 @@
       career.map(function (p) {
         return "<div class='career-item' data-career-comp='" + esc(p.c) + "' data-career-team='" + esc(p.t) +
           "' data-career-season='" + esc(p.s) + "'>" +
-          "<div><span class='career-comp'>" + esc(p.cn) + " · " + esc(p.s) + "</span>" +
+          "<div><span class='career-comp'>" + esc(p.cn) + " · " + esc(p.c === "copa" ? p.s : seasonShortLabel(p.s)) + "</span>" +
           "<span class='career-club'>" + careerMark(p) + esc(p.tn) + "</span>" +
           "<div class='meta'>" + p.p.map(posName).join(" · ") +
           (p.k ? " · #" + p.k : "") + "</div>" +
@@ -790,7 +816,7 @@
       done(true);
       return;
     }
-    loadScript("explorer/data/" + comp + ".js?v=29", function (ok) {
+    loadScript("explorer/data/" + comp + ".js?v=30", function (ok) {
       if (ok && window.S70C && window.S70C[comp]) {
         loaded[comp] = window.S70C[comp];
         done(true);
@@ -825,7 +851,7 @@
       return;
     }
     playerIndex = null;
-    loadScript("explorer/data/jogadores.js?v=29", function () { finish(); });
+    loadScript("explorer/data/jogadores.js?v=30", function () { finish(); });
   }
 
   function openPlayer(id, year) {
@@ -1007,7 +1033,7 @@
     }
     $("main").innerHTML = "<div class='empty'>Carregando competição…</div>";
     var script = document.createElement("script");
-    script.src = "explorer/data/" + id + ".js?v=29";
+    script.src = "explorer/data/" + id + ".js?v=30";
     script.onload = function () {
       if (seq !== loadSeq) return;
       if (!window.S70C || !window.S70C[id]) {
