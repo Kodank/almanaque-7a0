@@ -330,6 +330,30 @@ tbody tr:hover { background: #fff8e6; }
 }
 .card:hover { border-color: #b9ae93; transform: translateY(-1px); }
 .card .flag { font-size: 22px; }
+.crest {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex: 0 0 22px;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.crest-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #5c5648;
+  color: #fff;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.crest-flag { margin-right: 6px; }
+.career-club { display: flex; align-items: center; gap: 0; }
+.squad-head h2 { display: flex; align-items: center; gap: 8px; }
+.footer-credit { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
 .card h3 { margin: 6px 0 2px; font-size: 18px; }
 .card .sub { color: var(--muted); font-size: 13px; }
 .cup-row {

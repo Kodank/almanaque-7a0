@@ -11,7 +11,7 @@
   <title>Almanaque 7a0 — consultar overalls</title>
   <link rel="manifest" href="explorer/manifest.webmanifest" />
   <link rel="icon" href="favicon.ico" />
-  <link rel="stylesheet" href="explorer/styles.css?v=20" />
+  <link rel="stylesheet" href="explorer/styles.css?v=21" />
 </head>
 <body>
   <div class="app">
@@ -75,6 +75,7 @@
     <footer class="site-footer">
       <p class="footer-kicker">Conteúdo externo</p>
       <p class="footer-title">Competições de clubes no 7a0</p>
+      <p class="footer-credit">Os escudos são marcas dos clubes e vêm da Wikipédia e do Wikimedia Commons.</p>
       <nav class="footer-links" aria-label="Competições de clubes no 7a0">
         <a href="https://7a0.com.br/competicoes/champions-league" target="_blank" rel="noopener noreferrer">Champions League</a>
         <a href="https://7a0.com.br/competicoes/libertadores" target="_blank" rel="noopener noreferrer">Libertadores</a>
@@ -90,10 +91,11 @@
   <div class="drawer-bg" id="drawer-bg"></div>
   <aside class="drawer" id="drawer"></aside>
 
-  <script src="explorer/data.js?v=20"></script>
-  <script src="explorer/data/competicoes.js?v=20"></script>
-  <script src="explorer/data/pe.js?v=20"></script>
-  <script src="explorer/app.js?v=20"></script>
+  <script src="explorer/data.js?v=21"></script>
+  <script src="explorer/data/competicoes.js?v=21"></script>
+  <script src="explorer/data/pe.js?v=21"></script>
+  <script src="explorer/data/escudos.js?v=21"></script>
+  <script src="explorer/app.js?v=21"></script>
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js");
